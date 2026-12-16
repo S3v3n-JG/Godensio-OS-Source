@@ -1,0 +1,18 @@
+#!/bin/sh
+# Turns the Godensio SVG sources into the PNG files the boot animation, wallpapers and installer need
+set -e
+B=/usr/share/godensio/branding
+T=/usr/share/plymouth/themes/godensio
+install -d "$T"
+for f in "$B"/frames/*.svg; do rsvg-convert "$f" -o "$T/$(basename "${f%.svg}").png"; done
+for w in receiver:GodensioReceiver liquidglass:GodensioLiquidGlass; do
+  src=${w%%:*}; dst=${w##*:}
+  install -d /usr/share/wallpapers/$dst/contents/images
+  rsvg-convert -w 3840 -h 2160 "$B/wallpaper-$src.svg" -o /usr/share/wallpapers/$dst/contents/images/3840x2160.png
+  rsvg-convert -w 1920 -h 1080 "$B/wallpaper-$src.svg" -o /usr/share/wallpapers/$dst/contents/images/1920x1080.png
+done
+install -d /etc/calamares/branding/godensio
+rsvg-convert -w 256 -h 256 /usr/share/pixmaps/godensio.svg -o /etc/calamares/branding/godensio/logo.png
+rsvg-convert -w 256 -h 256 /usr/share/pixmaps/godensio.svg -o /usr/share/pixmaps/godensio.png
+cp /usr/share/wallpapers/GodensioReceiver/contents/images/1920x1080.png /etc/calamares/branding/godensio/wallpaper.png
+cp /usr/share/wallpapers/GodensioReceiver/contents/images/1920x1080.png /usr/share/sddm/themes/godensio/background.png

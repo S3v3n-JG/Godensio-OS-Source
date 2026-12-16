@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Stream Desk
+Comment=Your films, shows and creators’ uploads
+Exec=chromium --app=https://s3v3n-jg.github.io/Godensio-Desk-Releases/ --class=godensio-stream-desk --user-data-dir=%h/.local/share/godensio/godensio-stream-desk
+Icon=godensio-stream-desk
+StartupWMClass=godensio-stream-desk
+Categories=Office;Godensio;

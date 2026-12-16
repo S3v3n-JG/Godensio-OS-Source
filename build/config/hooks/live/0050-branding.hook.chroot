@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+# Boot animation
+plymouth-set-default-theme godensio || true
+# Icons, cursor and look
+gtk-update-icon-cache -f /usr/share/icons/Godensio || true
+# Firefox: DRM (Widevine) on and locked, Godensio start page
+install -d /usr/lib/firefox/distribution /etc/firefox/policies
+cp /usr/share/godensio/firefox/policies.json /etc/firefox/policies/policies.json
+# Automatic updates on for everything
+systemctl enable godensio-flatpak-update.timer || true
+systemctl enable unattended-upgrades.service || true
+# Snapshot rule for updates
+systemctl enable godensio-first-boot.service || true

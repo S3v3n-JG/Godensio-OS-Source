@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Teacher Desk
+Comment=Lesson plans, quizzes, gradebook and attendance
+Exec=chromium --app=https://s3v3n-jg.github.io/Godensio-Desk-Releases/teacher/ --class=godensio-teacher-desk --user-data-dir=%h/.local/share/godensio/godensio-teacher-desk
+Icon=godensio-teacher-desk
+StartupWMClass=godensio-teacher-desk
+Categories=Office;Godensio;

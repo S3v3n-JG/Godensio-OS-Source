@@ -1,0 +1,107 @@
+import QtQuick
+import QtQuick.Layouts
+import org.kde.plasma.plasmoid
+import org.kde.plasma.core as PlasmaCore
+import org.kde.plasma.components as PlasmaComponents
+import org.kde.plasma.plasma5support as P5Support
+import org.kde.kirigami as Kirigami
+
+PlasmoidItem {
+    id: root
+    // In tablet mode Start fills the screen, like the Godensio tablet home
+    readonly property bool tablet: Kirigami.Settings.tabletMode
+    preferredRepresentation: compactRepresentation
+
+    // Live content shown on the back of each tile. Apps can update these lines later through a D-Bus hook.
+    readonly property var live: ({
+        "godensio-office-desk": ["recent", "Term report.docx"],
+        "godensio-mix-desk": ["now playing", "UFO (2026)"],
+        "org.kde.merkuro.calendar": ["Staff meeting", "10:30"],
+        "org.kde.kweather": ["32° sunny"],
+        "godensio-email-desk": ["2 new"],
+        "godensio-teacher-desk": ["3 classes today"],
+        "org.kde.discover": ["Apps up to date"],
+        "godensio-link": ["Phone connected"]
+    })
+    readonly property var colors: ({
+        "godensio-office-desk": "#C4301A", "godensio-mix-desk": "#A8651B", "godensio-email-desk": "#1E6FB8",
+        "godensio-teacher-desk": "#7A5CFF", "godensio-studio-desk": "#5B3A22", "godensio-song-mastering-desk": "#2A1A0C",
+        "godensio-video-editing-desk": "#2E1F55", "godensio-stream-desk": "#B81D24", "org.kde.discover": "#1E7A46",
+        "systemsettings": "#5A5247", "org.kde.dolphin": "#5B3A22", "firefox-esr": "#2C6FD6", "godensio-link": "#1E7A46",
+        "org.kde.merkuro.calendar": "#C4301A", "org.kde.kweather": "#2C6FD6"
+    })
+
+    P5Support.DataSource {
+        id: runner
+        engine: "executable"
+        connectedSources: []
+        onNewData: (source) => disconnectSource(source)
+    }
+    function launch(id) {
+        runner.connectSource("kioclient exec " + id + ".desktop")
+        root.expanded = false
+    }
+    function niceName(id) {
+        return id.replace(/^godensio-/, "").replace(/^org\.kde\./, "").split(/[-.]/)
+                 .map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
+    }
+
+    compactRepresentation: MouseArea {
+        Layout.minimumWidth: Kirigami.Units.iconSizes.medium
+        onClicked: root.expanded = !root.expanded
+        Rectangle { // amber button, like the landing page
+            anchors.fill: parent; anchors.margins: 2; radius: 10
+            gradient: Gradient { GradientStop { position: 0; color: "#FFD38C" } GradientStop { position: 1; color: "#F0A53A" } }
+            Kirigami.Icon { anchors.centerIn: parent; source: "godensio"; width: parent.height * 0.72; height: width }
+        }
+        Accessible.name: "Start"
+    }
+
+    fullRepresentation: Item {
+        Layout.preferredWidth: root.tablet ? Screen.width : Kirigami.Units.gridUnit * 44
+        Layout.preferredHeight: root.tablet ? Screen.height : Kirigami.Units.gridUnit * 36
+        readonly property real cell: (width - Kirigami.Units.largeSpacing * 2 - 5 * 10) / 6
+
+        ColumnLayout {
+            anchors.fill: parent
+            anchors.margins: Kirigami.Units.largeSpacing
+            spacing: Kirigami.Units.largeSpacing
+            RowLayout {
+                Kirigami.Icon { source: "godensio"; implicitWidth: 40; implicitHeight: 40 }
+                Kirigami.Heading { text: "Godensio"; level: 1; font.family: "Archivo"; font.weight: Font.ExtraBold }
+                Item { Layout.fillWidth: true }
+                PlasmaComponents.TextField { id: search; placeholderText: "Search apps, files, settings"; Layout.preferredWidth: Kirigami.Units.gridUnit * 16
+                    onAccepted: runner.connectSource("krunner --replace -- '" + text.replace(/'/g, "") + "'") }
+            }
+            GridLayout {
+                id: grid
+                columns: 6; rowSpacing: 10; columnSpacing: 10
+                Layout.fillWidth: true
+                Repeater {
+                    model: Plasmoid.configuration.tiles
+                    Tile {
+                        readonly property var parts: modelData.split("|")
+                        appId: parts[0]
+                        name: root.niceName(parts[0])
+                        iconName: parts[0]
+                        tileColor: root.colors[parts[0]] || "#5B3A22"
+                        liveLines: root.live[parts[0]] || []
+                        Layout.columnSpan: Number(parts[1]); Layout.rowSpan: Number(parts[2])
+                        Layout.preferredWidth: Number(parts[1]) * cell + (Number(parts[1]) - 1) * 10
+                        Layout.preferredHeight: Number(parts[2]) * 84 + (Number(parts[2]) - 1) * 10
+                        onLaunch: (id) => root.launch(id)
+                    }
+                }
+            }
+            Item { Layout.fillHeight: true }
+        }
+        Timer { // flip one live tile at a time
+            interval: 1800; repeat: true; running: Plasmoid.configuration.liveTiles && root.expanded
+            onTriggered: {
+                const live = []
+                for (let i = 0; i < grid.children.length; i++) { const t = grid.children[i]; if (t.liveLines && t.liveLines.length) live.push(t) }
+                if (live.length) { const t = live[Math.floor(Math.random() * live.length)]; t.flipped = !t.flipped }
+            }
+        }
+    }
+}

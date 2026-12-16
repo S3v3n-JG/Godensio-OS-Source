@@ -1,0 +1,4 @@
+This folder is where a certified Godensio device places its vendor DRM parts:
+  oemcrypto-check     returns 0 when the device's L1 OEMCrypto (inside the TEE) is present and provisioned
+  liboemcrypto.so     the device's OEMCrypto library, supplied with the Widevine certification
+On PCs and laptops this folder stays empty and streaming uses Widevine L3.

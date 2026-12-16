@@ -1,0 +1,27 @@
+---
+componentName: godensio
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+windowExpanding: normal
+windowSize: 1000px,640px
+windowPlacement: center
+strings:
+    productName: Godensio OS
+    shortProductName: Godensio
+    version: ""
+    shortVersion: ""
+    versionedName: Godensio OS
+    shortVersionedName: Godensio
+    bootloaderEntryName: Godensio
+    productUrl: https://s3v3n-jg.github.io/Godensio-Desk-Releases/
+images:
+    productLogo: "logo.png"
+    productIcon: "logo.png"
+    productWelcome: "wallpaper.png"
+slideshow: "show.qml"
+slideshowAPI: 2
+style:
+    SidebarBackground: "#5B3A22"
+    SidebarText: "#F3E9D2"
+    SidebarTextCurrent: "#2B2620"
+    SidebarBackgroundCurrent: "#F0A53A"

@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo || true
+mkdir -p /var/lib/godensio && touch /var/lib/godensio/first-boot-done

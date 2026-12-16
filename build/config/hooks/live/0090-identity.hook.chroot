@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+cat > /etc/os-release <<EOF
+PRETTY_NAME="Godensio OS"
+NAME="Godensio OS"
+VERSION_ID="${GODENSIO_VERSION:-test}"
+VERSION="${GODENSIO_VERSION:-test} (trixie base)"
+VERSION_CODENAME=trixie
+ID=godensio
+ID_LIKE=debian
+HOME_URL="https://s3v3n-jg.github.io/Godensio-Desk-Releases/"
+LOGO=godensio
+EOF
+echo "Godensio OS \\n \\l" > /etc/issue

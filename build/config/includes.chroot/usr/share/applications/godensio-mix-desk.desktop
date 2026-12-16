@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mix Desk
+Comment=Automix your playlists
+Exec=chromium --app=https://s3v3n-jg.github.io/Godensio-Desk-Releases/mixdesk/ --class=godensio-mix-desk --user-data-dir=%h/.local/share/godensio/godensio-mix-desk
+Icon=godensio-mix-desk
+StartupWMClass=godensio-mix-desk
+Categories=Office;Godensio;

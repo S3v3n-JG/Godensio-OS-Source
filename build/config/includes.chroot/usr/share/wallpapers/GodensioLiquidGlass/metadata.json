@@ -1,0 +1,12 @@
+{
+  "KPlugin": {
+    "Id": "GodensioLiquidGlass",
+    "Name": "Godensio LiquidGlass",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "CC-BY-SA-4.0"
+  }
+}

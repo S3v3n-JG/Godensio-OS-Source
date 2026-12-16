@@ -1,0 +1,9 @@
+[General]
+ColorScheme=GodensioReceiver
+font=Archivo,10,-1,5,400,0,0,0,0,0
+
+[Icons]
+Theme=Godensio
+
+[KDE]
+LookAndFeelPackage=org.godensio.receiver

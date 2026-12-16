@@ -1,0 +1,11 @@
+build/.build/
+build/chroot/
+build/binary/
+build/cache/
+build/*.iso
+build/*.log
+build/config/binary
+build/config/bootstrap
+build/config/chroot
+build/config/common
+build/config/source

@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.liquidglass",
+    "Name": "Godensio Liquid Glass",
+    "Description": "From Godensio Launcher: night sky, frosted glass tiles and 8 accent colors",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-MainScript": "defaults"
+}

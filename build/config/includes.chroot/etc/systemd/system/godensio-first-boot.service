@@ -1,0 +1,13 @@
+[Unit]
+Description=Godensio first boot setup (Flathub, update channel)
+ConditionPathExists=!/var/lib/godensio/first-boot-done
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/lib/godensio/first-boot
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

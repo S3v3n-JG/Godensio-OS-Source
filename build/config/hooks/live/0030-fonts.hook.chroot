@@ -1,0 +1,10 @@
+#!/bin/sh
+# Archivo (SIL Open Font License), the Godensio typeface
+set -e
+d=/usr/share/fonts/truetype/archivo
+install -d "$d"
+base=https://github.com/google/fonts/raw/main/ofl/archivo
+curl -fsSL "$base/Archivo%5Bwdth,wght%5D.ttf" -o "$d/Archivo[wdth,wght].ttf"
+curl -fsSL "$base/Archivo-Italic%5Bwdth,wght%5D.ttf" -o "$d/Archivo-Italic[wdth,wght].ttf"
+curl -fsSL "$base/OFL.txt" -o "$d/OFL.txt"
+fc-cache -f

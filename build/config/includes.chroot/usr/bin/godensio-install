@@ -1,0 +1,16 @@
+#!/bin/sh
+# Opens Android (.apk), Windows (.exe .msi) and Linux (.deb) installers
+f="$1"; [ -f "$f" ] || exit 1
+name=$(basename "$f")
+case "$(echo "$name" | tr 'A-Z' 'a-z')" in
+  *.apk)
+    kdialog --title "Install Android app" --yesno "Install $name?\n\nIt runs in the built-in Android layer, in its own window." || exit 0
+    godensio-android-setup --quiet || exit 1
+    waydroid app install "$f" && kdialog --passivepopup "$name is installed and pinned to Start" 5 ;;
+  *.exe|*.msi)
+    kdialog --title "Install Windows program" --yesno "Install $name?\n\nIt runs in Windows compatibility mode. Most programs work; some games and drivers may not." || exit 0
+    case "$name" in *.msi|*.MSI) wine msiexec /i "$f" ;; *) wine start /unix "$f" ;; esac ;;
+  *.deb)
+    exec plasma-discover --local-filename "$f" ;;
+  *) kdialog --sorry "Godensio can't install this kind of file." ;;
+esac

@@ -1,0 +1,24 @@
+# Brushed aluminium background with the animated logo (frames 0..47), wordmark and dial progress bar
+Window.SetBackgroundTopColor(0.922, 0.910, 0.882);
+Window.SetBackgroundBottomColor(0.839, 0.824, 0.788);
+W = Window.GetWidth(); H = Window.GetHeight();
+for (i = 0; i < 48; i++) frames[i] = Image("logo-" + i + ".png");
+logo = Sprite(frames[0]);
+logo.SetX(W / 2 - frames[0].GetWidth() / 2); logo.SetY(H / 2 - frames[0].GetHeight() + 20);
+word = Sprite(Image("wordmark.png"));
+word.SetX(W / 2 - word.GetImage().GetWidth() / 2); word.SetY(H / 2 + 50); word.SetOpacity(0);
+track = Sprite(Image("track.png")); track.SetX(W / 2 - 170); track.SetY(H / 2 + 140);
+fillimg = Image("fill.png"); fill = Sprite(); fill.SetX(W / 2 - 167); fill.SetY(H / 2 + 143);
+t = 0;
+fun refresh() {
+  t++;
+  f = Math.Int(t / 2); if (f > 47) f = 47;
+  logo.SetImage(frames[f]);
+  if (t > 70) word.SetOpacity(Math.Min((t - 70) / 20, 1));
+}
+Plymouth.SetRefreshFunction(refresh);
+fun progress(duration, p) {
+  w = Math.Int(334 * p); if (w < 1) w = 1;
+  fill.SetImage(fillimg.Scale(w, 8));
+}
+Plymouth.SetBootProgressFunction(progress);

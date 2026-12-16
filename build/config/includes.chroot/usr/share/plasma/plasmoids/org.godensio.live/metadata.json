@@ -1,0 +1,18 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.live",
+    "Name": "Godensio Live Activities",
+    "Description": "Now playing, downloads, file transfers and timers in one pill",
+    "Icon": "godensio",
+    "Category": "System Information",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

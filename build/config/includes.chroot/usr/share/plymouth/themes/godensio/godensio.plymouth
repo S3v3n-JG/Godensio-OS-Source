@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Godensio
+Description=The Godensio logo draws itself, the needle sweeps and locks, then the dial fills
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/godensio
+ScriptFile=/usr/share/plymouth/themes/godensio/godensio.script

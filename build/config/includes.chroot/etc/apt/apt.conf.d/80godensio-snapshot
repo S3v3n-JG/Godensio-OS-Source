@@ -1,0 +1,2 @@
+// Take a system snapshot before packages change, so any update can be rolled back
+DPkg::Pre-Invoke { "/usr/lib/godensio/snapshot-before-update || true"; };

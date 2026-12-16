@@ -1,0 +1,72 @@
+name: Build Godensio OS ISO
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish a release (only when you say push). Off = test build with no version number."
+        type: boolean
+        default: false
+      version:
+        description: "Version for a release, for example 1.0.0 (ignored for test builds)"
+        type: string
+        default: ""
+
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    container:
+      image: debian:trixie
+      options: --privileged
+    steps:
+      - name: Get the source
+        uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          apt-get update
+          apt-get install -y live-build librsvg2-bin python3 curl ca-certificates git
+
+      - name: Name this build
+        run: |
+          if [ "${{ inputs.release }}" = "true" ]; then
+            [ -n "${{ inputs.version }}" ] || { echo "A release needs a version"; exit 1; }
+            echo "GODENSIO_VERSION=${{ inputs.version }}" >> "$GITHUB_ENV"
+          else
+            echo "GODENSIO_VERSION=test-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build the ISO
+        working-directory: build
+        run: |
+          python3 ../branding/boot/make-frames.py config/includes.chroot/usr/share/godensio/branding/frames
+          lb clean --purge
+          lb config
+          lb build
+          ls -lh *.iso
+
+      - name: Split if over 2 GB
+        working-directory: build
+        run: |
+          for f in *.iso; do
+            sha256sum "$f" > "$f.sha256"
+            if [ "$(stat -c%s "$f")" -gt 2000000000 ]; then split -b 1900M -d "$f" "$f.part"; rm "$f"; fi
+          done
+
+      - name: Keep test build (no version number)
+        if: ${{ inputs.release != true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: godensio-os-${{ env.GODENSIO_VERSION }}
+          path: build/godensio-os-*
+
+      - name: Publish release to Godensio-Desk-Releases
+        if: ${{ inputs.release == true }}
+        env:
+          GH_TOKEN: ${{ secrets.GODENSIO_RELEASES_TOKEN }}
+        run: |
+          apt-get install -y gh
+          gh release create "os-${{ inputs.version }}" build/godensio-os-* \
+            --repo S3v3n-JG/Godensio-Desk-Releases \
+            --title "Godensio OS ${{ inputs.version }}" \
+            --notes "Godensio OS ${{ inputs.version }} for PCs and laptops (amd64)."

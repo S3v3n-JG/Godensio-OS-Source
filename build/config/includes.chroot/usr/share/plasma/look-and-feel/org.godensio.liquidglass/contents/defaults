@@ -1,0 +1,17 @@
+[kdeglobals][General]
+ColorScheme=GodensioLiquidGlass
+font=Archivo,10,-1,5,400,0,0,0,0,0
+
+[kdeglobals][Icons]
+Theme=Godensio
+
+[kwinrc][Plugins]
+blurEnabled=true
+contrastEnabled=true
+
+[kwinrc][Effect-blur]
+BlurStrength=10
+NoiseStrength=2
+
+[Wallpaper]
+Image=GodensioLiquidGlass

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Song Mastering Desk
+Comment=Mix and master songs
+Exec=chromium --app=file:///opt/godensio/desk/index.html#mastering --class=godensio-song-mastering-desk --user-data-dir=%h/.local/share/godensio/godensio-song-mastering-desk
+Icon=godensio-song-mastering-desk
+StartupWMClass=godensio-song-mastering-desk
+Categories=Office;Godensio;

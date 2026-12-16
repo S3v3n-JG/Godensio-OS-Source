@@ -1,0 +1,18 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.start",
+    "Name": "Godensio Start",
+    "Description": "Metro live tiles for your apps",
+    "Icon": "godensio",
+    "Category": "Application Launchers",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

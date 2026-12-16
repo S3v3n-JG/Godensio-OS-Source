@@ -1,0 +1,19 @@
+#!/bin/sh
+# Hardware check and one-click drivers. Run with --check to only print the report.
+report() {
+  echo "Godensio hardware check"
+  echo "Wi-Fi:      $(nmcli -t -f TYPE,STATE device 2>/dev/null | grep -q '^wifi:' && echo works || echo 'not found')"
+  echo "Bluetooth:  $( [ -d /sys/class/bluetooth ] && ls /sys/class/bluetooth | grep -q . && echo works || echo 'not found')"
+  echo "Sound:      $(pactl info >/dev/null 2>&1 && echo works || echo 'check needed')"
+  echo "Camera:     $(ls /dev/video* >/dev/null 2>&1 && echo works || echo 'not found')"
+  echo "Touch:      $(grep -qi touch /proc/bus/input/devices && echo works || echo 'not found')"
+  echo "Battery:    $(ls /sys/class/power_supply/BAT* >/dev/null 2>&1 && echo works || echo 'none (desktop PC)')"
+  echo "Graphics:   $(lspci 2>/dev/null | grep -Ei 'vga|3d' | sed 's/.*: //' | head -n1)"
+  echo "Printers:   $(lpstat -e 2>/dev/null | wc -l) found, no driver needed for most"
+}
+report
+[ "$1" = "--check" ] && exit 0
+if command -v nvidia-detect >/dev/null && nvidia-detect 2>/dev/null | grep -q 'It is recommended to install'; then
+  pkg=$(nvidia-detect | awk '/install the/{getline; print $1}')
+  kdialog --yesno "A faster graphics driver is available: $pkg\n\nA backup system core is kept, so you can go back." && pkexec apt-get install -y "$pkg" linux-headers-amd64
+fi

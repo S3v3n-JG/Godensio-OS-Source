@@ -1,0 +1,51 @@
+# Desktop: KDE Plasma 6 underneath, Godensio on top
+kde-plasma-desktop
+plasma-workspace
+plasma-nm
+plasma-pa
+bluedevil
+powerdevil
+kscreen
+kwin-wayland
+sddm
+xdg-desktop-portal-kde
+maliit-keyboard
+iio-sensor-proxy
+# Boot animation and login
+plymouth
+plymouth-themes
+librsvg2-bin
+# Everyday apps
+dolphin
+konsole
+kate
+okular
+gwenview
+ark
+spectacle
+kcalc
+kclock
+kweather
+merkuro
+elisa
+skanlite
+print-manager
+partitionmanager
+# Browsers: Firefox ESR (downloads Widevine by itself) and Chromium (Godensio desks in app windows)
+firefox-esr
+chromium
+# Phone link
+kdeconnect
+# Store, Flathub, firmware updates
+plasma-discover
+plasma-discover-backend-flatpak
+plasma-discover-backend-fwupd
+flatpak
+fwupd
+# Installer that creates the local profile
+calamares
+calamares-settings-debian
+# Fonts
+fonts-noto
+fonts-noto-color-emoji
+fonts-noto-cjk

@@ -1,0 +1,43 @@
+# Hardware and drivers
+firmware-linux-free
+firmware-linux-nonfree
+firmware-misc-nonfree
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-amd-graphics
+firmware-sof-signed
+intel-microcode
+amd64-microcode
+nvidia-detect
+mesa-vulkan-drivers
+va-driver-all
+# Printers and scanners that need no driver
+cups
+ipp-usb
+sane-airscan
+# Automatic updates and safety net
+unattended-upgrades
+apt-listchanges
+timeshift
+rsync
+btrfs-progs
+# Secure boot and hardware security (needed for the DRM path, see docs/WIDEVINE.md)
+shim-signed
+grub-efi-amd64-signed
+mokutil
+tpm2-tools
+# Windows programs
+wine
+wine64
+winetricks
+# Tools used by Godensio scripts
+curl
+gnupg
+ca-certificates
+jq
+xdg-utils
+desktop-file-utils
+python3
+python3-gi

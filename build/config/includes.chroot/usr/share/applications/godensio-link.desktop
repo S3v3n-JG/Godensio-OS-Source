@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Godensio Link
+Comment=Connect your phone: files, texts, notifications and remote
+Exec=kdeconnect-app
+Icon=godensio-link
+Categories=Network;Godensio;

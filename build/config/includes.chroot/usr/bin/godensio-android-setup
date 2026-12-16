@@ -1,0 +1,5 @@
+#!/bin/sh
+# Prepares the Android layer the first time an Android app is installed
+[ -d /var/lib/waydroid/images ] && [ -n "$(ls -A /var/lib/waydroid/images 2>/dev/null)" ] && exit 0
+[ "$1" = "--quiet" ] || kdialog --msgbox "Godensio will download the Android layer once (about 1 GB)."
+pkexec waydroid init && pkexec systemctl enable --now waydroid-container

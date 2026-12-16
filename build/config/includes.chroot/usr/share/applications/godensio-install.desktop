@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install app
+Comment=Install Android, Windows and Linux apps from a file
+Exec=godensio-install %f
+Icon=system-software-install
+NoDisplay=true
+MimeType=application/vnd.android.package-archive;application/x-ms-dos-executable;application/x-msdownload;application/x-msi;application/x-ole-storage;application/vnd.debian.binary-package;

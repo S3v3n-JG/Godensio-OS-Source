@@ -1,0 +1,8 @@
+#!/bin/sh
+# Windows programs (32-bit support for older installers) and the Android layer
+set -e
+dpkg --add-architecture i386
+apt-get update
+apt-get install -y --no-install-recommends wine32:i386
+apt-get install -y waydroid
+# Android images are downloaded on first use by "godensio-android-setup", not shipped in the ISO

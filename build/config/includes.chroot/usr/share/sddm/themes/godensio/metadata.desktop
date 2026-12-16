@@ -1,0 +1,8 @@
+[SddmGreeterTheme]
+Name=Godensio
+Description=Godensio Receiver sign-in: dial clock, local profile, PIN
+Type=sddm-theme
+Version=1.0
+MainScript=Main.qml
+ConfigFile=theme.conf
+QtVersion=6

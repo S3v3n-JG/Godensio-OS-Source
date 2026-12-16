@@ -1,0 +1,16 @@
+#!/bin/sh
+# Preinstall every Godensio desk. Web builds come from Godensio-Desk-Releases and open in their own app window.
+set -e
+R=https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download
+P=https://s3v3n-jg.github.io/Godensio-Desk-Releases
+DESK_VERSION="${GODENSIO_DESK_VERSION:-1.2.0}"
+install -d /opt/godensio
+cd /tmp
+curl -fsSL "$R/$DESK_VERSION/Godensio-Desk-Web.zip" -o desk.zip
+rm -rf /opt/godensio/desk && mkdir -p /opt/godensio/desk && cd /opt/godensio/desk && unzip -q /tmp/desk.zip && rm /tmp/desk.zip
+# Teacher Desk and Mix Desk are served from GitHub Pages and also kept for offline start
+for app in teacher mixdesk; do
+  mkdir -p /opt/godensio/$app
+  curl -fsSL "$P/$app/index.html" -o /opt/godensio/$app/index.html || true
+done
+update-desktop-database /usr/share/applications || true

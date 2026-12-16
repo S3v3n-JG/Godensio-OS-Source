@@ -1,0 +1,32 @@
+{
+  "policies": {
+    "EncryptedMediaExtensions": {
+      "Enabled": true,
+      "Locked": true
+    },
+    "DisableTelemetry": true,
+    "Homepage": {
+      "URL": "https://s3v3n-jg.github.io/Godensio-Desk-Releases/",
+      "StartPage": "homepage"
+    },
+    "DisplayBookmarksToolbar": "never",
+    "Preferences": {
+      "media.gmp-widevinecdm.visible": {
+        "Value": true,
+        "Status": "locked"
+      },
+      "media.gmp-widevinecdm.enabled": {
+        "Value": true,
+        "Status": "locked"
+      },
+      "media.eme.enabled": {
+        "Value": true,
+        "Status": "locked"
+      },
+      "media.ffmpeg.vaapi.enabled": {
+        "Value": true,
+        "Status": "default"
+      }
+    }
+  }
+}

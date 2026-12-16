@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.receiver",
+    "Name": "Godensio Receiver",
+    "Description": "The Godensio landing page look: brushed aluminium, walnut, amber dial and red needle",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-MainScript": "defaults"
+}

@@ -1,0 +1,9 @@
+#!/bin/sh
+# At most one snapshot every 6 hours; keeps the last 5 "before update" snapshots
+stamp=/var/lib/godensio/last-snapshot
+mkdir -p /var/lib/godensio
+now=$(date +%s); last=$(cat "$stamp" 2>/dev/null || echo 0)
+[ $((now - last)) -lt 21600 ] && exit 0
+command -v timeshift >/dev/null || exit 0
+timeshift --create --comments "Before update" --tags D --scripted >/dev/null 2>&1 && echo "$now" > "$stamp"
+exit 0

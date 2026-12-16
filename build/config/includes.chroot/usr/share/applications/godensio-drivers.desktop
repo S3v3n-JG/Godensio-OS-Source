@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Drivers and hardware
+Comment=Check your hardware and install extra drivers
+Exec=konsole --hold -e godensio-drivers
+Icon=jockey
+Categories=Settings;HardwareSettings;

@@ -1,0 +1,22 @@
+#!/bin/sh
+# Shows what protected streaming this device supports.
+# PCs and laptops: Widevine L3 (software). L1 needs certified Godensio hardware, see /usr/share/doc/godensio/WIDEVINE.md
+echo "Godensio OS protected streaming"
+echo "--------------------------------"
+found=""
+for d in "$HOME"/.mozilla/firefox/*/gmp-widevinecdm/*; do
+  [ -e "$d/libwidevinecdm.so" ] && found="$d"
+done
+if [ -n "$found" ]; then
+  echo "Widevine in Firefox: installed ($(basename "$found"))"
+else
+  echo "Widevine in Firefox: not downloaded yet. Open Firefox once; it downloads Widevine on its own."
+fi
+if [ -e /opt/google/chrome/WidevineCdm ]; then echo "Widevine in Google Chrome: installed"; fi
+level="L3 (software)"
+if [ -x /usr/lib/godensio/drm/oemcrypto-check ] && /usr/lib/godensio/drm/oemcrypto-check >/dev/null 2>&1; then
+  level="L1 (certified hardware)"
+fi
+echo "Security level: $level"
+if command -v mokutil >/dev/null 2>&1; then echo "Secure Boot: $(mokutil --sb-state 2>/dev/null | head -n1)"; fi
+if [ -e /dev/tpmrm0 ]; then echo "TPM: present"; else echo "TPM: not found"; fi
