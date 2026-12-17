@@ -5,5 +5,6 @@ echo "deb [signed-by=/usr/share/keyrings/waydroid.gpg] https://repo.waydro.id/ t
 # Godensio update channel: turned on once its signing key is in includes.chroot/usr/share/keyrings
 if [ -s /usr/share/keyrings/godensio-archive.gpg ]; then
   echo "deb [signed-by=/usr/share/keyrings/godensio-archive.gpg] https://s3v3n-jg.github.io/Godensio-Desk-Releases/apt trixie main" > /etc/apt/sources.list.d/godensio.list
+  apt-get update || true   # the channel may still be empty before the first release
 fi
 apt-get update

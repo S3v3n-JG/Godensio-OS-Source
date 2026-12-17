@@ -28,7 +28,7 @@ jobs:
       - name: Install build tools
         run: |
           apt-get update
-          apt-get install -y live-build librsvg2-bin python3 curl ca-certificates git
+          apt-get install -y live-build librsvg2-bin python3 curl ca-certificates git dpkg-dev apt-utils gnupg
 
       - name: Check every package name exists in Debian 13
         run: |
@@ -50,6 +50,17 @@ jobs:
             echo "GODENSIO_VERSION=test-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
           fi
 
+      - name: Make the godensio-desktop package (Godensio's own files, updated through the Godensio channel)
+        run: |
+          V="${GODENSIO_VERSION}"; case "$V" in test-*) V="0.0.${GITHUB_RUN_NUMBER}";; esac
+          P=pkg/godensio-desktop; rm -rf pkg; mkdir -p "$P/DEBIAN"
+          cp -a build/config/includes.chroot/. "$P/"
+          rm -rf "$P/etc/skel"
+          printf 'Package: godensio-desktop\nVersion: %s\nArchitecture: all\nMaintainer: Godensio <godensio@users.noreply.github.com>\nDepends: plasma-workspace, sddm, plymouth\nSection: x11\nPriority: optional\nDescription: Godensio OS look, Start, Live Activities, icons and system settings\n' "$V" > "$P/DEBIAN/control"
+          mkdir -p build/config/packages.chroot
+          dpkg-deb --root-owner-group --build "$P" "build/config/packages.chroot/godensio-desktop_${V}_all.deb"
+          echo "GODENSIO_PKG_VERSION=$V" >> "$GITHUB_ENV"
+
       - name: Build the ISO
         working-directory: build
         run: |
@@ -67,12 +78,37 @@ jobs:
             if [ "$(stat -c%s "$f")" -gt 2147000000 ]; then split -b 1900M -d "$f" "$f.part"; rm "$f"; fi
           done
 
-      - name: Keep test build (no version number)
-        if: ${{ inputs.release != true }}
+      - name: Keep the ISO as a workflow file (test builds have no version number)
         uses: actions/upload-artifact@v4
         with:
-          name: godensio-os-${{ env.GODENSIO_VERSION }}
+          name: godensio-os-iso
           path: build/godensio-os-*
+          retention-days: ${{ inputs.release == true && 7 || 90 }}
+
+      - name: Publish godensio-desktop to the Godensio update channel
+        if: ${{ inputs.release == true }}
+        env:
+          GH_TOKEN: ${{ secrets.GODENSIO_RELEASES_TOKEN }}
+          APT_KEY: ${{ secrets.GODENSIO_APT_KEY }}
+        run: |
+          export GNUPGHOME=$(mktemp -d)
+          echo "$APT_KEY" | gpg --batch --import
+          git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/S3v3n-JG/Godensio-Desk-Releases" rel
+          A=rel/apt; mkdir -p "$A/pool/main" "$A/dists/trixie/main/binary-amd64" "$A/dists/trixie/main/binary-all"
+          cp build/config/packages.chroot/godensio-desktop_*_all.deb "$A/pool/main/"
+          cd "$A"
+          apt-ftparchive packages pool > dists/trixie/main/binary-amd64/Packages
+          cp dists/trixie/main/binary-amd64/Packages dists/trixie/main/binary-all/Packages
+          for d in binary-amd64 binary-all; do gzip -kf9 dists/trixie/main/$d/Packages; done
+          apt-ftparchive -o APT::FTPArchive::Release::Origin=Godensio -o APT::FTPArchive::Release::Label=Godensio \
+            -o APT::FTPArchive::Release::Suite=trixie -o APT::FTPArchive::Release::Codename=trixie \
+            -o APT::FTPArchive::Release::Architectures="amd64 all" -o APT::FTPArchive::Release::Components=main \
+            release dists/trixie > dists/trixie/Release
+          gpg --batch --yes --clearsign -o dists/trixie/InRelease dists/trixie/Release
+          gpg --batch --yes -abs -o dists/trixie/Release.gpg dists/trixie/Release
+          cd ..
+          git config user.name Godensio && git config user.email godensio@users.noreply.github.com
+          git add apt && git commit -qm "Godensio update channel: godensio-desktop ${GODENSIO_PKG_VERSION}" && git push -q origin HEAD
 
       - name: Publish release to Godensio-Desk-Releases
         if: ${{ inputs.release == true }}
@@ -101,3 +137,52 @@ jobs:
           gh api -X PUT repos/S3v3n-JG/Godensio-Desk-Releases/contents/os/feed.json \
             -f message="Godensio OS $V" -f sha="$SHA" -f content="$(base64 -w0 feed.json)" \
             -f committer[name]="Godensio" -f committer[email]="godensio@users.noreply.github.com"
+
+  boot-test:
+    needs: iso
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        firmware: [uefi, bios]
+    steps:
+      - name: Get the ISO
+        uses: actions/download-artifact@v4
+        with:
+          name: godensio-os-iso
+          path: iso
+
+      - name: Install the virtual machine
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq qemu-system-x86 ovmf imagemagick socat
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666"' | sudo tee /etc/udev/rules.d/99-kvm.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+
+      - name: Start Godensio OS and take screenshots
+        run: |
+          ISO=$(ls iso/*.iso | head -n1)
+          FW=""; [ "${{ matrix.firmware }}" = "uefi" ] && FW="-bios /usr/share/ovmf/OVMF.fd"
+          qemu-system-x86_64 -enable-kvm -m 6144 -smp 4 -cpu host $FW -cdrom "$ISO" -boot d \
+            -vga virtio -display none -monitor unix:/tmp/mon,server,nowait -daemonize
+          mkdir -p shots
+          shot() { echo "screendump /tmp/s.ppm" | socat - UNIX-CONNECT:/tmp/mon >/dev/null; sleep 2; convert /tmp/s.ppm "shots/${{ matrix.firmware }}-$1.png"; }
+          sleep 8;  shot 01-boot-menu
+          echo "sendkey ret" | socat - UNIX-CONNECT:/tmp/mon >/dev/null
+          sleep 6;  shot 02-startup-animation-a
+          sleep 4;  shot 03-startup-animation-b
+          sleep 50; shot 04-sign-in-or-desktop
+          sleep 60; shot 05-desktop
+          echo "sendkey meta_l" | socat - UNIX-CONNECT:/tmp/mon >/dev/null
+          sleep 6;  shot 06-start
+          ls -l shots
+
+      - name: Save the screenshots to the boot-screens branch
+        run: |
+          git clone --depth 1 --branch boot-screens "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out 2>/dev/null || { git init -q out; git -C out checkout -q -b boot-screens; git -C out remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"; }
+          mkdir -p "out/${{ github.run_id }}" && cp shots/*.png "out/${{ github.run_id }}/"
+          cd out && git config user.name Godensio && git config user.email godensio@users.noreply.github.com
+          git add -A && git commit -qm "Boot screenshots ${{ matrix.firmware }} run ${{ github.run_id }}"
+          for i in 1 2 3; do git pull -q --rebase origin boot-screens 2>/dev/null; git push -q origin boot-screens && break; sleep 5; done

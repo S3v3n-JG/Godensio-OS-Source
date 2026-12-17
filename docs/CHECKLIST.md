@@ -12,7 +12,7 @@ Needs a real build and a test machine:
 - [ ] Start and Live Activities widgets load on Plasma 6 (they use Plasma's media and job models)
 - [ ] Godensio desks open from their tiles (each desk opens its own folder in the web build: office/, email/, studio/, mastering/, video/)
 - [ ] Stream Desk launcher points at its real address once it is published
-- [ ] Godensio apt channel: create the signing key and publish `apt/` in Godensio-Desk-Releases
+- [x] Godensio apt channel signing key created (public key in the OS; private key is the GitHub secret GODENSIO_APT_KEY)
 - [ ] Waydroid first-run download and APK install
 - [ ] Wine install of a sample `.exe` and `.msi`
 - [ ] Widevine download in Firefox and playback on a test stream
