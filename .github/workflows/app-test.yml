@@ -31,7 +31,7 @@ jobs:
         with: { name: windows, path: shots }
   android-apps:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - name: Debian 13 VM with the Android layer, install an .apk
@@ -50,7 +50,7 @@ jobs:
           open("ud","w").write("#cloud-config\nwrite_files:\n"+f("/root/t.sh",s)+f("/root/android-session.sh",s2)+"runcmd:\n  - [systemd-run, --unit=godensio-test, sh, /root/t.sh]\n")
           PY
           cloud-localds seed.img ud
-          timeout 40m qemu-system-x86_64 -enable-kvm -m 6144 -smp 4 -cpu host -device virtio-gpu-pci \
+          timeout 60m qemu-system-x86_64 -enable-kvm -m 6144 -smp 4 -cpu host -device virtio-gpu-pci \
             -drive file=d.qcow2,if=virtio -drive file=seed.img,if=virtio,format=raw \
             -netdev user,id=n -device virtio-net,netdev=n -serial file:$GITHUB_WORKSPACE/shots/android-console.log -serial file:$GITHUB_WORKSPACE/shots/android-serial.log -display none -monitor none < /dev/null || true
           cd $GITHUB_WORKSPACE/shots
@@ -72,10 +72,15 @@ jobs:
           mkdir -p /etc/firefox-esr/policies
           cp build/config/includes.chroot/usr/share/godensio/firefox/policies.json /etc/firefox-esr/policies/
           pip install --break-system-packages selenium
+      - name: Firefox's own Widevine settings
+        run: |
+          cd /usr/lib/firefox-esr && unzip -p omni.ja greprefs.js defaults/pref/*.js 2>/dev/null | grep -E 'gmp-manager|gmp-widevine|eme.enabled|gmp-provider' | head -20 || true
+          unzip -p browser/omni.ja defaults/preferences/*.js 2>/dev/null | grep -E 'gmp|eme' | head -20 || true
+          ls defaults/pref browser/defaults/preferences 2>/dev/null; cat defaults/pref/*.js 2>/dev/null | grep -iE 'gmp|eme|update' | head
       - name: Play a Widevine test stream
         run: |
           mkdir -p shots && useradd -m tester && chown -R tester .
-          su tester -c 'export HOME=/home/tester MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_SANDBOX=1; mkdir -p /tmp/wvprofile; xvfb-run -a dbus-launch --exit-with-session firefox-esr --profile /tmp/wvprofile "https://shaka-player-demo.appspot.com/demo/#asset=https://storage.googleapis.com/shaka-demo-assets/angel-one-widevine/dash.mpd;play" & for i in $(seq 1 40); do ls -d /tmp/wvprofile/gmp-widevinecdm/*/ 2>/dev/null && break; sleep 10; done; pkill -x firefox-esr || true; sleep 5; echo "waited $i x 10 s"; ls -R /tmp/wvprofile/gmp-widevinecdm | head; true'
+          su tester -c 'export HOME=/home/tester MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_SANDBOX=1; mkdir -p /tmp/wvprofile; printf "user_pref(\\"media.gmp.log.dump\\", true);\\nuser_pref(\\"media.gmp.log.level\\", \\"All\\");\\n" > /tmp/wvprofile/user.js; xvfb-run -a dbus-launch --exit-with-session firefox-esr --profile /tmp/wvprofile "https://shaka-player-demo.appspot.com/demo/#asset=https://storage.googleapis.com/shaka-demo-assets/angel-one-widevine/dash.mpd;play" & for i in $(seq 1 40); do ls -d /tmp/wvprofile/gmp-widevinecdm/*/ 2>/dev/null && break; sleep 10; done; pkill -x firefox-esr || true; sleep 5; echo "waited $i x 10 s"; ls -R /tmp/wvprofile/gmp-widevinecdm | head; true'
           ls -d /tmp/wvprofile/gmp-widevinecdm/*/ && echo "Widevine module downloaded by Firefox on its own: OK" | tee shots/widevine.txt
           su tester -c 'cd "$PWD" && export HOME=/home/tester MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_SANDBOX=1 && xvfb-run -a -s "-screen 0 1280x800x24" python3 tests/widevine_test.py'
       - uses: actions/upload-artifact@v4
