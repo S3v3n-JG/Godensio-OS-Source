@@ -8,7 +8,7 @@ url=$(curl -fsSL "$P/feed.json" | jq -r '.downloads.web // empty' || true)
 if [ -n "$url" ] && curl -fsSL "$url" -o /tmp/desk.zip; then
   cd /opt/godensio/desk && unzip -qo /tmp/desk.zip && rm -f /tmp/desk.zip
   # a zip that holds one folder: move its contents up
-  if [ ! -e index.html ] && [ "$(ls | wc -l)" = 1 ] && [ -d "$(ls)" ]; then d=$(ls); mv "$d"/* . && rmdir "$d"; fi
+  if [ ! -e index.html ] && [ "$(ls | wc -l)" = 1 ] && [ -d "$(ls)" ]; then d=$(ls); cp -a "$d"/. . && rm -rf "$d"; fi
   echo "Godensio Desk web build installed from $url"
 else
   echo "W: could not download Godensio Desk; desks will open online instead"

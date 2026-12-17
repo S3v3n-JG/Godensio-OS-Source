@@ -10,7 +10,7 @@ Needs a real build and a test machine:
 - [ ] `lb build` finishes and the ISO boots on UEFI and BIOS
 - [ ] Boot animation timing on real hardware
 - [ ] Start and Live Activities widgets load on Plasma 6 (they use Plasma's media and job models)
-- [ ] Godensio desks open from their tiles (desk links use `#office`, `#email` and so on; check what Godensio Desk's web build expects)
+- [ ] Godensio desks open from their tiles (each desk opens its own folder in the web build: office/, email/, studio/, mastering/, video/)
 - [ ] Stream Desk launcher points at its real address once it is published
 - [ ] Godensio apt channel: create the signing key and publish `apt/` in Godensio-Desk-Releases
 - [ ] Waydroid first-run download and APK install
