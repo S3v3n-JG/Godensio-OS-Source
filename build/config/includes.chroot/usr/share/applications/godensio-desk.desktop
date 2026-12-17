@@ -2,7 +2,7 @@
 Type=Application
 Name=Godensio Desk
 Comment=All Godensio desks in one place
-Exec=chromium --app=file:///opt/godensio/desk/index.html --class=godensio-desk --user-data-dir=%h/.local/share/godensio/godensio-desk
+Exec=chromium --app=file:///opt/godensio/desk/index.html --class=godensio-desk
 Icon=godensio
 StartupWMClass=godensio-desk
 Categories=Office;Godensio;

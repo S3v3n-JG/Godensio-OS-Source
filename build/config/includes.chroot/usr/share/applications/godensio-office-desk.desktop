@@ -2,7 +2,7 @@
 Type=Application
 Name=Office Desk
 Comment=Documents, spreadsheets, slides, PDFs and images
-Exec=chromium --app=file:///opt/godensio/desk/office/index.html --class=godensio-office-desk --user-data-dir=%h/.local/share/godensio/godensio-office-desk
+Exec=chromium --app=file:///opt/godensio/desk/office/index.html --class=godensio-office-desk
 Icon=godensio-office-desk
 StartupWMClass=godensio-office-desk
 Categories=Office;Godensio;
