@@ -1,5 +1,9 @@
 #!/bin/sh
 # Sets up Windows support the first time a Windows program is installed (one-time download)
 command -v wine >/dev/null 2>&1 && exit 0
+if [ "$(dpkg --print-architecture)" != amd64 ]; then
+  kdialog --sorry "Windows programs need a PC with an Intel or AMD processor. Look for a Linux or Android version in the Store."
+  exit 1
+fi
 [ "$1" = "--quiet" ] || kdialog --msgbox "Godensio will download Windows support once (about 700 MB)."
 pkexec sh -c 'dpkg --add-architecture i386 && apt-get update && apt-get install -y wine wine64 wine32:i386 && { apt-get install -y winetricks || true; }'

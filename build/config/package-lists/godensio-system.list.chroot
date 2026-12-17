@@ -1,7 +1,11 @@
 # Hardware and drivers
 firmware-linux-free
+#if ARCHITECTURES amd64
 firmware-intel-graphics
+#endif
+#if ARCHITECTURES amd64
 firmware-intel-sound
+#endif
 firmware-misc-nonfree
 firmware-iwlwifi
 firmware-realtek
@@ -9,9 +13,15 @@ firmware-atheros
 firmware-brcm80211
 firmware-amd-graphics
 firmware-sof-signed
+#if ARCHITECTURES amd64
 intel-microcode
+#endif
+#if ARCHITECTURES amd64
 amd64-microcode
+#endif
+#if ARCHITECTURES amd64
 nvidia-detect
+#endif
 mesa-vulkan-drivers
 va-driver-all
 # Printers and scanners that need no driver
@@ -26,7 +36,9 @@ rsync
 btrfs-progs
 # Secure boot and hardware security (needed for the DRM path, see docs/WIDEVINE.md)
 shim-signed
+#if ARCHITECTURES amd64
 grub-efi-amd64-signed
+#endif
 mokutil
 tpm2-tools
 # Windows programs: Wine is set up on first use by godensio-windows-setup (keeps the ISO under 2 GB)
@@ -48,3 +60,7 @@ python3-gi
 pipewire-audio
 wireplumber
 pipewire-alsa
+
+#if ARCHITECTURES arm64
+grub-efi-arm64-signed
+#endif

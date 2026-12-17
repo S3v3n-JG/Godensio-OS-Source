@@ -11,6 +11,11 @@ on:
         description: "Version for a release, for example 1.0.0 (ignored for test builds)"
         type: string
         default: ""
+      arch:
+        description: "amd64 = Intel/AMD PCs; arm64 = ARM (Apple-chip Macs in a virtual machine, ARM laptops)"
+        type: choice
+        options: [amd64, arm64]
+        default: amd64
       debug:
         description: "Test builds only: send start-up messages to the serial port for the boot test"
         type: boolean
@@ -18,7 +23,9 @@ on:
 
 jobs:
   iso:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-latest' }}
+    env:
+      GODENSIO_ARCH: ${{ inputs.arch || 'amd64' }}
     container:
       image: debian:trixie
       options: --privileged
@@ -39,7 +46,7 @@ jobs:
           sed -i 's/^Components: main$/Components: main contrib non-free non-free-firmware/' /etc/apt/sources.list.d/debian.sources
           apt-get update -qq
           missing=""
-          for p in $(cat build/config/package-lists/*.list.chroot | sed 's/#.*//' | tr -s ' \n' '\n' | grep -v '^$'); do
+          for p in $(cat build/config/package-lists/*.list.chroot | awk -v a="$GODENSIO_ARCH" '/^#if ARCHITECTURES/{skip=(index($0,a)==0);next} /^#endif/{skip=0;next} !skip' | sed 's/#.*//' | tr -s ' \n' '\n' | grep -v '^$'); do
             apt-cache show "$p" >/dev/null 2>&1 || missing="$missing $p"
           done
           if [ -n "$missing" ]; then echo "Packages not found in Debian 13:$missing"; exit 1; fi
@@ -67,7 +74,7 @@ jobs:
           echo "GODENSIO_PKG_VERSION=$V" >> "$GITHUB_ENV"
 
       - name: Publish godensio-desktop to the Godensio update channel
-        if: ${{ inputs.release == true }}
+        if: ${{ inputs.release == true && inputs.arch != 'arm64' }}
         env:
           GH_TOKEN: ${{ secrets.GODENSIO_RELEASES_TOKEN }}
           APT_KEY: ${{ secrets.GODENSIO_APT_KEY }}
@@ -105,7 +112,8 @@ jobs:
           B=/usr/share/live/build/bootloaders
           rsvg-convert -w 640 -h 480 ../branding/boot/bootmenu-splash.svg -o /tmp/splash.png || true
           cp ../branding/boot/bootmenu-splash.svg "$B/splash.svg"
-          grep -rlI "Live system" "$B" | xargs -r sed -i 's#Live system#Try or install Godensio OS#g' || true
+          grep -rlI "Live system" "$B" /usr/lib/live/build/ | xargs -r sed -i 's#Live system#Try or install Godensio OS#g' || true
+          grep -rn "Try or install Godensio OS" /usr/lib/live/build/ | head -5 || true
           lb clean --purge
           lb config
           lb build
@@ -122,7 +130,7 @@ jobs:
       - name: Keep the ISO as a workflow file (test builds have no version number)
         uses: actions/upload-artifact@v4
         with:
-          name: godensio-os-iso
+          name: godensio-os-iso-${{ inputs.arch || 'amd64' }}
           path: build/godensio-os-*
           retention-days: ${{ inputs.release == true && 7 || 90 }}
 
@@ -132,6 +140,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GODENSIO_RELEASES_TOKEN }}
         run: |
           apt-get install -y gh
+          if gh release view "os-${{ inputs.version }}" --repo S3v3n-JG/Godensio-Desk-Releases >/dev/null 2>&1; then
+            gh release upload "os-${{ inputs.version }}" build/godensio-os-* --repo S3v3n-JG/Godensio-Desk-Releases --clobber; exit 0
+          fi
           gh release create "os-${{ inputs.version }}" build/godensio-os-* \
             --repo S3v3n-JG/Godensio-Desk-Releases \
             --title "Godensio OS ${{ inputs.version }}" \
@@ -146,7 +157,9 @@ jobs:
           V="${{ inputs.version }}"
           BASE="https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/os-$V"
           ISO=$(cd build && ls godensio-os-*.iso 2>/dev/null | head -n1)
-          if [ -n "$ISO" ]; then DL="{\"iso\": \"$BASE/$ISO\"}"; else DL="{}"; fi
+          KEY=iso; [ "$GODENSIO_ARCH" = arm64 ] && KEY=iso-arm
+          OLD=$(gh api repos/S3v3n-JG/Godensio-Desk-Releases/contents/os/feed.json --jq .content | base64 -d | jq -c '.downloads // {}' 2>/dev/null || echo '{}')
+          if [ -n "$ISO" ]; then DL=$(echo "$OLD" | jq -c --arg k "$KEY" --arg u "$BASE/$ISO" '. + {($k): $u}'); else DL="$OLD"; fi
           jq -n --arg v "$V" --arg d "$(date -u +%Y-%m-%d)" --argjson dl "$DL" \
             '{app:"Godensio OS", version:$v, date:$d, notes:["Godensio OS \($v) for PCs and laptops."], downloads:$dl, page:("https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/os-"+$v)}' > feed.json
           SHA=$(gh api repos/S3v3n-JG/Godensio-Desk-Releases/contents/os/feed.json --jq .sha)
