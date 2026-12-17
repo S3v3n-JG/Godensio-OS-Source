@@ -71,6 +71,11 @@ jobs:
           printf 'Package: godensio-desktop\nVersion: %s\nArchitecture: all\nMaintainer: Godensio <godensio@users.noreply.github.com>\nDepends: plasma-workspace, sddm, plymouth, wireplumber, pipewire-audio, pipewire-pulse, pipewire-alsa\nSection: x11\nPriority: optional\nDescription: Godensio OS look, Start, Live Activities, icons and system settings\n' "$V" > "$P/DEBIAN/control"
           mkdir -p build/config/packages.chroot
           dpkg-deb --root-owner-group --build "$P" "build/config/packages.chroot/godensio-desktop_${V}_all.deb"
+          # ARM release: use the exact package already published to the update channel, so both match byte for byte
+          if [ "${{ inputs.release }}" = "true" ] && [ "$GODENSIO_ARCH" = arm64 ]; then
+            curl -fsSL -o "build/config/packages.chroot/godensio-desktop_${V}_all.deb" \
+              "https://raw.githubusercontent.com/S3v3n-JG/Godensio-Desk-Releases/main/apt/pool/main/godensio-desktop_${V}_all.deb"
+          fi
           echo "GODENSIO_PKG_VERSION=$V" >> "$GITHUB_ENV"
 
       - name: Publish godensio-desktop to the Godensio update channel
