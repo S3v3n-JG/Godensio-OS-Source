@@ -101,15 +101,11 @@ jobs:
           echo "live-build boot menus:"; ls /usr/share/live/build/bootloaders/ || true
           grep -rnI "Built\|DISTRIBUTION\|Debian" /usr/share/live/build/bootloaders/ 2>/dev/null | head -20 || true
           grep -rn "Built:\|DISTRIBUTION" /usr/lib/live/build/binary_grub-pc /usr/lib/live/build/binary_grub-efi /usr/lib/live/build/binary_syslinux /usr/lib/live/build/binary_iso 2>/dev/null | head -20 || true
-          # Godensio boot menu: start from live-build's own menus, swap in the Godensio name and picture
-          for b in grub-pc isolinux; do
-            [ -d "/usr/share/live/build/bootloaders/$b" ] || continue
-            rm -rf "config/bootloaders/$b"; mkdir -p config/bootloaders; cp -a "/usr/share/live/build/bootloaders/$b" config/bootloaders/
-            grep -rlI "Debian GNU/Linux\|@DISTRIBUTION\|Debian" "config/bootloaders/$b" | xargs -r sed -i 's#Debian GNU/Linux#Godensio OS#g; s#Live system#Godensio OS#g' || true
-            for img in $(find "config/bootloaders/$b" -name 'splash.png' -o -name 'splash.svg'); do
-              case "$img" in *.png) rsvg-convert -w 800 -h 600 ../branding/boot/bootmenu-splash.svg -o "$img";; *.svg) cp ../branding/boot/bootmenu-splash.svg "$img";; esac
-            done
-          done
+          # Godensio boot menu: live-build draws every menu from one picture and a few menu files
+          B=/usr/share/live/build/bootloaders
+          rsvg-convert -w 640 -h 480 ../branding/boot/bootmenu-splash.svg -o /tmp/splash.png || true
+          cp ../branding/boot/bootmenu-splash.svg "$B/splash.svg"
+          grep -rlI "Live system" "$B" | xargs -r sed -i 's#Live system#Try or install Godensio OS#g' || true
           lb clean --purge
           lb config
           lb build

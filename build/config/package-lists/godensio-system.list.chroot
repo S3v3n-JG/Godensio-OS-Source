@@ -30,6 +30,9 @@ grub-efi-amd64-signed
 mokutil
 tpm2-tools
 # Windows programs: Wine is set up on first use by godensio-windows-setup (keeps the ISO under 2 GB)
+# Live session user (try before you install)
+user-setup
+sudo
 # Tools used by Godensio scripts
 curl
 gnupg
