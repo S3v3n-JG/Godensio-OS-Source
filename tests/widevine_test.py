@@ -3,14 +3,18 @@ import time, json, sys
 from selenium import webdriver
 from selenium.webdriver.firefox.options import Options
 o = Options(); o.binary_location = "/usr/bin/firefox-esr"
-o.set_preference("media.gmp-manager.updateEnabled", True)
+# Test drivers turn the Widevine download off; put back Firefox's normal settings
+for k,v in {"media.gmp-manager.updateEnabled":True,
+  "media.gmp-manager.url":"https://aus5.mozilla.org/update/3/GMP/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/update.xml",
+  "media.gmp-provider.enabled":True,"media.gmp-widevinecdm.autoupdate":True,"media.gmp-manager.lastCheck":0,
+  "media.gmp-manager.checkContentSignature":True}.items(): o.set_preference(k,v)
 d = webdriver.Firefox(options=o)
 d.set_window_size(1280, 800)
 res = {}
 try:
     d.get("https://example.com/")
     ks = None
-    for i in range(36):  # Firefox fetches the Widevine module in the background after start
+    for i in range(60):  # Firefox fetches the Widevine module in the background after start
         ks = d.execute_async_script("""const cb=arguments[0];
           navigator.requestMediaKeySystemAccess('com.widevine.alpha',[{initDataTypes:['cenc'],
             videoCapabilities:[{contentType:'video/mp4;codecs="avc1.42E01E"'}]}])
