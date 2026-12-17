@@ -6,7 +6,7 @@ permissions:
 jobs:
   windows-apps:
     runs-on: ubuntu-latest
-    container: { image: "debian:trixie" }
+    container: { image: "debian:trixie", options: "--privileged --shm-size=2g" }
     steps:
       - uses: actions/checkout@v4
       - name: Windows support (same packages godensio-windows-setup installs)
@@ -60,7 +60,7 @@ jobs:
         with: { name: android, path: shots }
   widevine:
     runs-on: ubuntu-latest
-    container: { image: "debian:trixie" }
+    container: { image: "debian:trixie", options: "--privileged --shm-size=2g" }
     steps:
       - uses: actions/checkout@v4
       - name: Firefox ESR with the Godensio policies
@@ -70,7 +70,9 @@ jobs:
           cp build/config/includes.chroot/usr/share/godensio/firefox/policies.json /etc/firefox-esr/policies/
           pip install --break-system-packages selenium
       - name: Play a Widevine test stream
-        run: mkdir -p shots && xvfb-run -a -s "-screen 0 1280x800x24" python3 tests/widevine_test.py
+        run: |
+          mkdir -p shots && useradd -m tester && chown -R tester .
+          su tester -c 'cd "$PWD" && HOME=/home/tester xvfb-run -a -s "-screen 0 1280x800x24" python3 tests/widevine_test.py'
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: widevine, path: shots }
