@@ -3,6 +3,8 @@ import time, json, sys
 from selenium import webdriver
 from selenium.webdriver.firefox.options import Options
 o = Options(); o.binary_location = "/usr/bin/firefox-esr"
+import os
+if os.path.isdir("/tmp/wvprofile"): o.profile = "/tmp/wvprofile"   # profile where Firefox already fetched Widevine on its own
 # Test drivers turn the Widevine download off; put back Firefox's normal settings
 for k,v in {"media.gmp-manager.updateEnabled":True,
   "media.gmp-manager.url":"https://aus5.mozilla.org/update/3/GMP/%VERSION%/%BUILD_ID%/%BUILD_TARGET%/%LOCALE%/%CHANNEL%/%OS_VERSION%/%DISTRIBUTION%/%DISTRIBUTION_VERSION%/update.xml",
