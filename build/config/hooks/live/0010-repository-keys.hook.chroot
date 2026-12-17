@@ -6,7 +6,7 @@ echo "deb [signed-by=/usr/share/keyrings/waydroid.gpg] https://repo.waydro.id/ t
 CH=https://s3v3n-jg.github.io/Godensio-Desk-Releases/apt
 if [ -s /usr/share/keyrings/godensio-archive.gpg ] && curl -fsI "$CH/dists/trixie/InRelease" >/dev/null 2>&1; then
   echo "deb [signed-by=/usr/share/keyrings/godensio-archive.gpg] $CH trixie main" > /etc/apt/sources.list.d/godensio.list
-  apt-get update
 else
   echo "W: Godensio update channel not online yet; this build keeps it off"
 fi
+apt-get update
