@@ -54,6 +54,7 @@ jobs:
           cd $GITHUB_WORKSPACE/shots
           grep "== " android-serial.log | grep -v SCREENSHOT | tee android.txt
           sed -n '/== SCREENSHOT BEGIN/{n;p}' android-serial.log | tr -d '\r' | base64 -d > android.png 2>/dev/null || true
+          grep -a -v '^\[' android-serial.log | grep -av SCREENSHOT | cut -c1-200 | tail -60
           grep -q "APK INSTALL: OK" android.txt
       - uses: actions/upload-artifact@v4
         if: always()
@@ -76,3 +77,23 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: widevine, path: shots }
+  publish-results:
+    needs: [windows-apps, android-apps, widevine]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/res }
+      - name: Push results to the app-tests branch
+        run: |
+          git config user.name Godensio && git config user.email godensio@users.noreply.github.com
+          git fetch origin app-tests || true
+          git checkout -B app-tests origin/app-tests 2>/dev/null || git checkout --orphan app-tests
+          git rm -rfq . >/dev/null 2>&1 || true
+          git checkout origin/app-tests -- . 2>/dev/null || true
+          mkdir -p ${{ github.run_id }} && cp -r /tmp/res/* ${{ github.run_id }}/
+          find ${{ github.run_id }} -name '*serial.log' -size +5M -exec truncate -s 5M {} \;
+          git add ${{ github.run_id }} && git commit -qm "App test ${{ github.run_id }}"
+          for i in 1 2 3; do git push origin app-tests && break; sleep 5; done
