@@ -61,7 +61,7 @@ jobs:
           cp -a build/config/includes.chroot/. "$P/"
           # files that belong to Debian packages stay out of the package (they are still copied into the ISO)
           rm -rf "$P/etc/skel" "$P/etc/calamares" "$P/etc/xdg/kdeglobals" "$P/usr/share/applications/mimeapps.list"
-          printf 'Package: godensio-desktop\nVersion: %s\nArchitecture: all\nMaintainer: Godensio <godensio@users.noreply.github.com>\nDepends: plasma-workspace, sddm, plymouth\nSection: x11\nPriority: optional\nDescription: Godensio OS look, Start, Live Activities, icons and system settings\n' "$V" > "$P/DEBIAN/control"
+          printf 'Package: godensio-desktop\nVersion: %s\nArchitecture: all\nMaintainer: Godensio <godensio@users.noreply.github.com>\nDepends: plasma-workspace, sddm, plymouth, wireplumber, pipewire-audio, pipewire-pulse, pipewire-alsa\nSection: x11\nPriority: optional\nDescription: Godensio OS look, Start, Live Activities, icons and system settings\n' "$V" > "$P/DEBIAN/control"
           mkdir -p build/config/packages.chroot
           dpkg-deb --root-owner-group --build "$P" "build/config/packages.chroot/godensio-desktop_${V}_all.deb"
           echo "GODENSIO_PKG_VERSION=$V" >> "$GITHUB_ENV"

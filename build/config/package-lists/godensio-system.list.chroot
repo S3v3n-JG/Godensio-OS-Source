@@ -43,3 +43,8 @@ xdg-utils
 desktop-file-utils
 python3
 python3-gi
+
+# Sound: PipeWire with its session manager
+pipewire-audio
+wireplumber
+pipewire-alsa

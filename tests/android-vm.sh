@@ -5,7 +5,7 @@ set -x
 echo "== GODENSIO ANDROID TEST START"
 modprobe binder_linux devices=binder,hwbinder,vndbinder; ls /dev/binder* /dev/binderfs 2>/dev/null
 export DEBIAN_FRONTEND=noninteractive
-apt-get update && apt-get install -y curl ca-certificates weston dbus-user-session dbus-x11
+apt-get update && apt-get install -y curl ca-certificates weston dbus-user-session dbus-x11 pipewire-audio wireplumber pipewire-pulse
 curl -s https://repo.waydro.id | bash -s trixie || curl -s https://repo.waydro.id | bash
 apt-get install -y waydroid
 waydroid init && echo "== ANDROID LAYER: OK"

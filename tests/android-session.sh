@@ -1,6 +1,7 @@
 #!/bin/sh
 # Runs inside a D-Bus user session, like a signed-in Godensio user
 set -x
+pipewire & sleep 2; wireplumber & pipewire-pulse & sleep 4; ls -l $XDG_RUNTIME_DIR/pulse/
 weston --backend=headless --socket=wayland-0 --width=1280 --height=800 & sleep 6
 waydroid session start & 
 for i in $(seq 1 90); do echo 'getprop sys.boot_completed' | waydroid shell 2>/dev/null | grep -q 1 && break; sleep 5; done
