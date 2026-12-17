@@ -14,7 +14,7 @@
 
 **Updates without reinstalling:** `unattended-upgrades` updates the OS, Godensio packages, Firefox ESR and the Android layer every day; a Flatpak timer updates Store apps. A Timeshift snapshot is taken before packages change (`/usr/lib/godensio/snapshot-before-update`), and Debian keeps the previous kernel as a backup boot option.
 
-**Apps:** every Godensio desk is preinstalled (hook 0040) and opens in its own app window. Debian apps and Flathub apps come through Discover. Android apps run in Waydroid; Windows programs run in Wine. Double-clicking an `.apk`, `.exe`, `.msi` or `.deb` opens `godensio-install`.
+**Apps:** every Godensio desk is preinstalled (hook 0040) and opens in its own app window. Debian apps and Flathub apps come through Discover. Android apps run in Waydroid; Windows programs run in Wine, which downloads once (about 700 MB) the first time a Windows program is installed. Double-clicking an `.apk`, `.exe`, `.msi` or `.deb` opens `godensio-install`.
 
 **Drivers:** most come with the kernel and Debian firmware. `godensio-drivers` runs the hardware check and offers extra drivers such as NVIDIA's.
 

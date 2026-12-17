@@ -28,10 +28,7 @@ shim-signed
 grub-efi-amd64-signed
 mokutil
 tpm2-tools
-# Windows programs
-wine
-wine64
-winetricks
+# Windows programs: Wine is set up on first use by godensio-windows-setup (keeps the ISO under 2 GB)
 # Tools used by Godensio scripts
 curl
 gnupg
