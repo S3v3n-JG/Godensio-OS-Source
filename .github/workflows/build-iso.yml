@@ -64,7 +64,7 @@ jobs:
         run: |
           for f in *.iso; do
             sha256sum "$f" > "$f.sha256"
-            if [ "$(stat -c%s "$f")" -gt 2000000000 ]; then split -b 1900M -d "$f" "$f.part"; rm "$f"; fi
+            if [ "$(stat -c%s "$f")" -gt 2147000000 ]; then split -b 1900M -d "$f" "$f.part"; rm "$f"; fi
           done
 
       - name: Keep test build (no version number)

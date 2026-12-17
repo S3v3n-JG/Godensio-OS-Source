@@ -1,0 +1,5 @@
+#!/bin/sh
+# Prints the 40 largest packages, to keep the ISO under GitHub's 2 GB file limit
+echo "Largest packages (KB):"
+dpkg-query -W -f='${Installed-Size} ${Package}\n' | sort -n | tail -n 40
+du -sh /usr/lib/firmware 2>/dev/null || true

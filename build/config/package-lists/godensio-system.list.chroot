@@ -1,6 +1,7 @@
 # Hardware and drivers
 firmware-linux-free
-firmware-linux-nonfree
+firmware-intel-graphics
+firmware-intel-sound
 firmware-misc-nonfree
 firmware-iwlwifi
 firmware-realtek
