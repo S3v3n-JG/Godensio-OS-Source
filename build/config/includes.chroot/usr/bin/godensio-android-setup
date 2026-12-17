@@ -2,4 +2,17 @@
 # Prepares the Android layer the first time an Android app is installed
 [ -d /var/lib/waydroid/images ] && [ -n "$(ls -A /var/lib/waydroid/images 2>/dev/null)" ] && exit 0
 [ "$1" = "--quiet" ] || kdialog --msgbox "Godensio will download the Android layer once (about 1 GB)."
-pkexec waydroid init && pkexec systemctl enable --now waydroid-container
+pkexec sh -c '
+waydroid init || exit 1
+# Android draws with Intel, AMD and virtual graphics chips. With no such chip (for example a PC with only an
+# NVIDIA card), switch Android to its built-in software renderer so apps still open.
+ok=0
+for d in /sys/class/drm/renderD*/device/driver; do
+  case "$(basename "$(readlink -f "$d")")" in i915|xe|amdgpu|radeon|virtio-pci|virtio_gpu) ok=1;; esac
+done
+if [ "$ok" = 0 ]; then
+  grep -q "^\[properties\]" /var/lib/waydroid/waydroid.cfg || printf "\n[properties]\n" >> /var/lib/waydroid/waydroid.cfg
+  sed -i "/^\[properties\]/a ro.hardware.gralloc=default\nro.hardware.egl=swiftshader" /var/lib/waydroid/waydroid.cfg
+  waydroid upgrade -o
+fi
+systemctl enable --now waydroid-container'

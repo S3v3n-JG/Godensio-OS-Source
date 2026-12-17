@@ -8,14 +8,9 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update && apt-get install -y curl ca-certificates weston dbus-user-session dbus-x11 pipewire-audio wireplumber pipewire-pulse
 curl -s https://repo.waydro.id | bash -s trixie || curl -s https://repo.waydro.id | bash
 apt-get install -y waydroid
-waydroid init && echo "== ANDROID LAYER: OK"
-ls -l /dev/dri
-# No real graphics chip in the test machine: use Android's software renderer
-cat >> /var/lib/waydroid/waydroid_base.prop <<P
-ro.hardware.gralloc=default
-ro.hardware.egl=swiftshader
-P
-waydroid upgrade -o
+# Same steps as Godensio's own Android setup (without the password prompt)
+sed -e "s/^pkexec sh -c '/sh -c '/" -e '/kdialog/d' /root/godensio-android-setup > /tmp/gas && sh /tmp/gas --quiet && echo "== ANDROID LAYER: OK"
+grep -A3 properties /var/lib/waydroid/waydroid.cfg
 apt-get install -y lxc >/dev/null 2>&1; lxc-checkconfig | grep -iE "missing|required" | head -20
 systemctl start waydroid-container
 mkdir -p /run/user/0 && chmod 700 /run/user/0
