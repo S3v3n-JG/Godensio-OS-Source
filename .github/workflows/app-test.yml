@@ -12,7 +12,7 @@ jobs:
       - name: Windows support (same packages godensio-windows-setup installs)
         run: |
           dpkg --add-architecture i386 && apt-get update
-          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends wine wine64 wine32:i386 winetricks xvfb xauth curl ca-certificates imagemagick x11-apps
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends wine wine64 wine32:i386 xvfb xauth curl ca-certificates imagemagick x11-apps
           du -sh /usr/lib/wine /usr/lib/*/wine 2>/dev/null | tail -3
       - name: Install a .exe and a .msi (7-Zip)
         run: |
@@ -30,31 +30,31 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: { name: windows, path: shots }
   android-apps:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
-      - name: Android layer (Waydroid, as godensio-android-setup does)
+      - name: Debian 13 VM with the Android layer, install an .apk
         run: |
-          mkdir -p shots
-          sudo apt-get update && sudo apt-get install -y curl ca-certificates linux-modules-extra-$(uname -r) weston || true
-          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder" || true
-          curl -s https://repo.waydro.id | sudo bash
-          sudo apt-get install -y waydroid
-          sudo waydroid init -s GAPPS=false 2>&1 | tail -3
-          sudo systemctl start waydroid-container
-      - name: Install an .apk (F-Droid)
-        run: |
-          export XDG_RUNTIME_DIR=/tmp/xdg; mkdir -p $XDG_RUNTIME_DIR; chmod 700 $XDG_RUNTIME_DIR
-          weston --backend=headless-backend.so --socket=wayland-0 --width=1280 --height=800 &
-          sleep 5; export WAYLAND_DISPLAY=wayland-0
-          waydroid session start & 
-          for i in $(seq 1 60); do waydroid status | grep -q "RUNNING" && sudo waydroid shell getprop sys.boot_completed 2>/dev/null | grep -q 1 && break; sleep 5; done
-          waydroid status | tee shots/android.txt
-          curl -sSLo /tmp/fdroid.apk https://f-droid.org/F-Droid.apk
-          waydroid app install /tmp/fdroid.apk; sleep 10
-          waydroid app list | grep -i -A1 "f-droid" | tee -a shots/android.txt
-          grep -qi "f-droid" shots/android.txt && echo "APK install: OK" | tee -a shots/android.txt
-          sudo waydroid shell screencap -p /data/local/tmp/s.png && sudo cp /var/lib/waydroid/data/local/tmp/s.png shots/android.png 2>/dev/null || true
+          sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-utils cloud-image-utils
+          sudo chmod 666 /dev/kvm
+          mkdir -p shots && cd /tmp
+          curl -sSLo d.qcow2 https://cloud.debian.org/images/cloud/trixie/latest/debian-13-generic-amd64.qcow2
+          qemu-img resize d.qcow2 16G
+          printf '#cloud-config\nruncmd:\n  - [sh, /var/lib/cloud/instance/scripts/t.sh]\n' > ud
+          python3 - <<'PY'
+          import base64
+          s=open("$GITHUB_WORKSPACE/tests/android-vm.sh".replace("$GITHUB_WORKSPACE",__import__("os").environ["GITHUB_WORKSPACE"])).read()
+          open("ud","w").write("#cloud-config\nwrite_files:\n  - path: /root/t.sh\n    permissions: '0755'\n    encoding: b64\n    content: "+base64.b64encode(s.encode()).decode()+"\nruncmd:\n  - [sh, /root/t.sh]\n")
+          PY
+          cloud-localds seed.img ud
+          timeout 40m qemu-system-x86_64 -enable-kvm -m 6144 -smp 4 -cpu host -nographic \
+            -drive file=d.qcow2,if=virtio -drive file=seed.img,if=virtio,format=raw \
+            -netdev user,id=n -device virtio-net,netdev=n -serial file:$GITHUB_WORKSPACE/shots/android-serial.log -display none -monitor none || true
+          cd $GITHUB_WORKSPACE/shots
+          grep "== " android-serial.log | grep -v SCREENSHOT | tee android.txt
+          sed -n '/== SCREENSHOT BEGIN/{n;p}' android-serial.log | tr -d '\r' | base64 -d > android.png 2>/dev/null || true
+          grep -q "APK INSTALL: OK" android.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android, path: shots }
@@ -67,7 +67,7 @@ jobs:
         run: |
           apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends firefox-esr xvfb xauth python3-pip ca-certificates fonts-noto-core
           mkdir -p /etc/firefox-esr/policies
-          cp build/config/includes.chroot/etc/firefox-esr/policies/policies.json /etc/firefox-esr/policies/
+          cp build/config/includes.chroot/usr/share/godensio/firefox/policies.json /etc/firefox-esr/policies/
           pip install --break-system-packages selenium
       - name: Play a Widevine test stream
         run: mkdir -p shots && xvfb-run -a -s "-screen 0 1280x800x24" python3 tests/widevine_test.py
