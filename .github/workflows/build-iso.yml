@@ -84,3 +84,20 @@ jobs:
             --repo S3v3n-JG/Godensio-Desk-Releases \
             --title "Godensio OS ${{ inputs.version }}" \
             --notes "Godensio OS ${{ inputs.version }} for PCs and laptops (amd64)."
+
+      - name: Show the release on the landing page
+        if: ${{ inputs.release == true }}
+        env:
+          GH_TOKEN: ${{ secrets.GODENSIO_RELEASES_TOKEN }}
+        run: |
+          apt-get install -y jq
+          V="${{ inputs.version }}"
+          BASE="https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download/os-$V"
+          ISO=$(cd build && ls godensio-os-*.iso 2>/dev/null | head -n1)
+          if [ -n "$ISO" ]; then DL="{\"iso\": \"$BASE/$ISO\"}"; else DL="{}"; fi
+          jq -n --arg v "$V" --arg d "$(date -u +%Y-%m-%d)" --argjson dl "$DL" \
+            '{app:"Godensio OS", version:$v, date:$d, notes:["Godensio OS \($v) for PCs and laptops."], downloads:$dl, page:("https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/tag/os-"+$v)}' > feed.json
+          SHA=$(gh api repos/S3v3n-JG/Godensio-Desk-Releases/contents/os/feed.json --jq .sha)
+          gh api -X PUT repos/S3v3n-JG/Godensio-Desk-Releases/contents/os/feed.json \
+            -f message="Godensio OS $V" -f sha="$SHA" -f content="$(base64 -w0 feed.json)" \
+            -f committer[name]="Godensio" -f committer[email]="godensio@users.noreply.github.com"

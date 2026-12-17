@@ -4,7 +4,8 @@ lb config noauto \
   --distribution trixie \
   --architectures "${GODENSIO_ARCH:-amd64}" \
   --archive-areas "main contrib non-free non-free-firmware" \
-  --firmware-binary true --firmware-chroot true \
+  --firmware-binary false --firmware-chroot true \
+  --chroot-squashfs-compression-type xz \
   --debian-installer none \
   --bootappend-live "boot=live components quiet splash" \
   --bootloaders "grub-efi syslinux" \
