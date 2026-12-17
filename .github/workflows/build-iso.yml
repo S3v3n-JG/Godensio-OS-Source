@@ -11,6 +11,10 @@ on:
         description: "Version for a release, for example 1.0.0 (ignored for test builds)"
         type: string
         default: ""
+      debug:
+        description: "Test builds only: send start-up messages to the serial port for the boot test"
+        type: boolean
+        default: false
 
 jobs:
   iso:
@@ -93,6 +97,10 @@ jobs:
         working-directory: build
         run: |
           python3 ../branding/boot/make-frames.py config/includes.chroot/usr/share/godensio/branding/frames
+          if [ "${{ inputs.debug }}" = "true" ] && [ "${{ inputs.release }}" != "true" ]; then export GODENSIO_BOOT_EXTRA="console=tty0 console=ttyS0,115200 systemd.journald.forward_to_console=1"; fi
+          echo "live-build boot menus:"; ls /usr/share/live/build/bootloaders/ || true
+          grep -rnI "Built\|DISTRIBUTION\|Debian" /usr/share/live/build/bootloaders/ 2>/dev/null | head -20 || true
+          grep -rn "Built:\|DISTRIBUTION" /usr/lib/live/build/binary_grub-pc /usr/lib/live/build/binary_grub-efi /usr/lib/live/build/binary_syslinux /usr/lib/live/build/binary_iso 2>/dev/null | head -20 || true
           # Godensio boot menu: start from live-build's own menus, swap in the Godensio name and picture
           for b in grub-pc isolinux; do
             [ -d "/usr/share/live/build/bootloaders/$b" ] || continue

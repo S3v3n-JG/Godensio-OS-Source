@@ -40,10 +40,10 @@ jobs:
 
       - name: Start Godensio OS and take screenshots
         run: |
-          ISO=$(ls iso/*.iso | head -n1)
+          ISO=$(ls iso/*.iso | head -n1); mkdir -p shots
           FW=""; [ "${{ matrix.firmware }}" = "uefi" ] && FW="-bios /usr/share/ovmf/OVMF.fd"
           qemu-system-x86_64 -enable-kvm -m 6144 -smp 4 -cpu host $FW -cdrom "$ISO" -boot d \
-            -vga virtio -display none -monitor unix:/tmp/mon,server,nowait -daemonize
+            -vga virtio -display none -monitor unix:/tmp/mon,server,nowait -serial file:shots/serial-${{ matrix.firmware }}.log -daemonize
           mkdir -p shots
           mon() { echo "$1" | socat - UNIX-CONNECT:/tmp/mon >/dev/null; }
           shot() { mon "screendump /tmp/s.ppm"; sleep 2; convert /tmp/s.ppm "shots/${{ matrix.firmware }}-$1.png"; }
@@ -62,7 +62,7 @@ jobs:
           if ! git clone -q --depth 1 --branch boot-screens "$URL" out 2>/dev/null; then
             git init -q out && git -C out checkout -q -b boot-screens && git -C out remote add origin "$URL"
           fi
-          mkdir -p "out/$RUN" && cp shots/*.png "out/$RUN/"
+          mkdir -p "out/$RUN" && cp shots/*.png shots/*.log "out/$RUN/" 2>/dev/null || cp shots/*.png "out/$RUN/"
           cd out && git config user.name Godensio && git config user.email godensio@users.noreply.github.com
           git add -A && git commit -qm "Boot screenshots ${{ matrix.firmware }} for run $RUN"
           for i in 1 2 3 4 5; do
