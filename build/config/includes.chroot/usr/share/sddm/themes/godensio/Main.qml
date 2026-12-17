@@ -5,7 +5,8 @@ import QtQuick.Controls
 Rectangle {
     id: root
     color: "#E3E0D8"
-    property int userIndex: userModel.lastIndex >= 0 ? userModel.lastIndex : 0
+    property string userName: userModel.lastUser
+    Repeater { model: userModel; delegate: Item { Component.onCompleted: if (index === 0 && root.userName === "") root.userName = model.name } }
     Image { anchors.fill: parent; source: config.background; fillMode: Image.PreserveAspectCrop }
 
     // Brand plate
@@ -33,13 +34,13 @@ Rectangle {
             gradient: Gradient { GradientStop { position: 0; color: "#E9E6DF" } GradientStop { position: 1; color: "#CFCBC2" } }
             ColumnLayout { anchors.fill: parent; anchors.margins: 28; spacing: 12
                 Rectangle { Layout.alignment: Qt.AlignHCenter; width: 96; height: 96; radius: 48; color: "#F0A53A"
-                    Text { anchors.centerIn: parent; text: (userModel.lastUser || "G").charAt(0).toUpperCase(); font.pixelSize: 40; font.weight: Font.ExtraBold; color: "#2B2620" } }
-                Text { Layout.alignment: Qt.AlignHCenter; text: userModel.lastUser; font.family: "Archivo"; font.pixelSize: 24; font.weight: Font.ExtraBold; color: "#2B2620" }
+                    Text { anchors.centerIn: parent; text: (root.userName || "G").charAt(0).toUpperCase(); font.pixelSize: 40; font.weight: Font.ExtraBold; color: "#2B2620" } }
+                Text { Layout.alignment: Qt.AlignHCenter; text: root.userName; font.family: "Archivo"; font.pixelSize: 24; font.weight: Font.ExtraBold; color: "#2B2620" }
                 Text { Layout.alignment: Qt.AlignHCenter; text: "Local profile · stored on this device"; color: "#5A5247"; font.pixelSize: 13 }
                 RowLayout { Layout.fillWidth: true
                     TextField { id: pin; Layout.fillWidth: true; echoMode: TextInput.Password; placeholderText: "PIN or password"; focus: true
-                        onAccepted: sddm.login(userModel.lastUser, text, sessionModel.lastIndex) }
-                    Button { text: "→"; onClicked: sddm.login(userModel.lastUser, pin.text, sessionModel.lastIndex); Accessible.name: "Sign in" } }
+                        onAccepted: sddm.login(root.userName, text, sessionModel.lastIndex) }
+                    Button { text: "→"; onClicked: sddm.login(root.userName, pin.text, sessionModel.lastIndex); Accessible.name: "Sign in" } }
                 Text { id: msg; Layout.alignment: Qt.AlignHCenter; color: "#C4301A"; font.pixelSize: 13 }
             }
         }
