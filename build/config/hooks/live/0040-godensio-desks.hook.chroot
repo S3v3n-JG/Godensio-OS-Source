@@ -1,14 +1,20 @@
 #!/bin/sh
-# Preinstall every Godensio desk. Web builds come from Godensio-Desk-Releases and open in their own app window.
+# Preinstall every Godensio desk. The newest web build is read from the Godensio Desk update feed,
+# so each OS build picks up the latest desks. Desks then update themselves like on every other system.
 set -e
-R=https://github.com/S3v3n-JG/Godensio-Desk-Releases/releases/download
 P=https://s3v3n-jg.github.io/Godensio-Desk-Releases
-DESK_VERSION="${GODENSIO_DESK_VERSION:-1.2.0}"
-install -d /opt/godensio
-cd /tmp
-curl -fsSL "$R/$DESK_VERSION/Godensio-Desk-Web.zip" -o desk.zip
-rm -rf /opt/godensio/desk && mkdir -p /opt/godensio/desk && cd /opt/godensio/desk && unzip -q /tmp/desk.zip && rm /tmp/desk.zip
-# Teacher Desk and Mix Desk are served from GitHub Pages and also kept for offline start
+install -d /opt/godensio/desk
+url=$(curl -fsSL "$P/feed.json" | jq -r '.downloads.web // empty' || true)
+if [ -n "$url" ] && curl -fsSL "$url" -o /tmp/desk.zip; then
+  cd /opt/godensio/desk && unzip -qo /tmp/desk.zip && rm -f /tmp/desk.zip
+  # a zip that holds one folder: move its contents up
+  if [ ! -e index.html ] && [ "$(ls | wc -l)" = 1 ] && [ -d "$(ls)" ]; then d=$(ls); mv "$d"/* . && rmdir "$d"; fi
+  echo "Godensio Desk web build installed from $url"
+else
+  echo "W: could not download Godensio Desk; desks will open online instead"
+  sed -i "s#file:///opt/godensio/desk/index.html#$P/#" /usr/share/applications/godensio-*desk*.desktop
+fi
+# Teacher Desk and Mix Desk run from GitHub Pages; keep an offline copy of their start page
 for app in teacher mixdesk; do
   mkdir -p /opt/godensio/$app
   curl -fsSL "$P/$app/index.html" -o /opt/godensio/$app/index.html || true

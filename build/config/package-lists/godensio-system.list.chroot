@@ -37,6 +37,7 @@ curl
 gnupg
 ca-certificates
 jq
+unzip
 xdg-utils
 desktop-file-utils
 python3
