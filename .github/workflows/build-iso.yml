@@ -30,6 +30,17 @@ jobs:
           apt-get update
           apt-get install -y live-build librsvg2-bin python3 curl ca-certificates git
 
+      - name: Check every package name exists in Debian 13
+        run: |
+          sed -i 's/^Components: main$/Components: main contrib non-free non-free-firmware/' /etc/apt/sources.list.d/debian.sources
+          apt-get update -qq
+          missing=""
+          for p in $(cat build/config/package-lists/*.list.chroot | sed 's/#.*//' | tr -s ' \n' '\n' | grep -v '^$'); do
+            apt-cache show "$p" >/dev/null 2>&1 || missing="$missing $p"
+          done
+          if [ -n "$missing" ]; then echo "Packages not found in Debian 13:$missing"; exit 1; fi
+          echo "All package names found"
+
       - name: Name this build
         run: |
           if [ "${{ inputs.release }}" = "true" ]; then
