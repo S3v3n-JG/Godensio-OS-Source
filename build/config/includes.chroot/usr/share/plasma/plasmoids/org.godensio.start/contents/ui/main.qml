@@ -16,7 +16,7 @@ PlasmoidItem {
     readonly property var live: ({
         "godensio-office-desk": ["recent", "Term report.docx"],
         "godensio-mix-desk": ["now playing", "UFO (2026)"],
-        "org.kde.merkuro.calendar": ["Staff meeting", "10:30"],
+        "org.kde.kclock": ["Next alarm", "6:30"],
         "org.kde.kweather": ["32° sunny"],
         "godensio-email-desk": ["2 new"],
         "godensio-teacher-desk": ["3 classes today"],
@@ -28,7 +28,7 @@ PlasmoidItem {
         "godensio-teacher-desk": "#7A5CFF", "godensio-studio-desk": "#5B3A22", "godensio-song-mastering-desk": "#2A1A0C",
         "godensio-video-editing-desk": "#2E1F55", "godensio-stream-desk": "#B81D24", "org.kde.discover": "#1E7A46",
         "systemsettings": "#5A5247", "org.kde.dolphin": "#5B3A22", "firefox-esr": "#2C6FD6", "godensio-link": "#1E7A46",
-        "org.kde.merkuro.calendar": "#C4301A", "org.kde.kweather": "#2C6FD6"
+        "org.kde.kclock": "#2E1F55", "org.kde.kweather": "#2C6FD6"
     })
 
     P5Support.DataSource {

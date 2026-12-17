@@ -26,7 +26,6 @@ kde-spectacle
 kcalc
 kclock
 kweather
-merkuro
 elisa
 skanlite
 print-manager
@@ -46,5 +45,6 @@ fwupd
 calamares
 calamares-settings-debian
 # Fonts
-fonts-noto
+fonts-noto-core
+fonts-noto-ui-core
 fonts-noto-color-emoji
