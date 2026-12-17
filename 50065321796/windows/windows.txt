@@ -1,0 +1,5 @@
+EXE install: OK
+MSI install: OK
+
+7-Zip 24.09 (x64) : Copyright (c) 1999-2024 Igor Pavlov : 2024-11-29
+
