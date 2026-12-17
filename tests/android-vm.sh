@@ -1,6 +1,6 @@
 #!/bin/sh
 # Runs inside a Debian 13 VM (same kernel family as Godensio OS): sets up Waydroid like godensio-android-setup and installs an .apk
-exec > /dev/ttyS0 2>&1
+exec > /dev/ttyS1 2>&1   # second serial port: no login prompt there to cut the output
 set -x
 echo "== GODENSIO ANDROID TEST START"
 modprobe binder_linux devices=binder,hwbinder,vndbinder; ls /dev/binder* /dev/binderfs 2>/dev/null

@@ -50,7 +50,7 @@ jobs:
           cloud-localds seed.img ud
           timeout 40m qemu-system-x86_64 -enable-kvm -m 6144 -smp 4 -cpu host \
             -drive file=d.qcow2,if=virtio -drive file=seed.img,if=virtio,format=raw \
-            -netdev user,id=n -device virtio-net,netdev=n -serial file:$GITHUB_WORKSPACE/shots/android-serial.log -display none -monitor none < /dev/null || true
+            -netdev user,id=n -device virtio-net,netdev=n -serial file:$GITHUB_WORKSPACE/shots/android-console.log -serial file:$GITHUB_WORKSPACE/shots/android-serial.log -display none -monitor none < /dev/null || true
           cd $GITHUB_WORKSPACE/shots
           grep "== " android-serial.log | grep -v SCREENSHOT | tee android.txt
           sed -n '/== SCREENSHOT BEGIN/{n;p}' android-serial.log | tr -d '\r' | base64 -d > android.png 2>/dev/null || true
