@@ -73,7 +73,7 @@ jobs:
       - name: Play a Widevine test stream
         run: |
           mkdir -p shots && useradd -m tester && chown -R tester .
-          su tester -c 'HOME=/home/tester; mkdir -p /tmp/wvprofile; xvfb-run -a firefox-esr --profile /tmp/wvprofile https://example.com/ & for i in $(seq 1 40); do ls -d /tmp/wvprofile/gmp-widevinecdm/*/ 2>/dev/null && break; sleep 10; done; pkill -f firefox-esr; sleep 5; ls -R /tmp/wvprofile/gmp-widevinecdm | head; true'
+          su tester -c 'HOME=/home/tester; mkdir -p /tmp/wvprofile; xvfb-run -a firefox-esr --profile /tmp/wvprofile https://example.com/ & for i in $(seq 1 40); do ls -d /tmp/wvprofile/gmp-widevinecdm/*/ 2>/dev/null && break; sleep 10; done; pkill -x firefox-esr || true; sleep 5; echo "waited $i x 10 s"; ls -R /tmp/wvprofile/gmp-widevinecdm | head; true'
           ls -d /tmp/wvprofile/gmp-widevinecdm/*/ && echo "Widevine module downloaded by Firefox on its own: OK" | tee shots/widevine.txt
           su tester -c 'cd "$PWD" && HOME=/home/tester xvfb-run -a -s "-screen 0 1280x800x24" python3 tests/widevine_test.py'
       - uses: actions/upload-artifact@v4
