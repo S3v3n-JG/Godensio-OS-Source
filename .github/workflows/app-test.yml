@@ -68,7 +68,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Firefox ESR with the Godensio policies
         run: |
-          apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends firefox-esr xvfb xauth dbus-x11 python3-pip ca-certificates fonts-noto-core
+          apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends firefox-esr xvfb xauth dbus-x11 unzip procps python3-pip ca-certificates fonts-noto-core
           mkdir -p /etc/firefox-esr/policies
           cp build/config/includes.chroot/usr/share/godensio/firefox/policies.json /etc/firefox-esr/policies/
           pip install --break-system-packages selenium
@@ -80,7 +80,7 @@ jobs:
       - name: Play a Widevine test stream
         run: |
           mkdir -p shots && useradd -m tester && chown -R tester .
-          su tester -c 'export HOME=/home/tester MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_SANDBOX=1; mkdir -p /tmp/wvprofile; printf "user_pref(\\"media.gmp.log.dump\\", true);\\nuser_pref(\\"media.gmp.log.level\\", \\"All\\");\\n" > /tmp/wvprofile/user.js; xvfb-run -a dbus-launch --exit-with-session firefox-esr --profile /tmp/wvprofile "https://shaka-player-demo.appspot.com/demo/#asset=https://storage.googleapis.com/shaka-demo-assets/angel-one-widevine/dash.mpd;play" & for i in $(seq 1 40); do ls -d /tmp/wvprofile/gmp-widevinecdm/*/ 2>/dev/null && break; sleep 10; done; pkill -x firefox-esr || true; sleep 5; echo "waited $i x 10 s"; ls -R /tmp/wvprofile/gmp-widevinecdm | head; true'
+          su tester -c 'export HOME=/home/tester MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_SANDBOX=1; sh tests/widevine_fetch.sh'
           ls -d /tmp/wvprofile/gmp-widevinecdm/*/ && echo "Widevine module downloaded by Firefox on its own: OK" | tee shots/widevine.txt
           su tester -c 'cd "$PWD" && export HOME=/home/tester MOZ_DISABLE_CONTENT_SANDBOX=1 MOZ_DISABLE_GMP_SANDBOX=1 MOZ_DISABLE_RDD_SANDBOX=1 && xvfb-run -a -s "-screen 0 1280x800x24" python3 tests/widevine_test.py'
       - uses: actions/upload-artifact@v4
