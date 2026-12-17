@@ -1,0 +1,648 @@
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001H[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001HBdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Secondary,Master,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Secondary,Master,0x0)
+[0;21;33mSpeculative Return Stack Overflow: IBPB-extending microcode not applied![0m
+[0;21;33mSpeculative Return Stack Overflow: WARNING: See https://kernel.org/doc/html/latest/admin-guide/hw-vuln/srso.html for mitigation options.[0m
+[0;21;33mamd_pstate: The CPPC feature is supported but currently disabled by the BIOS.[0m
+[0;21;33mPlease enable it if your BIOS has the CPPC option.[0m
+[0;21;33mamd_pstate: the _CPC object is not present in SBIOS or ACPI disabled[0m
+[!p]104[?7h[    3.832805] systemd-modules-load[408]: Inserted module 'lp'
+[    3.838638] systemd[1]: Finished systemd-udev-load-credentials.service - Load udev Rules from Credentials.
+[    3.840150] systemd[1]: Finished systemd-tmpfiles-setup-dev-early.service - Create Static Device Nodes in /dev gracefully.
+[    3.840992] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[    3.850164] systemd-modules-load[408]: Inserted module 'ppdev'
+[    3.854664] systemd[1]: Starting systemd-journal-flush.service - Flush Journal to Persistent Storage...
+[    3.854721] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+[    3.896326] systemd[1]: Finished systemd-journal-flush.service - Flush Journal to Persistent Storage.
+[    3.902192] systemd[1]: Finished systemd-sysusers.service - Create System Users.
+[    3.903651] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[    3.938611] systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[    3.938749] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[    3.946478] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[    3.955071] systemd[1]: Starting ifupdown-pre.service - Helper to synchronize boot up for ifupdown...
+[    3.961787] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    3.961911] systemd-modules-load[408]: Inserted module 'parport_pc'
+[    3.973997] systemd-modules-load[408]: Inserted module 'i2c_dev'
+[    3.988588] systemd-modules-load[408]: Inserted module 'msr'
+[    3.989341] systemd[1]: Finished ifupdown-pre.service - Helper to synchronize boot up for ifupdown.
+[    3.995177] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    4.001725] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    4.021914] systemd-udevd[451]: Using default interface naming scheme 'v257'.
+[    4.033024] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    4.048486] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[    4.057076] systemd[1]: Starting plymouth-start.service - Show Plymouth Boot Screen...
+[    4.106790] systemd[1]: Found device dev-ttyS0.device - /dev/ttyS0.
+[    4.234371] systemd[1]: Started plymouth-start.service - Show Plymouth Boot Screen.
+[    4.234534] systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    4.234612] systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[    4.254359] systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    4.264112] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    4.264221] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    4.264265] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[    4.264298] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.264330] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.264362] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.321062] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    4.321697] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    4.325673] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[    4.764477] systemd[1]: Mounting tmp.mount - /tmp...
+[    4.787243] systemd[1]: Mounted tmp.mount - /tmp.
+[    4.788664] systemd[1]: Reached target local-fs.target - Local File Systems.
+[    4.791533] systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management.
+[    4.798091] systemd[1]: Starting networking.service - Raise network interfaces...
+[    4.798199] systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[    4.807484] systemd[1]: Starting systemd-binfmt.service - Set Up Additional Binary Formats...
+[    4.809860] systemd[1]: Starting systemd-tmpfiles-setup.service - Create System Files and Directories...
+[    4.811485] systemd[1]: Received SIGRTMIN+20 from PID 229 (plymouthd).
+[    4.813064] systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-read-write.servi…[0mPlymouth To Write Out Runtime Data.
+[    4.833646] systemd-tmpfiles[620]: [0;1;39m/usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.[0m
+[    4.840651] systemd[1]: proc-sys-fs-binfmt_misc.automount: Got automount request for /proc/sys/fs/binfmt_misc, triggered by 617 (systemd-binfmt)
+         Mounting [0;1;39mproc-sys-fs-binfmt_misc.m…[0mcutable File Formats File System...
+[    4.849335] systemd[1]: Mounting proc-sys-fs-binfmt_misc.mount - Arbitrary Executable File Formats File System...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+[    4.874952] systemd[1]: Finished systemd-tmpfiles-setup.service - Create System Files and Directories.
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+[    4.875220] systemd[1]: Starting ldconfig.service - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39mlive-config.service[0m - liv…e boot process (late userspace)....
+[    4.888106] systemd[1]: Starting live-config.service - live-config contains the components that configure a live system during the boot process (late userspace)....
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[    4.888357] systemd[1]: systemd-firstboot.service - First Boot Wizard skipped, unmet condition check ConditionFirstBoot=yes
+[    4.888656] systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+[    4.888947] systemd[1]: Starting systemd-journal-catalog-update.service - Rebuild Journal Catalog...
+[    4.889257] systemd[1]: systemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
+[    4.901913] systemd[1]: Mounted proc-sys-fs-binfmt_misc.mount - Arbitrary Executable File Formats File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+[[0;32m  OK  [0m] Finished [0;1;39mnetworking.service[0m - Raise network interfaces.
+[    4.916301] systemd[1]: Finished systemd-binfmt.service - Set Up Additional Binary Formats.
+[    4.916553] systemd[1]: Finished networking.service - Raise network interfaces.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[    4.946864] systemd[1]: Finished systemd-journal-catalog-update.service - Rebuild Journal Catalog.
+[    5.051039] live-config[655]: live-config: debconf hostnameDevice "eth0" does not exist.
+[    5.063866] live-config[655]: Device "eth0" does not exist.
+[    5.072861] live-config[655]: Device "eth0" does not exist.
+[    5.184856] live-config[655]:  sudousermod: user 'user' does not exist
+[    5.231282] sudo[701]: [0;1;31m    root : unknown user user ; PWD=/ ; USER=user ;[0m
+[    5.231446] live-config[655]: sudo: unknown user user
+[    5.231506] live-config[655]: sudo: error initializing audit plugin sudoers_audit
+[    5.243144] sudo[702]: [0;1;31m    root : unknown user user ; PWD=/ ; USER=user ;[0m
+[    5.243260] live-config[655]: sudo: unknown user user
+[    5.243317] live-config[655]: sudo: error initializing audit plugin sudoers_audit
+[    5.807936] live-config[655]:  tzdata
+[    5.808087] live-config[655]: Current default time zone: 'Etc/UTC'
+[    5.816844] live-config[655]: Local time is now:      Thu Dec 17 10:15:05 UTC 2026.
+[    5.816918] live-config[655]: Universal Time is now:  Thu Dec 17 10:15:05 UTC 2026.
+[    6.622439] live-config[655]:  sddm keyboard-configuration policykit ssl-cert util-linux login xserver-xorg.
+[[0;32m  OK  [0m] Finished [0;1;39mlive-config.service[0m - liv…the boot process (late userspace)..
+[    6.623991] systemd[1]: Finished live-config.service - live-config contains the components that configure a live system during the boot process (late userspace)..
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[    9.295649] systemd[1]: Finished ldconfig.service - Rebuild Dynamic Linker Cache.
+[    9.296115] systemd[1]: Starting systemd-update-done.service - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[    9.333393] systemd[1]: Finished systemd-update-done.service - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mcups.path[0m - CUPS Scheduler.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-listchanges.timer[0m - Tr…e apt-listchanges database for APT.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mfwupd-refresh.timer[0m - Refresh fwupd metadata regularly.
+[[0;32m  OK  [0m] Started [0;1;39mgodensio-flatpak-update.ti…[0m background update of Flathub apps.
+[[0;32m  OK  [0m] Started [0;1;39mlogrotate.timer[0m - Daily rotation of log files.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mavahi-daemon.socket[0m -…DNS/DNS-SD Stack Activation Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mcups.socket[0m - CUPS Scheduler.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
+         Starting [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack...
+[[0;32m  OK  [0m] Started [0;1;39mcron.service[0m - Regular background program processing daemon.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[    9.410588] systemd[1]: Reached target sysinit.target - System Initialization.
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+[    9.410895] cron[860]: (CRON) INFO (pidfile fd = 3)
+[    9.410981] systemd[1]: Started cups.path - CUPS Scheduler.
+[    9.411029] cron[860]: (CRON) INFO (Running @reboot jobs)
+[    9.411171] systemd[1]: Started apt-daily.timer - Daily apt download activities.
+[    9.411418] avahi-daemon[859]: Found user 'avahi' (UID 102) and group 'avahi' (GID 107).
+[    9.411556] systemd[1]: Started apt-daily-upgrade.timer - Daily apt upgrade and clean activities.
+[    9.411729] avahi-daemon[859]: Successfully dropped root privileges.
+[    9.411847] systemd[1]: Started apt-listchanges.timer - Try hourly to initialize apt-listchanges database for APT.
+[    9.411897] avahi-daemon[859]: avahi-daemon 0.8 starting up.
+[    9.411989] systemd[1]: Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+[    9.437092] avahi-daemon[859]: [0;1;38:5:185mWARNING: No NSS support for mDNS detected, consider installing nss-mdns![0m
+[    9.437230] systemd[1]: Started e2scrub_all.timer - Periodic ext4 Online Metadata Check for All Filesystems.
+[    9.437455] systemd[1]: Started fstrim.timer - Discard unused filesystem blocks once a week.
+[    9.437516] systemd[1]: Started fwupd-refresh.timer - Refresh fwupd metadata regularly.
+[    9.437600] systemd[1]: Started godensio-flatpak-update.timer - Daily background update of Flathub apps.
+[    9.437660] systemd[1]: Started logrotate.timer - Daily rotation of log files.
+[    9.437709] systemd[1]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[    9.437755] systemd[1]: Reached target paths.target - Path Units.
+[    9.437791] systemd[1]: Reached target timers.target - Timer Units.
+[    9.437823] systemd[1]: Listening on avahi-daemon.socket - Avahi mDNS/DNS-SD Stack Activation Socket.
+[    9.437853] systemd[1]: Listening on cups.socket - CUPS Scheduler.
+[    9.437885] systemd[1]: Listening on dbus.socket - D-Bus System Message Bus Socket.
+[    9.437916] systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[    9.437946] systemd[1]: Reached target sockets.target - Socket Units.
+[    9.437981] systemd[1]: systemd-pcrphase-sysinit.service - TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-uki
+[    9.438013] systemd[1]: Reached target basic.target - Basic System.
+[    9.438044] systemd[1]: [0;1;39mSystem is tainted: unmerged-bin[0m
+[    9.438079] systemd[1]: Starting accounts-daemon.service - Accounts Service...
+[    9.438112] systemd[1]: Starting avahi-daemon.service - Avahi mDNS/DNS-SD Stack...
+[    9.438145] systemd[1]: Started cron.service - Regular background program processing daemon.
+[    9.438177] systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+[    9.438208] systemd[1]: Starting e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots...
+[    9.448737] avahi-daemon[859]: Successfully called chroot().
+[    9.449180] avahi-daemon[859]: Successfully dropped remaining capabilities.
+[    9.450365] avahi-daemon[859]: No service file found in /etc/avahi/services.
+[    9.454005] avahi-daemon[859]: Joining mDNS multicast group on interface lo.IPv6 with address ::1.
+[    9.454695] avahi-daemon[859]: New relevant interface lo.IPv6 for mDNS.
+[    9.455435] avahi-daemon[859]: Joining mDNS multicast group on interface lo.IPv4 with address 127.0.0.1.
+[    9.455893] avahi-daemon[859]: New relevant interface lo.IPv4 for mDNS.
+[    9.456397] avahi-daemon[859]: Network interface enumeration completed.
+[    9.459377] avahi-daemon[859]: Registering new address record for ::1 on lo.*.
+[    9.459841] avahi-daemon[859]: Registering new address record for 127.0.0.1 on lo.IPv4.
+[    9.501904] systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available skipped, unmet condition check ConditionPathExists=!/usr/bin/dbus-daemon
+[    9.502038] systemd[1]: grub-common.service - Record successful boot for GRUB skipped, unmet condition check ConditionPathExists=/boot/grub/grub.cfg
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[    9.513768] systemd[1]: Starting systemd-logind.service - User Login Management...
+[    9.513850] systemd[1]: systemd-pcrphase.service - TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-uki
+[    9.514823] systemd[1]: Starting udisks2.service - Disk Manager...
+         Starting [0;1;39mudisks2.service[0m - Disk Manager...
+         Starting [0;1;39mwaydroid-container.service[0m - Waydroid Container...
+[    9.527403] systemd[1]: Starting waydroid-container.service - Waydroid Container...
+[    9.529136] systemd[1]: Started dbus.service - D-Bus System Message Bus.
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+         Starting [0;1;39mNetworkManager.service[0m - Network Manager...
+[[0;32m  OK  [0m] Started [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack.
+[    9.537626] systemd[1]: Starting NetworkManager.service - Network Manager...
+[    9.540879] systemd[1]: Started avahi-daemon.service - Avahi mDNS/DNS-SD Stack.
+[    9.554141] udisksd[865]: [0;1;39mudisks daemon version 2.10.1 starting[0m
+[    9.568777] systemd[1]: e2scrub_reap.service: Deactivated successfully.
+[    9.570067] systemd[1]: Finished e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+[    9.583654] dbus-daemon[861]: [system] Activating via systemd: service name='org.freedesktop.PolicyKit1' unit='polkit.service' requested by ':1.2' (uid=0 pid=865 comm="/usr/libexec/udisks2/udisksd")
+[    9.613660] systemd[1]: Starting polkit.service - Authorization Manager...
+         Starting [0;1;39mpolkit.service[0m - Authorization Manager...
+[    9.639423] systemd-logind[864]: New seat seat0.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[    9.649472] systemd-logind[864]: Watching system buttons on /dev/input/event1 (Power Button)
+[    9.656467] systemd-logind[864]: Watching system buttons on /dev/input/event0 (AT Translated Set 2 keyboard)
+[    9.659062] systemd[1]: Started systemd-logind.service - User Login Management.
+[    9.677896] NetworkManager[869]: <info>  [1797502509.4956] NetworkManager (version 1.52.1) is starting... (boot:08cb5fcb-2aed-4ead-9e30-8599b2dbc6cb)
+[    9.678497] NetworkManager[869]: <info>  [1797502509.4960] Read config: /etc/NetworkManager/NetworkManager.conf
+[    9.713445] NetworkManager[869]: <info>  [1797502509.5313] manager[0x564a5f559e00]: monitoring kernel firmware directory '/lib/firmware'.
+[    9.713564] NetworkManager[869]: <info>  [1797502509.5313] monitoring ifupdown state file '/run/network/ifstate'.
+[    9.725771] dbus-daemon[861]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.5' (uid=0 pid=869 comm="/usr/sbin/NetworkManager --no-daemon")
+         Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
+[    9.729982] systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+[    9.759063] polkitd[884]: Started polkitd version 126
+[    9.765053] polkitd[884]: [0;1;39mLoading rules from directory /etc/polkit-1/rules.d[0m
+[    9.765136] polkitd[884]: [0;1;39mLoading rules from directory /run/polkit-1/rules.d[0m
+[    9.767884] polkitd[884]: [0;1;39mError opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)[0m
+[    9.772088] polkitd[884]: [0;1;39mLoading rules from directory /usr/local/share/polkit-1/rules.d[0m
+[    9.772754] polkitd[884]: [0;1;39mError opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)[0m
+[    9.774199] polkitd[884]: [0;1;39mLoading rules from directory /usr/share/polkit-1/rules.d[0m
+[    9.776836] polkitd[884]: [0;1;39mFinished loading, compiling and executing 7 rules[0m
+[    9.777661] systemd[1]: Started polkit.service - Authorization Manager.
+[[0;32m  OK  [0m] Started [0;1;39mpolkit.service[0m - Authorization Manager.
+[    9.778475] dbus-daemon[861]: [system] Successfully activated service 'org.freedesktop.PolicyKit1'
+[    9.778738] polkitd[884]: [0;1;39mAcquired the name org.freedesktop.PolicyKit1 on the system bus[0m
+[    9.793349] accounts-daemon[857]: started daemon version 23.13.9
+[    9.796100] systemd[1]: Started accounts-daemon.service - Accounts Service.
+[[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
+[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
+[    9.812629] systemd[1]: Started udisks2.service - Disk Manager.
+[    9.813565] udisksd[865]: [0;1;39mAcquired the name org.freedesktop.UDisks2 on the system message bus[0m
+[    9.860666] systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+[    9.861166] dbus-daemon[861]: [system] Successfully activated service 'org.freedesktop.hostname1'
+[    9.863928] NetworkManager[869]: <info>  [1797502509.6819] hostname: hostname: using hostnamed
+[    9.864347] NetworkManager[869]: <info>  [1797502509.6819] hostname: static hostname changed from (none) to "debian"
+[    9.866837] NetworkManager[869]: <info>  [1797502509.6845] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+[    9.882843] NetworkManager[869]: <info>  [1797502509.7005] manager[0x564a5f559e00]: rfkill: Wi-Fi hardware radio set enabled
+[    9.882955] NetworkManager[869]: <info>  [1797502509.7005] manager[0x564a5f559e00]: rfkill: WWAN hardware radio set enabled
+[    9.889682] systemd[1]: Listening on systemd-rfkill.socket - Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+[    9.892560] NetworkManager[869]: <info>  [1797502509.7105] Loaded device plugin: NMAtmManager (/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+[    9.908812] NetworkManager[869]: <info>  [1797502509.7266] Loaded device plugin: NMBluezManager (/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+[    9.912143] NetworkManager[869]: <info>  [1797502509.7301] Loaded device plugin: NMTeamFactory (/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+[    9.920413] NetworkManager[869]: <info>  [1797502509.7383] Loaded device plugin: NMWifiFactory (/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+[    9.920816] NetworkManager[869]: <info>  [1797502509.7386] Loaded device plugin: NMWwanFactory (/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+[    9.921134] NetworkManager[869]: <info>  [1797502509.7388] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+[    9.921472] NetworkManager[869]: <info>  [1797502509.7389] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+[    9.921733] dbus-daemon[861]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.5' (uid=0 pid=869 comm="/usr/sbin/NetworkManager --no-daemon")
+[    9.922060] NetworkManager[869]: <info>  [1797502509.7389] manager: Networking is enabled by state file
+         Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
+[    9.929966] systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+[    9.933525] NetworkManager[869]: <info>  [1797502509.7477] settings: Loaded settings plugin: ifupdown ("/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+[    9.941185] NetworkManager[869]: <info>  [1797502509.7478] settings: Loaded settings plugin: keyfile (internal)
+[    9.941975] NetworkManager[869]: <info>  [1797502509.7478] ifupdown: management mode: unmanaged
+[    9.942215] NetworkManager[869]: <info>  [1797502509.7478] ifupdown:       interface-parser: parsing file /etc/network/interfaces
+[    9.942536] NetworkManager[869]: <info>  [1797502509.7478] ifupdown:       interface-parser: finished parsing file /etc/network/interfaces
+[    9.945079] NetworkManager[869]: <info>  [1797502509.7625] dhcp: init: Using DHCP client 'internal'
+[    9.950518] NetworkManager[869]: <info>  [1797502509.7627] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+[    9.952141] NetworkManager[869]: <info>  [1797502509.7670] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[    9.955037] NetworkManager[869]: <info>  [1797502509.7674] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[    9.955554] NetworkManager[869]: <info>  [1797502509.7678] device (lo): Activation: starting connection 'lo' (48cf78f2-1f6d-4675-a80c-aeafb93b760a)
+[    9.956349] NetworkManager[869]: <info>  [1797502509.7685] manager: (ens3): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+[    9.956655] NetworkManager[869]: <info>  [1797502509.7698] settings: (ens3): created default wired connection 'Wired connection 1'
+[    9.957644] NetworkManager[869]: <info>  [1797502509.7698] device (ens3): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[    9.971357] NetworkManager[869]: <info>  [1797502509.7892] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager.service[0m - Network Manager.
+[    9.971599] systemd[1]: Started NetworkManager.service - Network Manager.
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+[    9.971900] systemd[1]: Reached target network.target - Network.
+[    9.979893] NetworkManager[869]: <info>  [1797502509.7978] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[    9.981500] NetworkManager[869]: <info>  [1797502509.7980] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+[    9.981755] NetworkManager[869]: <info>  [1797502509.7987] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[    9.982055] NetworkManager[869]: <info>  [1797502509.7992] modem-manager: oFono is not available
+[    9.982350] NetworkManager[869]: <info>  [1797502509.7993] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[   10.041200] NetworkManager[869]: <info>  [1797502509.8591] device (ens3): carrier: link connected
+[   10.041721] NetworkManager[869]: <info>  [1797502509.8597] device (ens3): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+         Starting [0;1;39mNetworkManager-wait-onlin…ce[0m - Network Manager Wait Online...
+[   10.051452] systemd[1]: Starting NetworkManager-wait-online.service - Network Manager Wait Online...
+[   10.059436] NetworkManager[869]: <info>  [1797502509.8722] policy: auto-activating connection 'Wired connection 1' (ba2db62d-5167-34f5-82f2-40e0f886636d)
+[   10.059535] NetworkManager[869]: <info>  [1797502509.8725] device (ens3): Activation: starting connection 'Wired connection 1' (ba2db62d-5167-34f5-82f2-40e0f886636d)
+[   10.059614] NetworkManager[869]: <info>  [1797502509.8764] device (ens3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[   10.059679] NetworkManager[869]: <info>  [1797502509.8765] manager: NetworkManager state is now CONNECTING
+[   10.059743] NetworkManager[869]: <info>  [1797502509.8766] device (ens3): state change: prepare -> config (reason 'none', managed-type: 'full')
+[   10.077369] NetworkManager[869]: <info>  [1797502509.8867] device (ens3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[   10.077778] NetworkManager[869]: <info>  [1797502509.8958] dhcp4 (ens3): activation: beginning transaction (timeout in 45 seconds)
+[   10.087918] avahi-daemon[859]: Joining mDNS multicast group on interface ens3.IPv6 with address fe80::4bed:a00f:a9c5:5970.
+[   10.088166] avahi-daemon[859]: New relevant interface ens3.IPv6 for mDNS.
+[   10.088420] avahi-daemon[859]: Registering new address record for fe80::4bed:a00f:a9c5:5970 on ens3.*.
+[   10.098294] dbus-daemon[861]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+[   10.105111] NetworkManager[869]: <info>  [1797502509.9230] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[   10.108708] NetworkManager[869]: <info>  [1797502509.9245] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[   10.109577] NetworkManager[869]: <info>  [1797502509.9248] device (lo): Activation: successful, device activated.
+[   10.123103] systemd[1]: Starting cups.service - CUPS Scheduler...
+         Starting [0;1;39mcups.service[0m - CUPS Scheduler...
+[   10.128249] systemd[1]: Started lxc-monitord.service - LXC Container Monitoring Daemon.
+[[0;32m  OK  [0m] Started [0;1;39mlxc-monitord.service[0m - LXC Container Monitoring Daemon.
+[   10.132212] systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[[0;32m  OK  [0m] Started [0;1;39munattended-upgrades.service[0m - Unattended Upgrades Shutdown.
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
+[   10.144122] systemd[1]: Started unattended-upgrades.service - Unattended Upgrades Shutdown.
+[   10.144523] systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+[   10.161719] systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+         Starting [0;1;39mplymouth-quit-wait.servic…[0md until boot process finishes up...
+         Starting [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen...
+[   10.172531] systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[   10.176796] systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+[[0;32m  OK  [0m] Started [0;1;39msddm.service[0m - Simple Desktop Display Manager.
+[   10.180249] systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+[[0;32m  OK  [0m] Started [0;1;39mcups.service[0m - CUPS Scheduler.
+[[0;32m  OK  [0m] Reached target [0;1;39mprinter.target[0m - Printer Support.
+[   10.240599] systemd[1]: Started cups.service - CUPS Scheduler.
+[   10.240873] systemd[1]: Reached target printer.target - Printer Support.
+[   10.251867] systemd[1]: Received SIGRTMIN+21 from PID 229 (plymouthd).
+[   10.258027] systemd[1]: Finished plymouth-quit-wait.service - Hold until boot process finishes up.
+[   10.261675] systemd[1]: Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+[   10.263922] systemd[1]: Started serial-getty@ttyS0.service - Serial Getty on ttyS0.
+[   10.265838] systemd[1]: Reached target getty.target - Login Prompts.
+[   10.684966] sddm-helper[936]: [0;1;31mpam_unix(sddm-autologin:account): could not identify user (from getpwnam(user))[0m
+[   10.687409] sddm-helper[936]: [0;1;38:5:185m[PAM] acctMgmt: Authentication failure[0m
+[   10.689255] sddm-helper[936]: [0;1;38:5:185mFailed to write utmpx:  No such file or directory[0m
+[   10.691276] sddm[930]: [0;1;38:5:185mAuthentication error: SDDM::Auth::ERROR_AUTHENTICATION "Authentication failure"[0m
+[   10.693894] sddm[930]: [0;1;38:5:185mAutologin failed![0m
+[   10.695430] sddm-helper[936]: [0;1;38:5:185m[PAM] Asked to close the session but it wasn't previously open[0m
+[   10.698431] systemd[1]: Started waydroid-container.service - Waydroid Container.
+[   10.729666] sddm-helper[938]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=104) by sddm(uid=0)
+[   10.740752] systemd[1]: Created slice user-104.slice - User Slice of UID 104.
+[   10.742428] systemd[1]: Starting user-runtime-dir@104.service - User Runtime Directory /run/user/104...
+[   10.744921] systemd-logind[864]: New session 1 of user sddm.
+[   10.751443] sddm[930]: [0;1;38:5:185mAuth: sddm-helper exited with 1[0m
+[   10.785337] systemd[1]: Finished user-runtime-dir@104.service - User Runtime Directory /run/user/104.
+[   10.787796] systemd[1]: Starting user@104.service - User Manager for UID 104...
+[   10.803037] (systemd)[942]: pam_unix(systemd-user:session): session opened for user sddm(uid=104) by sddm(uid=0)
+[   10.806707] systemd-logind[864]: New session 2 of user sddm.
+[   10.934057] systemd[942]: Queued start job for default target default.target.
+[   10.965364] systemd[942]: Created slice app.slice - User Application Slice.
+[   10.967040] systemd[942]: Created slice session.slice - User Core Session Slice.
+[   10.968772] systemd[942]: Started drkonqi-sentry-postman.path - Submitting pending crash events (file monitor).
+[   10.971896] systemd[942]: drkonqi-coredump-cleanup.timer - Cleanup lingering KCrash metadata skipped, unmet condition check ConditionPathExistsGlob=/var/lib/sddm/.cache/kcrash-metadata/*.ini
+[   10.979849] systemd[942]: drkonqi-sentry-postman.timer - Submitting pending crash events skipped, unmet condition check ConditionPathExistsGlob=/var/lib/sddm/.cache/drkonqi/sentry-envelopes/*
+[   10.984732] systemd[942]: Reached target paths.target - Paths.
+[   10.986878] systemd[942]: Reached target timers.target - Timers.
+[   10.990341] systemd[942]: Starting dbus.socket - D-Bus User Message Bus Socket...
+[   10.992340] systemd[942]: Listening on dirmngr.socket - GnuPG network certificate management daemon.
+[   10.994794] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   10.998752] systemd[942]: Listening on gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[   11.001718] systemd[942]: Listening on gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+[   11.004527] systemd[942]: Starting gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+[   11.007085] systemd[942]: Starting gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+[   11.009480] systemd[942]: Listening on keyboxd.socket - GnuPG public key management service.
+[   11.011527] systemd[942]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+[   11.013244] systemd[942]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+[   11.015053] systemd[942]: Listening on pk-debconf-helper.socket - debconf communication socket.
+[   11.016959] systemd[942]: Starting ssh-agent.socket - OpenSSH Agent socket...
+[   11.018791] systemd[942]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+[   11.021241] systemd[942]: Listening on ssh-agent.socket - OpenSSH Agent socket.
+[   11.023205] systemd[942]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+[   11.042413] systemd[942]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+[   11.045181] systemd[942]: Reached target sockets.target - Sockets.
+[   11.046724] avahi-daemon[859]: Server startup complete. Host name is debian.local. Local service cookie is 323303584.
+[   11.048995] systemd[942]: Reached target basic.target - Basic System.
+[   11.050406] systemd[1]: Started user@104.service - User Manager for UID 104.
+[   11.051934] systemd[942]: Starting dbus.service - D-Bus User Message Bus...
+[   11.053487] systemd[942]: drkonqi-coredump-cleanup.service - Cleanup lingering KCrash metadata skipped, unmet condition check ConditionPathExistsGlob=/var/lib/sddm/.cache/kcrash-metadata/*.ini
+[   11.080822] systemd[1]: Started session-1.scope - Session 1 of User sddm.
+[   11.084473] systemd[942]: Started pipewire.service - PipeWire Multimedia Service.
+[   11.089489] systemd[942]: Started filter-chain.service - PipeWire filter chain daemon.
+[   11.091853] systemd[942]: Started pipewire-pulse.service - PipeWire PulseAudio.
+[   11.095754] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.099671] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.103858] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.108093] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.112467] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.116490] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.120433] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.124379] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.127856] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.131726] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.135771] sddm-helper[938]: pam_unix(sddm-greeter:session): session closed for user sddm
+[   11.138138] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.142117] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.145979] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.150608] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.154989] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.159267] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   11.163554] systemd[942]: [0;1;38:5:185mdrkonqi-coredump-launcher.socket: Unit needs to be started because active unit sockets.target upholds it, but not starting since we tried this too often recently. Will retry later.[0m
+[   11.169473] NetworkManager[869]: <info>  [1797502510.9053] dhcp4 (ens3): state changed new lease, address=10.0.2.15, acd pending
+[   11.174656] systemd[942]: Started dbus.service - D-Bus User Message Bus.
+[   11.177434] sddm-helper-start-wayland[967]: [0;1;38:5:185mFailed to start "weston --shell=kiosk": Child process set up failed: execve: No such file or directory[0m
+[   11.180925] sddm-helper-start-wayland[967]: [0;1;38:5:185mSDDM was unable to start "weston --shell=kiosk"[0m
+[   11.183630] sddm-helper[973]: pam_unix(sddm-greeter:session): session opened for user sddm(uid=104) by sddm(uid=0)
+[   11.186184] systemd[942]: mpris-proxy.service - Bluetooth mpris proxy skipped, unmet condition check ConditionUser=!@system
+[   11.189006] systemd[942]: Reached target default.target - Main User Target.
+[   11.190786] systemd[942]: Startup finished in 306ms.
+[   11.192623] sddm[930]: [0;1;38:5:185mAuth: sddm-helper exited with 4[0m
+[   11.194402] sddm[930]: [0;1;38:5:185mFailed to launch the display server, falling back to DisplayServer=x11-user[0m
+[   11.196874] systemd-logind[864]: Session 1 logged out. Waiting for processes to exit.
+[   11.198812] systemd[1]: session-1.scope: Deactivated successfully.
+[   11.200434] systemd-logind[864]: Removed session 1.
+[   11.201922] pipewire[964]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   11.204249] pipewire[964]: [0;1;38:5:185mmod.rt: RTKit does not give us MaxRealtimePriority, using 1[0m
+[   11.206506] pipewire[964]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   11.208846] pipewire[964]: [0;1;38:5:185mmod.rt: RTKit does not give us MinNiceLevel, using 0[0m
+[   11.210978] pipewire[964]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   11.213360] pipewire[964]: [0;1;38:5:185mmod.rt: RTKit does not give us RTTimeUSecMax, using -1[0m
+[   11.215934] pipewire-pulse[966]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   11.218467] pipewire-pulse[966]: [0;1;38:5:185mmod.rt: RTKit does not give us MaxRealtimePriority, using 1[0m
+[   11.220845] pipewire-pulse[966]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   11.223250] pipewire-pulse[966]: [0;1;38:5:185mmod.rt: RTKit does not give us MinNiceLevel, using 0[0m
+[   11.225531] pipewire-pulse[966]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   11.228182] pipewire-pulse[966]: [0;1;38:5:185mmod.rt: RTKit does not give us RTTimeUSecMax, using -1[0m
+[   11.230652] systemd-logind[864]: New session 3 of user sddm.
+[   11.232132] systemd[1]: Started session-3.scope - Session 3 of User sddm.
+[   11.233764] sddm-helper[973]: Starting X11 session: "/usr/bin/X -verbose 3 -nolisten tcp -background none -seat seat0 -noreset -keeptty -novtswitch" "/usr/bin/sddm-greeter-qt6 --socket /tmp/sddm--ZnAyNc --theme /usr/share/sddm/themes/godensio"
+[   11.239229] sddm-helper-start-x11user[977]: Running server: /usr/bin/X -verbose 3 -nolisten tcp -background none -seat seat0 -noreset -keeptty -novtswitch -auth /run/user/104/xauth_hDyyzp -displayfd 13 vt1
+[   11.284309] NetworkManager[869]: <info>  [1797502511.1022] dhcp4 (ens3): state changed new lease, address=10.0.2.15
+[   11.286920] NetworkManager[869]: <info>  [1797502511.1029] policy: set 'Wired connection 1' (ens3) as default for IPv4 routing and DNS
+[   11.291651] avahi-daemon[859]: Joining mDNS multicast group on interface ens3.IPv4 with address 10.0.2.15.
+[   11.294437] NetworkManager[869]: <info>  [1797502511.1091] device (ens3): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+[   11.297937] avahi-daemon[859]: New relevant interface ens3.IPv4 for mDNS.
+[   11.299880] NetworkManager[869]: <info>  [1797502511.1119] device (ens3): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+[   11.303239] avahi-daemon[859]: Registering new address record for 10.0.2.15 on ens3.IPv4.
+[   11.305725] NetworkManager[869]: <info>  [1797502511.1120] device (ens3): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+[   11.309126] NetworkManager[869]: <info>  [1797502511.1122] manager: NetworkManager state is now CONNECTED_SITE
+[   11.312085] NetworkManager[869]: <info>  [1797502511.1123] device (ens3): Activation: successful, device activated.
+[   11.314425] NetworkManager[869]: <info>  [1797502511.1126] manager: NetworkManager state is now CONNECTED_GLOBAL
+[   11.316624] NetworkManager[869]: <info>  [1797502511.1127] manager: startup complete
+[   11.318443] systemd[1]: Finished NetworkManager-wait-online.service - Network Manager Wait Online.
+[   11.320428] systemd[1]: Reached target network-online.target - Network is Online.
+[   11.322022] systemd[1]: Starting godensio-first-boot.service - Godensio first boot setup (Flathub, update channel)...
+[   11.324242] systemd[1]: Starting lxc-net.service - LXC network bridge setup...
+[   11.470695] NetworkManager[869]: <info>  [1797502511.2884] manager: (lxcbr0): new Bridge device (/org/freedesktop/NetworkManager/Devices/3)
+[   11.479775] avahi-daemon[859]: Joining mDNS multicast group on interface lxcbr0.IPv4 with address 10.0.3.1.
+[   11.482227] avahi-daemon[859]: New relevant interface lxcbr0.IPv4 for mDNS.
+[   11.484355] avahi-daemon[859]: Registering new address record for 10.0.3.1 on lxcbr0.IPv4.
+[   11.488638] avahi-daemon[859]: Joining mDNS multicast group on interface lxcbr0.IPv6 with address fc42:5009:ba4b:5ab0::1.
+[   11.491438] avahi-daemon[859]: New relevant interface lxcbr0.IPv6 for mDNS.
+[   11.493355] NetworkManager[869]: <info>  [1797502511.3068] device (lxcbr0): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[   11.497024] avahi-daemon[859]: Registering new address record for fc42:5009:ba4b:5ab0::1 on lxcbr0.*.
+[   11.498880] NetworkManager[869]: <info>  [1797502511.3074] device (lxcbr0): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[   11.502974] NetworkManager[869]: <info>  [1797502511.3078] device (lxcbr0): Activation: starting connection 'lxcbr0' (85d98bcf-2cf3-42eb-b811-47d78f842963)
+[   11.506465] NetworkManager[869]: <info>  [1797502511.3079] device (lxcbr0): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[   11.509929] NetworkManager[869]: <info>  [1797502511.3080] device (lxcbr0): state change: prepare -> config (reason 'none', managed-type: 'external')
+[   11.513380] NetworkManager[869]: <info>  [1797502511.3081] device (lxcbr0): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[   11.516907] NetworkManager[869]: <info>  [1797502511.3105] device (lxcbr0): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[   11.520675] NetworkManager[869]: <info>  [1797502511.3119] device (lxcbr0): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[   11.524227] NetworkManager[869]: <info>  [1797502511.3120] device (lxcbr0): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[   11.527822] NetworkManager[869]: <info>  [1797502511.3122] device (lxcbr0): Activation: successful, device activated.
+[   11.647744] dnsmasq[1016]: started, version 2.91 cachesize 150
+[   11.649229] dnsmasq[1016]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+[   11.652908] systemd[1]: Finished lxc-net.service - LXC network bridge setup.
+[   11.654685] dnsmasq-dhcp[1016]: DHCP, IP range 10.0.3.2 -- 10.0.3.254, lease time 1h
+[   11.656590] systemd[1]: Starting lxc.service - LXC Container Initialization and Autoboot Code...
+[   11.658711] dnsmasq-dhcp[1016]: router advertisement on fc42:5009:ba4b:5ab0::
+[   11.660247] dnsmasq-dhcp[1016]: DHCP, sockets bound exclusively to interface lxcbr0
+[   11.661753] dnsmasq[1016]: reading /etc/resolv.conf
+[   11.662762] dnsmasq[1016]: using nameserver 10.0.2.3#53
+[   11.664223] dnsmasq[1016]: read /etc/hosts - 9 names
+[   11.744494] systemd[1]: Finished lxc.service - LXC Container Initialization and Autoboot Code.
+[   12.648184] dnsmasq-dhcp[1016]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   12.881728] avahi-daemon[859]: Leaving mDNS multicast group on interface ens3.IPv6 with address fe80::4bed:a00f:a9c5:5970.
+[   12.884726] NetworkManager[869]: <info>  [1797502512.6987] policy: set 'Wired connection 1' (ens3) as default for IPv6 routing and DNS
+[   12.888136] avahi-daemon[859]: Joining mDNS multicast group on interface ens3.IPv6 with address fec0::d228:40ea:2e52:d6b9.
+[   12.890530] avahi-daemon[859]: Registering new address record for fec0::d228:40ea:2e52:d6b9 on ens3.*.
+[   12.892550] avahi-daemon[859]: Withdrawing address record for fe80::4bed:a00f:a9c5:5970 on ens3.
+[   13.355824] sddm-helper-start-x11user[977]: Setting default cursor...
+[   13.372285] sddm-helper-start-x11user[977]: Running display setup script: /usr/share/sddm/scripts/Xsetup
+[   13.376899] sddm-helper-start-x11user[977]: [0;1;38:5:185m"(--) Log file renamed from \"/var/lib/sddm/.local/share/xorg/Xorg.pid-978.log\" to \"/var/lib/sddm/.local/share/xorg/Xorg.0.log\"\n\nX.Org X Server 1.21.1.16\nX Protocol Version 11, Revision 0\nCurrent Operating System: Linux debian 6.12.122+deb13-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.12.122-1 (2026-12-15) x86_64\nKernel command line: BOOT_IMAGE=/live/vmlinuz-6.12.122+deb13-amd64 boot=live components quiet splash console=tty0 console=ttyS0,115200 systemd.journald.forward_to_console=1 findiso=\nxorg-server 2:21.1.16-1.3+deb13u4 (https://www.debian.org/support) \nCurrent version of pixman: 0.44.0\n\tBefore reporting problems, check http://wiki.x.org\n\tto make sure that you have the latest version.\nMarkers: (--) probed, (**) from config file, (==) default setting,\n\t(++) from command line, (!!) notice, (II) informational,\n\t(WW) warning, (EE) error, (NI) not implemented, (??) unknown.\n(==) Log file: \"/var/lib/sddm/.local/share/xorg/Xorg.0.log\", Time: Thu Dec 17 10:15:11 2026\n(==) Using system config directory \"/usr/share/X11/xorg.conf.d\"\n(==) No Layout section.  Using the first Screen section.\n(==) No screen section available. Using defaults.\n(**) |-->Screen \"Default Screen Section\" (0)\n(**) |   |-->Monitor \"<default monitor>\"\n(==) No monitor specified for screen \"Default Screen Section\".\n\tUsing a default monitor configuration.\n(**) Allowing byte-swapped clients\n(==) Automatically adding devices\n(==) Automatically enabling devices\n(==) Automatically adding GPU devices\n(==) Automatically binding GPU devices\n(==) Max clients allowed: 256, resource mask: 0x1fffff\n(WW) The directory \"/usr/share/fonts/X11/misc\" does not exist.\n\tEntry deleted from font path.\n(WW) The directory \"/usr/share/fonts/X11/cyrillic\" does not exist.\n\tEntry deleted from font path.\n(WW) The directory \"/usr/share/fonts/X11/100dpi/\" does not exist.\n\tEntry deleted from font path.\n(WW) The directory \"/usr/share/fonts/X11/75dpi/\" does not exist.\n\tEntry deleted from font path.\n(WW) The directory \"/usr/share/fonts/X11/100dpi\" does not exist.\n\tEntry deleted from font path.\n(WW) The directory \"/usr/share/fonts/X11/75dpi\" does not exist.\n\tEntry deleted from font path.\n(==) FontPath set to:\n\t/usr/share/fonts/X11/Type1,\n\tbuilt-ins\n(==) ModulePath set to \"/usr/lib/xorg/modules\"\n(II) The server relies on udev to provide the list of input devices.\n\tIf no devices become available, reconfigure udev or disable AutoAddDevices.\n(II) Loader magic: 0x55a2f0e63f00\n(II) Module ABI versions:\n\tX.Org ANSI C Emulation: 0.4\n\tX.Org Video Driver: 25.2\n\tX.Org XInput driver : 24.4\n\tX.Org Server Extension : 10.0\n(++) using VT number 1\n\n(II) systemd-logind: took control of session /org/freedesktop/login1/session/_33\n(II) xfree86: Adding drm device (/dev/dri/card0)\n(II) Platform probe for /sys/devices/pci0000:00/0000:00:02.0/drm/card0\n(II) systemd-logind: got fd for /dev/dri/card0 226:0 fd 14 paused 0\n(--) PCI:*(0@0:2:0) 1af4:1050:1af4:1100 rev 1, Mem @ 0xc0000000/8388608, 0x380000000000/16384, 0xc08a0000/4096, BIOS @ 0x????????/131072\n(II) LoadModule: \"glx\"\n(II) Loading /usr/lib/xorg/modules/extensions/libglx.so\n(II) Module glx: vendor=\"X.Org Foundation\"\n\tcompiled for 1.21.1.16, module version = 1.0.0\n\tABI class: X.Org Server Extension, version 10.0\n(==) Matched modesetting as autoconfigured driver 0\n(==) Matched fbdev as autoconfigured driver 1\n(==) Matched vesa as autoconfigured driver 2\n(==) Assigned the driver to the xf86ConfigLayout\n(II) LoadModule: \"modesetting\"\n(II) Loading /usr/lib/xorg/modules/drivers/modesetting_drv.so\n(II) Module modesetting: vendor=\"X.Org Foundation\"\n\tcompiled for 1.21.1.16, module version = 1.21.1\n\tModule class: X.Org Video Driver\n\tABI class: X.Org Video Driver, version 25.2\n(II) LoadModule: \"fbdev\"\n(II) Loading /usr/lib/xorg/modules/drivers/fbdev_drv.so\n(II) Module fbdev: vendor=\"X.Org Foundation\"\n\tcompiled for 1.21.1.3, module version = 0.5.0\n\tModule class: X.Org Video Driver\n\tABI class: X.Org Video Driver, version 25.2\n(II) LoadModule: \"vesa\"\n(II) Loading /usr/lib/xorg/modules/drivers/vesa_drv.so\n(II) Module vesa: vendor=\"X.Org Foundation\"\n\tcompiled for 1.21.1.15, module version = 2.6.0\n\tModule class: X.Org Video Driver\n\tABI class: X.Org Video Driver, version 25.2\n(II) modesetting: Driver for Modesetting Kernel Drivers: kms\n(II) FBDEV: driver for framebuffer: fbdev\n(II) VESA: driver for VESA chipsets: vesa\nxf86EnableIO: failed to enable I/O ports 0000-03ff (Operation not permitted)\n(II) modeset(0): using drv /dev/dri/card0\n(WW) Falling back to old probe method for fbdev\n(II) Loading sub module \"fbdevhw\"\n(II) LoadModule: \"fbdevhw\"\n(II) Loading /usr/lib/xorg/modules/libfbdevhw.so\n(II) Module fbdevhw: vendor=\"X.Org Foundation\"\n\tcompiled for 1.21.1.16, module version = 0.0.2\n\tABI class: X.Org Video Driver, version 25.2\n(EE) open /dev/fb0: Permission denied\n(WW) VGA arbiter: cannot open kernel arbiter, no multi-card support\n(II) modeset(0): Creating default Display subsection in Screen section\n\t\"Default Screen Section\" for depth/fbbpp 24/32\n(==) modeset(0): Depth 24, (==) framebuffer bpp 32\n(==) modeset(0): RGB weight 888\n(==) modeset(0): Default visual is TrueColor\n(II) Loading sub module \"glamoregl\"\n(II) LoadModule: \"glamoregl\"\n(II) Loading /usr/lib/xorg/modules/libglamoregl.so\n(II) Module glamoregl: vendor=\"X.Org Foundation\"\n\tcompiled for 1.21.1.16, module version = 1.0.1\n\tABI class: X.Org ANSI C Emulation, version 0.4\n(II) modeset(0): Refusing to try glamor on llvmpipe\n(II) modeset(0): glamor initialization failed\n(II) modeset(0): ShadowFB: preferred NO, enabled NO\n(II) modeset(0): Output Virtual-1 has no monitor section\n(II) modeset(0): EDID for output Virtual-1\n(II) modeset(0): Manufacturer: RHT  Model: 1234  Serial#: 0\n(II) modeset(0): Year: 2014  Week: 42\n(II) modeset(0): EDID Version: 1.4\n(II) modeset(0): Digital Display Input\n(II) modeset(0): 8 bits per channel\n(II) modeset(0): Digital interface is DisplayPort\n(II) modeset(0): Max Image Size [cm]: horiz.: 32  vert.: 20\n(II) modeset(0): Gamma: 2.20\n(II) modeset(0): No DPMS capabilities specified\n(II) modeset(0): Supported color encodings: RGB 4:4:4 \n(II) modeset(0): Default color space is primary color space\n(II) modeset(0): First detailed timing is preferred mode\n(II) modeset(0): Preferred mode is native pixel format and refresh rate\n(II) modeset(0): redX: 0.640 redY: 0.330   greenX: 0.300 greenY: 0.600\n(II) modeset(0): blueX: 0.150 blueY: 0.060   whiteX: 0.312 whiteY: 0.329\n(II) modeset(0): Supported established timings:\n(II) modeset(0): 640x480@60Hz\n(II) modeset(0): 800x600@60Hz\n(II) modeset(0): 1024x768@60Hz\n(II) modeset(0): Manufacturer's mask: 0\n(II) modeset(0): Supported standard timings:\n(II) modeset(0): #0: hsize: 2048  vsize 1152  refresh: 60  vid: 49377\n(II) modeset(0): #1: hsize: 1920  vsize 1080  refresh: 60  vid: 49361\n(II) modeset(0): #2: hsize: 1920  vsize 1200  refresh: 60  vid: 209\n(II) modeset(0): #3: hsize: 1600  vsize 1200  refresh: 60  vid: 16553\n(II) modeset(0): #4: hsize: 1680  vsize 1050  refresh: 60  vid: 179\n(II) modeset(0): #5: hsize: 1440  vsize 900  refresh: 60  vid: 149\n(II) modeset(0): #6: hsize: 1280  vsize 1024  refresh: 60  vid: 32897\n(II) modeset(0): #7: hsize: 1280  vsize 960  refresh: 60  vid: 16513\n(II) modeset(0): Supported detailed timing:\n(II) modeset(0): clock: 107.3 MHz   Image Size:  325 x 203 mm\n(II) modeset(0): h_active: 1280  h_sync: 1600  h_sync_end 1638 h_blank_end 1728 h_border: 0\n(II) modeset(0): v_active: 800  v_sync: 804  v_sync_end 808 v_blanking: 828 v_border: 0\n(II) modeset(0): Established timings III: (not decoded)\n(II) modeset(0): Ranges: V min: 50 V max: 125 Hz, H min: 30 H max: 160 kHz,\n(II) modeset(0): Monitor name: QEMU Monitor\n(II) modeset(0): Number of EDID sections to follow: 1\n(II) modeset(0): EDID (in hex):\n(II) modeset(0): \t00ffffffffffff004914341200000000\n(II) modeset(0): \t2a180104a520147806ee91a3544c9926\n(II) modeset(0): \t0f5054210800e1c0d1c0d100a940b300\n(II) modeset(0): \t950081808140ea2900c051201c304026\n(II) modeset(0): \t444045cb10000018000000f7000a0040\n(II) modeset(0): \t82002820000000000000000000fd0032\n(II) modeset(0): \t7d1ea0ff010a202020202020000000fc\n(II) modeset(0): \t0051454d55204d6f6e69746f720a013a\n(II) modeset(0): \t02030b00467d6560591f610000001000\n(II) modeset(0): \t00000000000000000000000000000000\n(II) modeset(0): \t10000000000000000000000000000000\n(II) modeset(0): \t00001000000000000000000000000000\n(II) modeset(0): \t00000000100000000000000000000000\n(II) modeset(0): \t00000000000010000000000000000000\n(II) modeset(0): \t00000000000000001000000000000000\n(II) modeset(0): \t0000000000000000000000000000002f\n(II) modeset(0): Printing probed modes for output Virtual-1\n(II) modeset(0): Modeline \"1280x800\"x75.0  107.30  1280 1600 1638 1728  800 804 808 828 -hsync -vsync (62.1 kHz eP)\n(II) modeset(0): Modeline \"5120x2160\"x50.0  742.50  5120 6216 6304 6600  2160 2168 2178 2250 +hsync +vsync (112.5 kHz e)\n(II) modeset(0): Modeline \"4096x2160\"x50.0  594.00  4096 5064 5152 5280  2160 2168 2178 2250 +hsync +vsync (112.5 kHz e)\n(II) modeset(0): Modeline \"3840x2160\"x60.0  594.00  3840 4016 4104 4400  2160 2168 2178 2250 +hsync +vsync (135.0 kHz e)\n(II) modeset(0): Modeline \"3840x2160\"x50.0  594.00  3840 4896 4984 5280  2160 2168 2178 2250 +hsync +vsync (112.5 kHz e)\n(II) modeset(0): Modeline \"3840x2160\"x59.9  593.41  3840 4016 4104 4400  2160 2168 2178 2250 +hsync +vsync (134.9 kHz e)\n(II) modeset(0): Modeline \"1920x1440\"x60.0  234.00  1920 2048 2256 2600  1440 1441 1444 1500 -hsync +vsync (90.0 kHz e)\n(II) modeset(0): Modeline \"2560x1080\"x50.0  185.62  2560 3108 3152 3300  1080 1084 1089 1125 +hsync +vsync (56.2 kHz e)\n(II) modeset(0): Modeline \"1856x1392\"x60.0  218.25  1856 1952 2176 2528  1392 1393 1396 1439 -hsync +vsync (86.3 kHz e)\n(II) modeset(0): Modeline \"1792x1344\"x60.0  204.75  1792 1920 2120 2448  1344 1345 1348 1394 -hsync +vsync (83.6 kHz e)\n(II) modeset(0): Modeline \"2048x1152\"x60.0  162.00  2048 2074 2154 2250  1152 1153 1156 1200 +hsync +vsync (72.0 kHz e)\n(II) modeset(0): Modeline \"1920x1200\"x59.9  193.25  1920 2056 2256 2592  1200 1203 1209 1245 -hsync +vsync (74.6 kHz e)\n(II) modeset(0): Modeline \"1920x1080\"x60.0  148.50  1920 2008 2052 2200  1080 1084 1089 1125 -hsync -vsync (67.5 kHz e)\n(II) modeset(0): Modeline \"1920x1080\"x50.0  148.50  1920 2448 2492 2640  1080 1084 1089 1125 +hsync +vsync (56.2 kHz e)\n(II) modeset(0): Modeline \"1600x1200\"x60.0  162.00  1600 1664 1856 2160  1200 1201 1204 1250 +hsync +vsync (75.0 kHz e)\n(II) modeset(0): Modeline \"1680x1050\"x60.0  146.25  1680 1784 1960 2240  1050 1053 1059 1089 -hsync +vsync (65.3 kHz e)\n(II) modeset(0): Modeline \"1400x1050\"x60.0  121.75  1400 1488 1632 1864  1050 1053 1057 1089 -hsync +vsync (65.3 kHz e)\n(II) modeset(0): Modeline \"1280x1024\"x60.0  108.00  1280 1328 1440 1688  1024 1025 1028 1066 +hsync +vsync (64.0 kHz e)\n(II) modeset(0): Modeline \"1440x900\"x59.9  106.50  1440 1520 1672 1904  900 903 909 934 -hsync +vsync (55.9 kHz e)\n(II) modeset(0): Modeline \"1280x960\"x60.0  108.00  1280 1376 1488 1800  960 961 964 1000 +hsync +vsync (60.0 kHz e)\n(II) modeset(0): Modeline \"1360x768\"x60.0   85.50  1360 1424 1536 1792  768 771 777 795 +hsync +vsync (47.7 kHz e)\n(II) modeset(0): Modeline \"1280x768\"x59.9   79.50  1280 1344 1472 1664  768 771 778 798 -hsync +vsync (47.8 kHz e)\n(II) modeset(0): Modeline \"1024x768\"x60.0   65.00  1024 1048 1184 1344  768 771 777 806 -hsync -vsync (48.4 kHz e)\n(II) modeset(0): Modeline \"800x600\"x60.3   40.00  800 840 968 1056  600 601 605 628 +hsync +vsync (37.9 kHz e)\n(II) modeset(0): Modeline \"640x480\"x60.0   25.20  640 656 752 800  480 490 492 525 -hsync -vsync (31.5 kHz e)\n(II) modeset(0): Modeline \"640x480\"x59.9   25.18  640 656 752 800  480 490 492 525 -hsync -vsync (31.5 kHz e)\n(II) modeset(0): Output Virtual-1 connected\n(II) modeset(0): Using exact sizes for initial modes\n(II) modeset(0): Output Virtual-1 using initial mode 1280x800 +0+0\n(==) modeset(0): Using gamma correction (1.0, 1.0, 1.0)\n(==) modeset(0): DPI set to (96, 96)\n(II) Loading sub module \"fb\"\n(II) LoadModule: \"fb\"\n(II) Module \"fb\" already built-in\n(II) UnloadModule: \"fbdev\"\n(II) Unloading fbdev\n(II) UnloadSubModule: \"fbdevhw\"\n(II) Unloading fbdevhw\n(II) UnloadModule: \"vesa\"\n(II) Unloading vesa\n(==) modeset(0): Backing store enabled\n(==) modeset(0): Silken mouse enabled\n(II) modeset(0): Initializing kms color map for depth 24, 8 bpc.\n(==) modeset(0): DPMS enabled\n(II) Initializing extension Generic Event Extension\n(II) Initializing extension SHAPE\n(II) Initializing extension MIT-SHM\n(II) Initializing extension XInputExtension\n(II) Initializing extension XTEST\n(II) Initializing extension BIG-REQUESTS\n(II) Initializing extension SYNC\n(II) Initializing extension XKEYBOARD\n(II) Initializing extension XC-MISC\n(II) Initializing extension SECURITY\n(II) Initializing extension XFIXES\n(II) Initializing extension RENDER\n(II) Initializing extension RANDR\n(II) Initializing extension COMPOSITE\n(II) Initializing extension DAMAGE\n(II) Initializing extension MIT-SCREEN-SAVER\n(II) Initializing extension DOUBLE-BUFFER\n(II) Initializing extension RECORD\n(II) Initializing extension DPMS\n(II) Initializing extension Present\n(II) Initializing extension DRI3\n(II) Initializing extension X-Resource\n(II) Initializing extension XVideo\n(II) Initializing extension XVideo-MotionCompensation\n(II) Initializing extension SELinux\n(II) SELinux: Disabled on system\n(II) Initializing extension GLX\n(II) AIGLX: Screen 0 is not DRI2 capable\n(II) IGLX: Loaded and initialized swrast\n(II) GLX: Initialized DRISWRAST GL provider for screen 0\n(II) Initializing extension XFree86-VidModeExtension\n(II) Initializing extension XFree86-DGA\n(II) Initializing extension XFree86-DRI\n(II) Initializing extension DRI2\n(II) modeset(0): Damage tracking initialized\n(II) modeset(0): Setting screen physical size to 338 x 211\n(II) config/udev: Adding input device Power Button (/dev/input/event1)\n(**) Power Button: Applying InputClass \"libinput keyboard catchall\"\n(II) LoadModule: \"libinput\"\n(II) Loading /usr/lib/xorg/modules/input/libinput_drv.so\n(II) Module libinput: vendor=\"X.Org Foundation\"\n\tcompiled for 1.21.1.15, module version = 1.5.0\n\tModule class: X.Org XInput Driver\n\tABI class: X.Org XInput driver, version 24.4\n(II) Using input driver 'libinput' for 'Power Button'\n(II) systemd-logind: got fd for /dev/input/event1 13:65 fd 22 paused 0\n(**) Power Button: always reports core events\n(**) Option \"Device\" \"/dev/input/event1\"\n(II) event1  - Power Button: is tagged by udev as: Keyboard\n(II) event1  - Power Button: device is a keyboard\n(II) event1  - Power Button: device removed\n(**) Option \"config_info\" \"udev:/sys/devices/LNXSYSTM:00/LNXPWRBN:00/input/input2/event1\"\n(II) XINPUT: Adding extended input device \"Power Button\" (type: KEYBOARD, id 6)\n(**) Option \"xkb_model\" \"pc105\"\n(**) Option \"xkb_layout\" \"us\"\n(II) event1  - Power Button: is tagged by udev as: Keyboard\n(II) event1  - Power Button: device is a keyboard\n(II) config/udev: Adding input device AT Translated Set 2 keyboard (/dev/input/event0)\n(**) AT Translated Set 2 keyboard: Applying InputClass \"libinput keyboard catchall\"\n(II) Using input driver 'libinput' for 'AT Translated Set 2 keyboard'\n(II) systemd-logind: got fd for /dev/input/event0 13:64 fd 25 paused 0\n(**) AT Translated Set 2 keyboard: always reports core events\n(**) Option \"Device\" \"/dev/input/event0\"\n(II) event0  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard\n(II) event0  - AT Translated Set 2 keyboard: device is a keyboard\n(II) event0  - AT Translated Set 2 keyboard: device removed\n(**) Option \"config_info\" \"udev:/sys/devices/platform/i8042/serio0/input/input0/event0\"\n(II) XINPUT: Adding extended input device \"AT Translated Set 2 keyboard\" (type: KEYBOARD, id 7)\n(**) Option \"xkb_model\" \"pc105\"\n(**) Option \"xkb_layout\" \"us\"\n(II) event0  - AT Translated Set 2 keyboard: is tagged by udev as: Keyboard\n(II) event0  - AT Translated Set 2 keyboard: device is a keyboard\n(II) config/udev: Adding input device VirtualPS/2 VMware VMMouse (/dev/input/event3)\n(**) VirtualPS/2 VMware VMMouse: Applying InputClass \"libinput pointer catchall\"\n(II) Using input driver 'libinput' for 'VirtualPS/2 VMware VMMouse'\n(II) systemd-logind: got fd for /dev/input/event3 13:67 fd 26 paused 0\n(**) VirtualPS/2 VMware VMMouse: always reports core events\n(**) Option \"Device\" \"/dev/input/event3\"\n(II) event3  - VirtualPS/2 VMware VMMouse: is tagged by udev as: Mouse\n(II) event3  - VirtualPS/2 VMware VMMouse: device is a pointer\n(II) event3  - VirtualPS/2 VMware VMMouse: device removed\n(II) libinput: VirtualPS/2 VMware VMMouse: Step value 0 was provided, libinput Fallback acceleration function is used.\n(II) libinput: VirtualPS/2 VMware VMMouse: Step value 0 was provided, libinput Fallback acceleration function is used.\n(II) libinput: VirtualPS/2 VMware VMMouse: Step value 0 was provided, libinput Fallback acceleration function is used.\n(**) Option \"config_info\" \"udev:/sys/devices/platform/i8042/serio1/input/input3/event3\"\n(II) XINPUT: Adding extended input device \"VirtualPS/2 VMware VMMouse\" (type: MOUSE, id 8)\n(**) Option \"AccelerationScheme\" \"none\"\n(**) VirtualPS/2 VMware VMMouse: (accel) selected scheme none/0\n(**) VirtualPS/2 VMware VMMouse: (accel) acceleration factor: 2.000\n(**) VirtualPS/2 VMware VMMouse: (accel) acceleration threshold: 4\n(II) event3  - VirtualPS/2 VMware VMMouse: is tagged by udev as: Mouse\n(II) event3  - VirtualPS/2 VMware VMMouse: device is a pointer\n(II) config/udev: Adding input device VirtualPS/2 VMware VMMouse (/dev/input/mouse1)\n(II) No input driver specified, ignoring this device.\n(II) This device may have been added with another device file.\n(II) config/udev: Adding input device VirtualPS/2 VMware VMMouse (/dev/input/event2)\n(**) VirtualPS/2 VMware VMMouse: Applying InputClass \"libinput pointer catchall\"\n(II) Using input driver 'libinput' for 'VirtualPS/2 VMware VMMouse'\n(II) systemd-logind: got fd for /dev/input/event2 13:66 fd 27 paused 0\n(**) VirtualPS/2 VMware VMMouse: always reports core events\n(**) Option \"Device\" \"/dev/input/event2\"\n(II) event2  - VirtualPS/2 VMware VMMouse: is tagged by udev as: Mouse\n(II) event2  - VirtualPS/2 VMware VMMouse: device is a pointer\n(II) event2  - VirtualPS/2 VMware VMMouse: device removed\n(**) Option \"config_info\" \"udev:/sys/devices/platform/i8042/serio1/input/input4/event2\"\n(II) XINPUT: Adding extended input device \"VirtualPS/2 VMware VMMouse\" (type: MOUSE, id 9)\n(**) Option \"AccelerationScheme\" \"none\"\n(**) VirtualPS/2 VMware VMMouse: (accel) selected scheme none/0\n(**) VirtualPS/2 VMware VMMouse: (accel) acceleration factor: 2.000\n(**) VirtualPS/2 VMware VMMouse: (accel) acceleration threshold: 4\n(II) event2  - VirtualPS/2 VMware VMMouse: is tagged by udev as: Mouse\n(II) event2  - VirtualPS/2 VMware VMMouse: device is a pointer\n(II) config/udev: Adding input device VirtualPS/2 VMware VMMouse (/dev/input/mouse0)\n(II) No input driver specified, ignoring this device.\n(II) This device may have been added with another device file.\n(II) config/udev: Adding input device PC Speaker (/dev/input/event4)\n(II) No input driver specified, ignoring this device.\n(II) This device may have been added with another device file.\n"[0m
+[   14.142326] sddm-greeter-qt6[1042]: Loading file:///usr/share/sddm/themes/godensio/Main.qml...
+[   14.655991] flatpak[982]: [0;1;39msystem: Added remote flathub to https://dl.flathub.org/repo/[0m
+[   15.017673] systemd[1]: Finished godensio-first-boot.service - Godensio first boot setup (Flathub, update channel).
+[!p]104[?7h[   15.021041] systemd[1]: Reached target multi-user.target - Multi-User System.
+[6n[32766;32766H[6n[   15.023517] systemd[1]: Reached target graphical.target - Graphical Interface.
+[   15.025286] systemd[1]: Startup finished in 2.559s (kernel) + 12.459s (userspace) = 15.018s.
+[!p]104[?7h[6n[32766;32766H[6n
+Godensio OS 
+ ttyS0
+debian login: [   20.109455] systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[   21.335031] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.338224] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.341253] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.344238] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.347216] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.350200] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.353196] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.356179] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.359167] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.362146] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.365165] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.368150] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.371127] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.374159] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.377144] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.380149] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   21.383137] systemd[942]: [0;1;38:5:185mdrkonqi-coredump-launcher.socket: Unit needs to be started because active unit sockets.target upholds it, but not starting since we tried this too often recently. Will retry later.[0m
+[   27.648529] dnsmasq-dhcp[1016]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   31.585231] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.588405] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.591384] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.594443] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.597457] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.600471] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.603443] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.606451] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.609451] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.612448] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.615436] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.618422] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.621414] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.624392] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.627368] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.630393] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   31.633393] systemd[942]: [0;1;38:5:185mdrkonqi-coredump-launcher.socket: Unit needs to be started because active unit sockets.target upholds it, but not starting since we tried this too often recently. Will retry later.[0m
+[   35.648852] dnsmasq-dhcp[1016]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   39.896543] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[   41.835333] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.838704] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.841963] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.845133] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.848272] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.851284] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.854308] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.857309] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.860352] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.863361] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.866376] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.869366] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.872392] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.875411] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.878431] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.881438] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   41.884465] systemd[942]: [0;1;38:5:185mdrkonqi-coredump-launcher.socket: Unit needs to be started because active unit sockets.target upholds it, but not starting since we tried this too often recently. Will retry later.[0m
+[   46.649179] dnsmasq-dhcp[1016]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   52.085458] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.088421] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.091176] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.093973] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.096735] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.099502] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.102245] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.104975] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.107715] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.110487] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.113214] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.115947] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.118721] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.121442] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.124208] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.126954] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   52.129754] systemd[942]: [0;1;38:5:185mdrkonqi-coredump-launcher.socket: Unit needs to be started because active unit sockets.target upholds it, but not starting since we tried this too often recently. Will retry later.[0m
+[   62.311194] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.314376] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.317384] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.320377] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.323352] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.326357] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.329343] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.332321] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.335271] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.338253] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.341224] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.344191] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.347150] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.350127] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.353117] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.356098] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   62.359067] systemd[942]: [0;1;38:5:185mdrkonqi-coredump-launcher.socket: Unit needs to be started because active unit sockets.target upholds it, but not starting since we tried this too often recently. Will retry later.[0m
+[   62.649432] dnsmasq-dhcp[1016]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   72.561141] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.564506] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.567691] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.570923] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.574122] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.577324] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.580507] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.583667] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.586868] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.590075] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.593246] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.596416] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.599589] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.602789] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.605984] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.609137] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   72.612347] systemd[942]: [0;1;38:5:185mdrkonqi-coredump-launcher.socket: Unit needs to be started because active unit sockets.target upholds it, but not starting since we tried this too often recently. Will retry later.[0m
+[   81.649759] dnsmasq-dhcp[1016]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   82.811254] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.814627] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.817842] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.820994] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.824116] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.827149] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.830170] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.833161] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.836151] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.839107] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.842121] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.845135] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.848112] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.851071] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.854067] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.857074] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   82.860070] systemd[942]: [0;1;38:5:185mdrkonqi-coredump-launcher.socket: Unit needs to be started because active unit sockets.target upholds it, but not starting since we tried this too often recently. Will retry later.[0m
+[   93.061190] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.064385] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.067409] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.070432] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.073480] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.076499] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.079480] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.082500] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.085550] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.088577] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.091556] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.094619] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.097632] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.100648] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.103609] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.106640] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[   93.109663] systemd[942]: [0;1;38:5:185mdrkonqi-coredump-launcher.socket: Unit needs to be started because active unit sockets.target upholds it, but not starting since we tried this too often recently. Will retry later.[0m
+[  103.311311] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.314429] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.317243] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.319958] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.322749] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.325530] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.328254] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.330973] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.333731] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.336477] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.339173] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.341939] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.344711] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.347428] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.350182] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.352950] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  103.355667] systemd[942]: [0;1;38:5:185mdrkonqi-coredump-launcher.socket: Unit needs to be started because active unit sockets.target upholds it, but not starting since we tried this too often recently. Will retry later.[0m
+[  113.561298] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.564725] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.567874] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.571072] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.574286] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.577488] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.580679] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.583851] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.587048] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.590263] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.593460] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.596641] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.599784] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.602972] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.606198] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.609392] systemd[942]: drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash skipped, unmet condition check ConditionUser=!@system
+[  113.612562] systemd[942]: [0;1;38:5:185mdrkonqi-coredump-launcher.socket: Unit needs to be started because active unit sockets.target upholds it, but not starting since we tried this too often recently. Will retry later.[0m
