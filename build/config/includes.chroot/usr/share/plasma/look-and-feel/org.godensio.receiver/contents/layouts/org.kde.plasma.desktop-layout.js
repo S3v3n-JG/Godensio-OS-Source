@@ -10,7 +10,8 @@ panel.location = "bottom";
 panel.height = Math.round(gridUnit * 3.4);
 panel.floating = true;
 panel.lengthMode = "fill";
-panel.addWidget("org.godensio.start");
+var start = panel.addWidget("org.godensio.start");
+start.globalShortcut = "Alt+F1";   // the Windows/Meta key opens Start
 var tasks = panel.addWidget("org.kde.plasma.icontasks");
 tasks.currentConfigGroup = ["General"];
 tasks.writeConfig("launchers", ["applications:org.kde.dolphin.desktop","applications:firefox-esr.desktop","applications:godensio-office-desk.desktop","applications:godensio-teacher-desk.desktop","applications:godensio-mix-desk.desktop","applications:godensio-email-desk.desktop","applications:org.kde.discover.desktop","applications:systemsettings.desktop"]);
