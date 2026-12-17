@@ -1,0 +1,76 @@
+name: App and Widevine test
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  windows-apps:
+    runs-on: ubuntu-latest
+    container: { image: "debian:trixie" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Windows support (same packages godensio-windows-setup installs)
+        run: |
+          dpkg --add-architecture i386 && apt-get update
+          DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends wine wine64 wine32:i386 winetricks xvfb xauth curl ca-certificates imagemagick x11-apps
+          du -sh /usr/lib/wine /usr/lib/*/wine 2>/dev/null | tail -3
+      - name: Install a .exe and a .msi (7-Zip)
+        run: |
+          mkdir -p shots && cd /tmp
+          curl -sSLo 7z.exe https://www.7-zip.org/a/7z2409-x64.exe
+          curl -sSLo 7z.msi https://www.7-zip.org/a/7z2409-x64.msi
+          export WINEDEBUG=-all WINEPREFIX=/tmp/wexe
+          xvfb-run -a wine 7z.exe /S; sleep 3
+          ls "$WINEPREFIX/drive_c/Program Files/7-Zip/7z.exe" && echo "EXE install: OK" | tee -a $GITHUB_WORKSPACE/shots/windows.txt
+          export WINEPREFIX=/tmp/wmsi
+          xvfb-run -a wine msiexec /i 7z.msi /qn; sleep 3
+          ls "$WINEPREFIX/drive_c/Program Files/7-Zip/7z.exe" && echo "MSI install: OK" | tee -a $GITHUB_WORKSPACE/shots/windows.txt
+          xvfb-run -a -s "-screen 0 1024x700x24" sh -c 'wine "C:/Program Files/7-Zip/7zFM.exe" & sleep 12; xwd -root -silent | convert xwd:- '"$GITHUB_WORKSPACE"'/shots/windows-7zip.png'
+          wine "C:/Program Files/7-Zip/7z.exe" | head -3 | tee -a $GITHUB_WORKSPACE/shots/windows.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: shots }
+  android-apps:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Android layer (Waydroid, as godensio-android-setup does)
+        run: |
+          mkdir -p shots
+          sudo apt-get update && sudo apt-get install -y curl ca-certificates linux-modules-extra-$(uname -r) weston || true
+          sudo modprobe binder_linux devices="binder,hwbinder,vndbinder" || true
+          curl -s https://repo.waydro.id | sudo bash
+          sudo apt-get install -y waydroid
+          sudo waydroid init -s GAPPS=false 2>&1 | tail -3
+          sudo systemctl start waydroid-container
+      - name: Install an .apk (F-Droid)
+        run: |
+          export XDG_RUNTIME_DIR=/tmp/xdg; mkdir -p $XDG_RUNTIME_DIR; chmod 700 $XDG_RUNTIME_DIR
+          weston --backend=headless-backend.so --socket=wayland-0 --width=1280 --height=800 &
+          sleep 5; export WAYLAND_DISPLAY=wayland-0
+          waydroid session start & 
+          for i in $(seq 1 60); do waydroid status | grep -q "RUNNING" && sudo waydroid shell getprop sys.boot_completed 2>/dev/null | grep -q 1 && break; sleep 5; done
+          waydroid status | tee shots/android.txt
+          curl -sSLo /tmp/fdroid.apk https://f-droid.org/F-Droid.apk
+          waydroid app install /tmp/fdroid.apk; sleep 10
+          waydroid app list | grep -i -A1 "f-droid" | tee -a shots/android.txt
+          grep -qi "f-droid" shots/android.txt && echo "APK install: OK" | tee -a shots/android.txt
+          sudo waydroid shell screencap -p /data/local/tmp/s.png && sudo cp /var/lib/waydroid/data/local/tmp/s.png shots/android.png 2>/dev/null || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android, path: shots }
+  widevine:
+    runs-on: ubuntu-latest
+    container: { image: "debian:trixie" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Firefox ESR with the Godensio policies
+        run: |
+          apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends firefox-esr xvfb xauth python3-pip ca-certificates fonts-noto-core
+          mkdir -p /etc/firefox-esr/policies
+          cp build/config/includes.chroot/etc/firefox-esr/policies/policies.json /etc/firefox-esr/policies/
+          pip install --break-system-packages selenium
+      - name: Play a Widevine test stream
+        run: mkdir -p shots && xvfb-run -a -s "-screen 0 1280x800x24" python3 tests/widevine_test.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: widevine, path: shots }
