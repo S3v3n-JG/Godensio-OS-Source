@@ -97,7 +97,7 @@ jobs:
           for b in grub-pc isolinux; do
             [ -d "/usr/share/live/build/bootloaders/$b" ] || continue
             rm -rf "config/bootloaders/$b"; mkdir -p config/bootloaders; cp -a "/usr/share/live/build/bootloaders/$b" config/bootloaders/
-            grep -rlI "Debian GNU/Linux\|@DISTRIBUTION\|Debian" "config/bootloaders/$b" | xargs -r sed -i 's#Debian GNU/Linux#Godensio OS#g; s#Live system#Godensio OS#g'
+            grep -rlI "Debian GNU/Linux\|@DISTRIBUTION\|Debian" "config/bootloaders/$b" | xargs -r sed -i 's#Debian GNU/Linux#Godensio OS#g; s#Live system#Godensio OS#g' || true
             for img in $(find "config/bootloaders/$b" -name 'splash.png' -o -name 'splash.svg'); do
               case "$img" in *.png) rsvg-convert -w 800 -h 600 ../branding/boot/bootmenu-splash.svg -o "$img";; *.svg) cp ../branding/boot/bootmenu-splash.svg "$img";; esac
             done
