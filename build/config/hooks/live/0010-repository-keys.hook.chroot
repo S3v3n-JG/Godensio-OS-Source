@@ -2,9 +2,11 @@
 set -e
 curl -fsSL https://repo.waydro.id/waydroid.gpg -o /usr/share/keyrings/waydroid.gpg
 echo "deb [signed-by=/usr/share/keyrings/waydroid.gpg] https://repo.waydro.id/ trixie main" > /etc/apt/sources.list.d/waydroid.list
-# Godensio update channel: turned on once its signing key is in includes.chroot/usr/share/keyrings
-if [ -s /usr/share/keyrings/godensio-archive.gpg ]; then
-  echo "deb [signed-by=/usr/share/keyrings/godensio-archive.gpg] https://s3v3n-jg.github.io/Godensio-Desk-Releases/apt trixie main" > /etc/apt/sources.list.d/godensio.list
-  apt-get update || true   # the channel may still be empty before the first release
+# Godensio update channel: on when its key is here and the channel is online (from the first release on)
+CH=https://s3v3n-jg.github.io/Godensio-Desk-Releases/apt
+if [ -s /usr/share/keyrings/godensio-archive.gpg ] && curl -fsI "$CH/dists/trixie/InRelease" >/dev/null 2>&1; then
+  echo "deb [signed-by=/usr/share/keyrings/godensio-archive.gpg] $CH trixie main" > /etc/apt/sources.list.d/godensio.list
+  apt-get update
+else
+  echo "W: Godensio update channel not online yet; this build keeps it off"
 fi
-apt-get update

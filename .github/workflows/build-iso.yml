@@ -62,30 +62,6 @@ jobs:
           dpkg-deb --root-owner-group --build "$P" "build/config/packages.chroot/godensio-desktop_${V}_all.deb"
           echo "GODENSIO_PKG_VERSION=$V" >> "$GITHUB_ENV"
 
-      - name: Build the ISO
-        working-directory: build
-        run: |
-          python3 ../branding/boot/make-frames.py config/includes.chroot/usr/share/godensio/branding/frames
-          lb clean --purge
-          lb config
-          lb build
-          ls -lh *.iso
-
-      - name: Split if over 2 GB
-        working-directory: build
-        run: |
-          for f in *.iso; do
-            sha256sum "$f" > "$f.sha256"
-            if [ "$(stat -c%s "$f")" -gt 2147000000 ]; then split -b 1900M -d "$f" "$f.part"; rm "$f"; fi
-          done
-
-      - name: Keep the ISO as a workflow file (test builds have no version number)
-        uses: actions/upload-artifact@v4
-        with:
-          name: godensio-os-iso
-          path: build/godensio-os-*
-          retention-days: ${{ inputs.release == true && 7 || 90 }}
-
       - name: Publish godensio-desktop to the Godensio update channel
         if: ${{ inputs.release == true }}
         env:
@@ -110,6 +86,32 @@ jobs:
           cd ..
           git config user.name Godensio && git config user.email godensio@users.noreply.github.com
           git add apt && git commit -qm "Godensio update channel: godensio-desktop ${GODENSIO_PKG_VERSION}" && git push -q origin HEAD
+          cd ..
+          for i in $(seq 1 30); do curl -fsI https://s3v3n-jg.github.io/Godensio-Desk-Releases/apt/dists/trixie/InRelease >/dev/null && break; sleep 10; done
+
+      - name: Build the ISO
+        working-directory: build
+        run: |
+          python3 ../branding/boot/make-frames.py config/includes.chroot/usr/share/godensio/branding/frames
+          lb clean --purge
+          lb config
+          lb build
+          ls -lh *.iso
+
+      - name: Split if over 2 GB
+        working-directory: build
+        run: |
+          for f in *.iso; do
+            sha256sum "$f" > "$f.sha256"
+            if [ "$(stat -c%s "$f")" -gt 2147000000 ]; then split -b 1900M -d "$f" "$f.part"; rm "$f"; fi
+          done
+
+      - name: Keep the ISO as a workflow file (test builds have no version number)
+        uses: actions/upload-artifact@v4
+        with:
+          name: godensio-os-iso
+          path: build/godensio-os-*
+          retention-days: ${{ inputs.release == true && 7 || 90 }}
 
       - name: Publish release to Godensio-Desk-Releases
         if: ${{ inputs.release == true }}
