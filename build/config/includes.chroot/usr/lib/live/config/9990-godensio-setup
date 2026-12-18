@@ -1,0 +1,8 @@
+#!/bin/sh
+# Installer disc: start straight into Godensio Setup instead of a desktop.
+# Runs after live-config's own display-manager step, which writes /etc/sddm.conf with a desktop session.
+for f in /etc/sddm.conf /etc/sddm.conf.d/*.conf; do
+  [ -f "$f" ] || continue
+  sed -i 's/^Session=.*/Session=godensio-setup/' "$f"
+done
+grep -q '^\[Autologin\]' /etc/sddm.conf 2>/dev/null || printf '[Autologin]\nUser=user\nSession=godensio-setup\n' >> /etc/sddm.conf
