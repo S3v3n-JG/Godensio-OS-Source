@@ -6,9 +6,9 @@ set -e
 d=/usr/share/fonts/truetype/archivo
 install -d "$d"
 base=https://github.com/google/fonts/raw/main/ofl/archivo
-curl -fsSL "$base/Archivo%5Bwdth,wght%5D.ttf" -o /tmp/Archivo-VF.ttf
-curl -fsSL "$base/Archivo-Italic%5Bwdth,wght%5D.ttf" -o /tmp/Archivo-Italic-VF.ttf
-curl -fsSL "$base/OFL.txt" -o "$d/OFL.txt"
+curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors --connect-timeout 30 "$base/Archivo%5Bwdth,wght%5D.ttf" -o /tmp/Archivo-VF.ttf
+curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors --connect-timeout 30 "$base/Archivo-Italic%5Bwdth,wght%5D.ttf" -o /tmp/Archivo-Italic-VF.ttf
+curl -fsSL --retry 5 --retry-delay 10 --retry-all-errors --connect-timeout 30 "$base/OFL.txt" -o "$d/OFL.txt"
 apt-get install -y --no-install-recommends python3-fonttools >/dev/null
 python3 - <<'PY'
 from fontTools.ttLib import TTFont
