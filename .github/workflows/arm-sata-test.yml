@@ -19,15 +19,22 @@ jobs:
           sudo mkdir -p /mnt/iso && sudo mount -o loop,ro "$ISO" /mnt/iso && ls /mnt/iso/live; cp $(ls /mnt/iso/live/vmlinuz* | head -1) /tmp/vmlinuz; cp $(ls /mnt/iso/live/initrd* | head -1) /tmp/initrd.img; sudo umount /mnt/iso
           echo "== modules in the start-up image:" | tee out/result.txt
           lsinitramfs /tmp/initrd.img | grep -E "/(ahci|libahci|sr_mod|cdrom|isofs|nvme|virtio_scsi|virtio_blk|usb-storage|uas|xhci-pci|squashfs|overlay)\.ko" | sed 's#.*/##' | sort -u | tee -a out/result.txt
+          mkdir -p /tmp/ir && (cd /tmp/ir && unmkinitramfs /tmp/initrd.img . ) ; grep -rn -A12 "LIVE_MEDIA_TIMEOUT" /tmp/ir/main/lib/live/boot/9990-main.sh /tmp/ir/main/lib/live/boot/*.sh 2>/dev/null | head -60 | tee out/code.txt
           ACC="-cpu max"; [ -e /dev/kvm ] && sudo chmod 666 /dev/kvm && ACC="-enable-kvm -cpu host"
-          timeout 600 qemu-system-aarch64 -M virt $ACC -m 4096 -smp 4 -nographic -no-reboot \
-            -kernel /tmp/vmlinuz -initrd /tmp/initrd.img \
-            -append "boot=live components console=ttyAMA0 systemd.unit=multi-user.target" \
-            -device ich9-ahci,id=sata -drive if=none,id=cd,media=cdrom,file="$ISO" -device ide-cd,drive=cd,bus=sata.0 \
-            -serial file:out/serial.log -monitor none -display none < /dev/null &
-          for i in $(seq 1 60); do sleep 10; grep -aqE "login:|BusyBox|Unable to find" out/serial.log && break; done
-          sleep 5; pkill qemu || true
-          grep -aE "Unable to find|medium|BusyBox|login:|ahci|ata[0-9]|sr0|Kernel panic" out/serial.log | head -30 | tee -a out/result.txt
+          run() {  # $1 name, $2 drive, $3 extra kernel options
+            timeout 400 qemu-system-aarch64 -M virt $ACC -m 4096 -smp 4 -nographic -no-reboot \
+              -kernel /tmp/vmlinuz -initrd /tmp/initrd.img -append "boot=live components console=ttyAMA0 systemd.unit=multi-user.target $3" \
+              $2 -serial file:out/serial-$1.log -monitor none -display none < /dev/null &
+            for i in $(seq 1 36); do sleep 10; grep -aqE "login:|BusyBox|Unable to find" out/serial-$1.log && break; done
+            sleep 3; pkill qemu || true; sleep 2
+            echo "== $1: $(grep -aoE 'login:|Unable to find a medium[a-z ]*' out/serial-$1.log | head -1)" | tee -a out/result.txt
+          }
+          SCSI="-device virtio-scsi-pci -drive if=none,id=cd,media=cdrom,file=$ISO -device scsi-cd,drive=cd"
+          SATA="-device ich9-ahci,id=sata -drive if=none,id=cd,media=cdrom,file=$ISO -device ide-cd,drive=cd,bus=sata.0"
+          run scsi-plain "$SCSI" ""
+          run scsi-timeout "$SCSI" "live-media-timeout=60"
+          run sata-plain "$SATA" ""
+          run sata-timeout "$SATA" "live-media-timeout=60"
       - name: Save results
         if: always()
         run: |
