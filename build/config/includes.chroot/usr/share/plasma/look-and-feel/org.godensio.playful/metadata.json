@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.playful",
+    "Name": "Godensio Playful",
+    "Description": "Bright candy colours and round shapes",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-MainScript": "defaults"
+}

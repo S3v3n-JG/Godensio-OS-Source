@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.prodark",
+    "Name": "Godensio Pro Dark",
+    "Description": "Studio black with an amber dial light, for editing and mastering",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-MainScript": "defaults"
+}

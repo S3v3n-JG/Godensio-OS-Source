@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.metro",
+    "Name": "Godensio Metro",
+    "Description": "Flat, bold and square, like the first live tiles",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-MainScript": "defaults"
+}

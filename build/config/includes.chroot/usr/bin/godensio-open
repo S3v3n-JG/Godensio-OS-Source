@@ -1,0 +1,11 @@
+#!/bin/sh
+# Opens an app by its desktop id (e.g. godensio-office-desk or org.kde.dolphin), wherever it is installed.
+id="${1%.desktop}"
+for d in "$HOME/.local/share/applications" /usr/local/share/applications /usr/share/applications /var/lib/flatpak/exports/share/applications "$HOME/.local/share/flatpak/exports/share/applications"; do
+  f="$d/$id.desktop"; [ -f "$f" ] || continue
+  command -v kioclient >/dev/null && exec kioclient exec "$f"
+  command -v gio >/dev/null && exec gio launch "$f"
+  cmd=$(sed -n 's/^Exec=//p' "$f" | head -1 | sed 's/ *%[fFuUdDnNickvm]//g')
+  exec sh -c "$cmd"
+done
+exec kdialog --sorry "That app is not installed. Find it in the Store."

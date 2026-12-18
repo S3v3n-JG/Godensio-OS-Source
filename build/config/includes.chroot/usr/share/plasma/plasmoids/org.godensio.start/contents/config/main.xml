@@ -4,7 +4,7 @@
   <group name="General">
     <!-- Pinned tiles: desktop file id | width | height (1 or 2). Users add their own tiles from Start. -->
     <entry name="tiles" type="StringList">
-      <default>godensio-office-desk|2|2,godensio-mix-desk|2|2,org.kde.kclock|2|1,org.kde.kweather|2|1,godensio-email-desk|2|1,godensio-teacher-desk|2|1,godensio-studio-desk|1|1,godensio-song-mastering-desk|1|1,godensio-video-editing-desk|1|1,godensio-stream-desk|1|1,org.kde.discover|1|1,systemsettings|1|1,org.kde.dolphin|1|1,firefox-esr|1|1,godensio-link|1|1</default>
+      <default>godensio-office-desk|2|2,godensio-mix-desk|2|2,org.kde.kclock|2|1,org.kde.kweather|2|1,godensio-email-desk|2|1,godensio-teacher-desk|2|1,godensio-studio-desk|1|1,godensio-song-mastering-desk|1|1,godensio-video-editing-desk|1|1,godensio-stream-desk|1|1,org.kde.discover|1|1,systemsettings|1|1,org.kde.dolphin|1|1,firefox-esr|1|1,godensio-link|1|1,godensio-themes|1|1</default>
     </entry>
     <entry name="liveTiles" type="Bool"><default>true</default></entry>
   </group>

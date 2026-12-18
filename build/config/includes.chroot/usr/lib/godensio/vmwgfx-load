@@ -1,0 +1,4 @@
+#!/bin/sh
+# Loads VMware's graphics driver everywhere except ARM computers running in VMware
+if [ "$(uname -m)" = aarch64 ] && grep -qi vmware /sys/class/dmi/id/sys_vendor 2>/dev/null; then exit 0; fi
+exec /sbin/modprobe --ignore-install vmwgfx "$@"

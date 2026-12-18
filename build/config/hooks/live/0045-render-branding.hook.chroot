@@ -5,11 +5,18 @@ B=/usr/share/godensio/branding
 T=/usr/share/plymouth/themes/godensio
 install -d "$T"
 for f in "$B"/frames/*.svg; do rsvg-convert "$f" -o "$T/$(basename "${f%.svg}").png"; done
-for w in receiver:GodensioReceiver liquidglass:GodensioLiquidGlass; do
-  src=${w%%:*}; dst=${w##*:}
+for f in "$B"/wallpaper-*.svg; do
+  src=$(basename "$f" .svg); src=${src#wallpaper-}
+  case "$src" in receiver) dst=GodensioReceiver;; liquidglass) dst=GodensioLiquidGlass;; *) dst="Godensio$(echo "$src" | sed 's/^./\U&/')";; esac
   install -d /usr/share/wallpapers/$dst/contents/images
-  rsvg-convert -w 3840 -h 2160 "$B/wallpaper-$src.svg" -o /usr/share/wallpapers/$dst/contents/images/3840x2160.png
-  rsvg-convert -w 1920 -h 1080 "$B/wallpaper-$src.svg" -o /usr/share/wallpapers/$dst/contents/images/1920x1080.png
+  printf '{"KPlugin":{"Id":"%s","Name":"%s","Authors":[{"Name":"Godensio"}],"License":"CC-BY-SA-4.0"}}\n' "$dst" "$dst" > /usr/share/wallpapers/$dst/metadata.json
+  rsvg-convert -w 3840 -h 2160 "$f" -o /usr/share/wallpapers/$dst/contents/images/3840x2160.png
+  rsvg-convert -w 1920 -h 1080 "$f" -o /usr/share/wallpapers/$dst/contents/images/1920x1080.png
+done
+# Theme store previews (System Settings > Global Theme)
+for p in /usr/share/plasma/look-and-feel/org.godensio.*/contents/previews/preview.svg; do
+  d=$(dirname "$p"); rsvg-convert -w 480 "$p" -o "$d/preview.png"; rsvg-convert -w 1920 "$p" -o "$d/fullscreenpreview.png"
+  mv "$d/fullscreenpreview.png" "$d/fullscreenpreview.jpg"; rm -f "$p"
 done
 install -d /etc/calamares/branding/godensio
 rsvg-convert -w 256 -h 256 /usr/share/pixmaps/godensio-os.svg -o /etc/calamares/branding/godensio/logo.png

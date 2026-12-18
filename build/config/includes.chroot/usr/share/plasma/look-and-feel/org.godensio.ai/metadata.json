@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.ai",
+    "Name": "Godensio AI",
+    "Description": "Warm night amber with a glowing spark, from the Godensio AI icon",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-MainScript": "defaults"
+}

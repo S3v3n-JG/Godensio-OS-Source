@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Theme store
+Comment=Godensio themes: Receiver, Liquid glass, Neon City, Metro, Aero, Calm, Classroom, Pro Dark, XP, Playful and Godensio AI
+Exec=systemsettings kcm_lookandfeel
+Icon=preferences-desktop-theme-global
+Categories=Settings;

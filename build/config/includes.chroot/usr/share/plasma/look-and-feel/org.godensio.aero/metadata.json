@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.aero",
+    "Name": "Godensio Aero",
+    "Description": "Clear sky glass with soft blue light",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-MainScript": "defaults"
+}

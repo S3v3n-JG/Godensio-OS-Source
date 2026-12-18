@@ -70,7 +70,7 @@ jobs:
           rm -rf "$P/etc/skel" "$P/etc/calamares" "$P/etc/xdg/kdeglobals" "$P/usr/share/applications/mimeapps.list"
           # installer-disc only: never delivered to installed PCs through updates
           rm -f "$P/etc/sddm.conf.d/20-live-autologin.conf" "$P/usr/share/wayland-sessions/godensio-setup.desktop" "$P/usr/lib/godensio/setup-session" "$P/usr/lib/godensio/setup-app"
-          printf 'Package: godensio-desktop\nVersion: %s\nArchitecture: all\nMaintainer: Godensio <godensio@users.noreply.github.com>\nDepends: plasma-workspace, sddm, plymouth, wireplumber, pipewire-audio, pipewire-pulse, pipewire-alsa\nSection: x11\nPriority: optional\nDescription: Godensio OS look, Start, Live Activities, icons and system settings\n' "$V" > "$P/DEBIAN/control"
+          printf 'Package: godensio-desktop\nVersion: %s\nArchitecture: all\nMaintainer: Godensio <godensio@users.noreply.github.com>\nDepends: plasma-workspace, sddm, plymouth, wireplumber, pipewire-audio, pipewire-pulse, pipewire-alsa, libavcodec-extra, ffmpeg\nSection: x11\nPriority: optional\nDescription: Godensio OS look, Start, Live Activities, icons and system settings\n' "$V" > "$P/DEBIAN/control"
           mkdir -p build/config/packages.chroot
           dpkg-deb --root-owner-group --build "$P" "build/config/packages.chroot/godensio-desktop_${V}_all.deb"
           # ARM release: use the exact package already published to the update channel, so both match byte for byte
@@ -121,15 +121,6 @@ jobs:
           cp ../branding/boot/bootmenu-splash.svg "$B/splash.svg"
           grep -rlI "Live system" "$B" /usr/lib/live/build/ | xargs -r sed -i 's#Live system#Install Godensio OS#g' || true
           grep -rn "Install Godensio OS" /usr/lib/live/build/ | head -5 || true
-          # ARM in VMware: VMware's graphics driver gives a black screen, so the boot menu switches it off there automatically
-          if [ "$GODENSIO_ARCH" = arm64 ]; then
-            for t in /usr/share/live/build/bootloaders/grub-pc/grub.cfg /usr/share/live/build/bootloaders/grub-efi/grub.cfg; do
-              [ -f "$t" ] || continue
-              printf 'insmod smbios\ninsmod regexp\nset godensio_extra=""\nif smbios --type 1 --get-string 4 --set godensio_vendor; then\n  if regexp VMware "$godensio_vendor"; then set godensio_extra="modprobe.blacklist=vmwgfx"; fi\nfi\n' | cat - "$t" > /tmp/g && cp /tmp/g "$t"
-            done
-            grep -rl "@APPEND_LIVE@" /usr/share/live/build/bootloaders/grub-pc/ /usr/share/live/build/bootloaders/grub-efi/ 2>/dev/null | xargs -r sed -i 's#@APPEND_LIVE@#@APPEND_LIVE@ ${godensio_extra}#'
-            grep -rn "godensio_extra" /usr/share/live/build/bootloaders/ | head -5
-          fi
           lb clean --purge
           lb config
           lb build

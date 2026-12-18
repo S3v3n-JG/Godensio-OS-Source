@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.classroom",
+    "Name": "Godensio Classroom",
+    "Description": "Teacher Desk's navy and chalk, with a warm amber marker",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-MainScript": "defaults"
+}

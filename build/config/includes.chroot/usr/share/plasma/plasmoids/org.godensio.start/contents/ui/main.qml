@@ -38,10 +38,17 @@ PlasmoidItem {
         onNewData: (source) => disconnectSource(source)
     }
     function launch(id) {
-        runner.connectSource("kioclient exec " + id + ".desktop")
+        runner.connectSource("godensio-open " + id)
         root.expanded = false
     }
+    readonly property var names: ({
+        "org.kde.discover": "Store", "systemsettings": "Settings", "org.kde.dolphin": "Files", "firefox-esr": "Firefox",
+        "org.kde.kclock": "Clock", "org.kde.kweather": "Weather", "godensio-link": "Phone Link", "godensio-themes": "Theme store",
+        "godensio-video-editing-desk": "Video Desk", "godensio-song-mastering-desk": "Mastering Desk", "org.kde.konsole": "Terminal"
+    })
+    function run(cmd) { runner.connectSource(cmd); root.expanded = false }
     function niceName(id) {
+        if (names[id]) return names[id]
         return id.replace(/^godensio-/, "").replace(/^org\.kde\./, "").split(/[-.]/)
                  .map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
     }
@@ -94,6 +101,28 @@ PlasmoidItem {
                 }
             }
             Item { Layout.fillHeight: true }
+            // profile and power, like the bottom of the Godensio launcher's Start
+            RowLayout {
+                Layout.fillWidth: true; spacing: 8
+                Rectangle { width: 34; height: 34; radius: 17; color: "#F0A53A"
+                    Text { anchors.centerIn: parent; text: (userName.text || "G").charAt(0).toUpperCase(); font.family: "Archivo"; font.weight: Font.ExtraBold; font.pixelSize: 16; color: "#2B2620" } }
+                PlasmaComponents.Label { id: userName; text: ""; font.family: "Archivo"; font.weight: Font.Bold
+                    Component.onCompleted: runner2.connectSource("sh -c 'getent passwd \"$USER\" | cut -d: -f5 | cut -d, -f1 | grep . || echo \"$USER\"'") }
+                Item { Layout.fillWidth: true }
+                Repeater {
+                    model: [["Lock", "system-lock-screen", "loginctl lock-session"],
+                            ["Sign out", "system-log-out", "sh -c 'loginctl terminate-session \"$XDG_SESSION_ID\"'"],
+                            ["Sleep", "system-suspend", "systemctl suspend"],
+                            ["Restart", "system-reboot", "systemctl reboot"],
+                            ["Shut down", "system-shutdown", "systemctl poweroff"]]
+                    PlasmaComponents.ToolButton { text: modelData[0]; icon.name: modelData[1]; display: 2 // text beside icon
+                        onClicked: root.run(modelData[2]) }
+                }
+            }
+        }
+        P5Support.DataSource {
+            id: runner2; engine: "executable"; connectedSources: []
+            onNewData: (source, data) => { userName.text = (data["stdout"] || "").trim(); disconnectSource(source) }
         }
         Timer { // flip one live tile at a time
             interval: 1800; repeat: true; running: Plasmoid.configuration.liveTiles && root.expanded

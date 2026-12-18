@@ -31,7 +31,7 @@ Item {
 
         Item { // front
             width: tile.width; height: tile.height
-            Kirigami.Icon { anchors.centerIn: parent; source: tile.iconName; isMask: true; color: "white"
+            Kirigami.Icon { anchors.centerIn: parent; source: tile.iconName
                 width: Math.min(tile.width, tile.height) * 0.38; height: width }
             Text { anchors { left: parent.left; bottom: parent.bottom; margins: 10 }
                 text: tile.name; color: "white"; font.family: "Archivo"; font.weight: Font.Bold; font.pixelSize: 12

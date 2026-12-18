@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.calm",
+    "Name": "Godensio Calm",
+    "Description": "Quiet sage greens and paper white, for long focused days",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-MainScript": "defaults"
+}

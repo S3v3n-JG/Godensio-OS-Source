@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "org.godensio.neoncity",
+    "Name": "Godensio Neon City",
+    "Description": "The original Godensio Desk look: city lights, magenta and cyan on deep night",
+    "Authors": [
+      {
+        "Name": "Godensio"
+      }
+    ],
+    "License": "GPL-2.0+",
+    "Version": "1.0"
+  },
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "X-Plasma-MainScript": "defaults"
+}
