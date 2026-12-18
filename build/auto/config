@@ -10,7 +10,7 @@ lb config noauto \
   --firmware-binary false --firmware-chroot false \
   --chroot-squashfs-compression-type xz \
   --debian-installer none \
-  --bootappend-live "boot=live components live-media-timeout=60 quiet splash ${CON} ${GODENSIO_BOOT_EXTRA:-}" \
+  --bootappend-live "boot=live components quiet splash ${CON} ${GODENSIO_BOOT_EXTRA:-}" \
   --bootloaders "$BL" \
   --uefi-secure-boot enable \
   --iso-application "Godensio OS" \
