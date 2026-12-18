@@ -23,7 +23,9 @@ class VM:
             elif ch.isdigit() or ch.isalpha(): s.keys(ch)
             elif ch == '!': s.keys('shift', '1')
             else: s.keys(special[ch])
-    def click(s, x, y, W=1920, H=1080):
+    def click(s, x, y, W=None, H=None):
+        import os
+        W, H = W or int(os.environ.get('SCREEN_W', 1280)), H or int(os.environ.get('SCREEN_H', 800))
         ax, ay = int(x * 32767 / (W - 1)), int(y * 32767 / (H - 1))
         s.cmd('input-send-event', events=[{'type': 'abs', 'data': {'axis': 'x', 'value': ax}}, {'type': 'abs', 'data': {'axis': 'y', 'value': ay}}])
         time.sleep(0.2)

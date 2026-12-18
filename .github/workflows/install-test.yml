@@ -31,7 +31,11 @@ jobs:
           mkdir -p shots
           STEP=install run -drive file=$ISO,media=cdrom,if=none,id=cd -device ide-cd,drive=cd,bootindex=0
           sleep 5
-          ERASE_AT="${{ inputs.erase_at }}" TABS_TO_PASSWORD="${{ inputs.tabs }}" timeout 50m python3 tests/install_steps.py shots/install || true
+          ERASE_AT="${{ inputs.erase_at }}" TABS_TO_PASSWORD="${{ inputs.tabs }}" timeout 40m python3 tests/install_steps.py shots/install || true
+          # start the installed system from its own disk, without the installer disc
+          pkill -f qemu-system || true; sleep 5; rm -f /tmp/qmp.sock
+          STEP=installed run
+          sleep 3; timeout 10m python3 tests/installed_steps.py shots/installed || true
       - name: Save results
         if: always()
         run: |

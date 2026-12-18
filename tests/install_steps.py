@@ -24,6 +24,5 @@ vm.type('godensio1'); vm.keys('tab'); vm.type('godensio1'); time.sleep(1); shot(
 nxt('summary', 5)
 vm.keys('alt', 'i'); time.sleep(3); shot('confirm')
 vm.keys('ret'); time.sleep(5); shot('installing')
-for m in range(1, 31):
+for m in range(1, int(os.environ.get('INSTALL_MIN', '18')) + 1):
     time.sleep(60); shot(f'install-{m:02d}min')
-    if os.path.exists('/tmp/stop'): break
