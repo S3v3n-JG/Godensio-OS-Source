@@ -1,0 +1,15 @@
+#!/bin/sh
+# Stop the build if anything Godensio Setup needs to install the OS is missing.
+missing=""
+for c in unsquashfs rsync sfdisk mkfs.fat mkfs.ext4 mkfs.btrfs mkfs.xfs mkswap blkid lsblk mount umount \
+         grub-install update-grub efibootmgr update-initramfs locale-gen useradd chpasswd usermod hwclock \
+         os-prober cryptsetup setupcon chroot; do
+  command -v "$c" >/dev/null 2>&1 || missing="$missing $c"
+done
+case "$(dpkg --print-architecture)" in
+  amd64) for d in /usr/lib/grub/x86_64-efi /usr/lib/grub/i386-pc; do [ -d "$d" ] || missing="$missing $d"; done;;
+  arm64) [ -d /usr/lib/grub/arm64-efi ] || missing="$missing /usr/lib/grub/arm64-efi";;
+esac
+[ -d /usr/lib/calamares/modules/bootloader-config ] || missing="$missing calamares-bootloader-config"
+if [ -n "$missing" ]; then echo "E: Godensio Setup is missing:$missing"; exit 1; fi
+echo "Godensio Setup: every installer tool is present"

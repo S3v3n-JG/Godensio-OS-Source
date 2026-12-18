@@ -90,3 +90,17 @@ efibootmgr
 grub-efi-arm64-bin
 efibootmgr
 #endif
+# Installer: copying the system, languages, keyboard, clock, disks of every kind
+squashfs-tools
+locales
+keyboard-configuration
+console-setup
+tzdata
+util-linux-extra
+xfsprogs
+ntfs-3g
+lvm2
+parted
+eject
+initramfs-tools
+passwd
