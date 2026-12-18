@@ -1,0 +1,43 @@
+name: Install test
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "Intel/AMD ISO build run", required: true, type: string }
+      erase_at: { description: "x,y of the Erase disk option", default: "0,0", type: string }
+      tabs: { description: "Tab presses from login name to password", default: "2", type: string }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "godensio-os-iso*", merge-multiple: true, path: iso, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - name: Install Godensio OS on a 20 GB virtual disk, then start the installed system
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-x86 ovmf imagemagick >/dev/null
+          sudo chmod 666 /dev/kvm
+          ISO=$(ls iso/*Intel-AMD-PC.iso iso/*amd64*.iso 2>/dev/null | head -1); echo "$ISO"
+          qemu-img create -f qcow2 /tmp/disk.qcow2 20G
+          cp /usr/share/OVMF/OVMF_VARS_4M.fd /tmp/vars.fd 2>/dev/null || cp /usr/share/OVMF/OVMF_VARS.fd /tmp/vars.fd
+          CODE=$(ls /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd 2>/dev/null | head -1)
+          run() { qemu-system-x86_64 -enable-kvm -m 6144 -smp 4 -cpu host -machine q35 \
+            -drive if=pflash,format=raw,readonly=on,file=$CODE -drive if=pflash,format=raw,file=/tmp/vars.fd \
+            -drive file=/tmp/disk.qcow2,if=virtio "$@" -vga virtio -device qemu-xhci -device usb-tablet -device usb-kbd \
+            -display none -qmp unix:/tmp/qmp.sock,server,nowait -serial file:shots/serial-$STEP.log -daemonize; }
+          mkdir -p shots
+          STEP=install run -drive file=$ISO,media=cdrom,if=none,id=cd -device ide-cd,drive=cd,bootindex=0
+          sleep 5
+          ERASE_AT="${{ inputs.erase_at }}" TABS_TO_PASSWORD="${{ inputs.tabs }}" timeout 50m python3 tests/install_steps.py shots/install || true
+      - name: Save results
+        if: always()
+        run: |
+          git fetch -q origin install-tests || true
+          git checkout -q -B install-tests origin/install-tests 2>/dev/null || git checkout -q --orphan install-tests
+          git rm -rfq --cached . >/dev/null 2>&1 || true
+          mkdir -p ${{ github.run_id }} && cp -r shots/* ${{ github.run_id }}/
+          git config user.name Godensio && git config user.email godensio@users.noreply.github.com
+          git add ${{ github.run_id }} && git commit -qm "Install test ${{ github.run_id }}" && git push -q origin install-tests
