@@ -68,6 +68,8 @@ jobs:
           cp -a build/config/includes.chroot/. "$P/"
           # files that belong to Debian packages stay out of the package (they are still copied into the ISO)
           rm -rf "$P/etc/skel" "$P/etc/calamares" "$P/etc/xdg/kdeglobals" "$P/usr/share/applications/mimeapps.list"
+          # installer-disc only: never delivered to installed PCs through updates
+          rm -f "$P/etc/sddm.conf.d/20-live-autologin.conf" "$P/usr/share/wayland-sessions/godensio-setup.desktop" "$P/usr/lib/godensio/setup-session" "$P/usr/lib/godensio/setup-app"
           printf 'Package: godensio-desktop\nVersion: %s\nArchitecture: all\nMaintainer: Godensio <godensio@users.noreply.github.com>\nDepends: plasma-workspace, sddm, plymouth, wireplumber, pipewire-audio, pipewire-pulse, pipewire-alsa\nSection: x11\nPriority: optional\nDescription: Godensio OS look, Start, Live Activities, icons and system settings\n' "$V" > "$P/DEBIAN/control"
           mkdir -p build/config/packages.chroot
           dpkg-deb --root-owner-group --build "$P" "build/config/packages.chroot/godensio-desktop_${V}_all.deb"
@@ -117,8 +119,8 @@ jobs:
           B=/usr/share/live/build/bootloaders
           rsvg-convert -w 640 -h 480 ../branding/boot/bootmenu-splash.svg -o /tmp/splash.png || true
           cp ../branding/boot/bootmenu-splash.svg "$B/splash.svg"
-          grep -rlI "Live system" "$B" /usr/lib/live/build/ | xargs -r sed -i 's#Live system#Try or install Godensio OS#g' || true
-          grep -rn "Try or install Godensio OS" /usr/lib/live/build/ | head -5 || true
+          grep -rlI "Live system" "$B" /usr/lib/live/build/ | xargs -r sed -i 's#Live system#Install Godensio OS#g' || true
+          grep -rn "Install Godensio OS" /usr/lib/live/build/ | head -5 || true
           # ARM in VMware: VMware's graphics driver gives a black screen, so the boot menu switches it off there automatically
           if [ "$GODENSIO_ARCH" = arm64 ]; then
             for t in /usr/share/live/build/bootloaders/grub-pc/grub.cfg /usr/share/live/build/bootloaders/grub-efi/grub.cfg; do

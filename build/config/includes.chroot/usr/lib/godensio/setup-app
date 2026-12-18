@@ -1,0 +1,8 @@
+#!/bin/sh
+# Runs Godensio Setup. If it is closed before installing, offer to start it again or turn the computer off.
+while true; do
+  sudo -E calamares -style Fusion
+  if [ -f /tmp/godensio-installed ]; then systemctl reboot; exit 0; fi
+  kdialog --title "Godensio Setup" --yes-label "Start setup again" --no-label "Shut down" \
+    --yesno "Godensio OS is not installed yet. Start setup again, or shut down this computer?" || systemctl poweroff
+done

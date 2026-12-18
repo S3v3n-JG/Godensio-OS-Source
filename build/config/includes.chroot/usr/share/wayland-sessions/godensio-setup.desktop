@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Godensio Setup
+Comment=Install Godensio OS on this computer
+Exec=/usr/lib/godensio/setup-session
+DesktopNames=KDE

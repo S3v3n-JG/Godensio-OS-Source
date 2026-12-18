@@ -12,7 +12,8 @@ for w in receiver:GodensioReceiver liquidglass:GodensioLiquidGlass; do
   rsvg-convert -w 1920 -h 1080 "$B/wallpaper-$src.svg" -o /usr/share/wallpapers/$dst/contents/images/1920x1080.png
 done
 install -d /etc/calamares/branding/godensio
-rsvg-convert -w 256 -h 256 /usr/share/pixmaps/godensio.svg -o /etc/calamares/branding/godensio/logo.png
+rsvg-convert -w 256 -h 256 /usr/share/pixmaps/godensio-os.svg -o /etc/calamares/branding/godensio/logo.png
+rsvg-convert -w 256 -h 256 /usr/share/pixmaps/godensio-os.svg -o /usr/share/pixmaps/godensio-os.png
 rsvg-convert -w 256 -h 256 /usr/share/pixmaps/godensio.svg -o /usr/share/pixmaps/godensio.png
 cp /usr/share/wallpapers/GodensioReceiver/contents/images/1920x1080.png /etc/calamares/branding/godensio/wallpaper.png
 cp /usr/share/wallpapers/GodensioReceiver/contents/images/1920x1080.png /usr/share/sddm/themes/godensio/background.png

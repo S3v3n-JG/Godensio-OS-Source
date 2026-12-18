@@ -1,0 +1,4 @@
+#!/bin/sh
+# The installer disc starts straight into Godensio Setup: one full-screen window, no desktop and no ready-made account.
+export XDG_SESSION_TYPE=wayland QT_QPA_PLATFORM=wayland XDG_CURRENT_DESKTOP=KDE
+exec kwin_wayland --no-lockscreen --exit-with-session /usr/lib/godensio/setup-app

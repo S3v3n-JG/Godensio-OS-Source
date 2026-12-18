@@ -1,24 +1,48 @@
-# Brushed aluminium background with the animated logo (frames 0..47), wordmark and dial progress bar
+# Godensio OS start-up: brushed aluminium, the Godensio OS icon building itself,
+# and the receiver panel from the landing page whose red needle sweeps the dial as the system starts.
+W = Window.GetWidth(); H = Window.GetHeight();
 Window.SetBackgroundTopColor(0.922, 0.910, 0.882);
 Window.SetBackgroundBottomColor(0.839, 0.824, 0.788);
-W = Window.GetWidth(); H = Window.GetHeight();
+bg = Sprite(Image("bg.png").Scale(W, H)); bg.SetZ(-10);
+
+# fit the panel to small screens
+panelimg = Image("panel.png");
+k = 1; if (panelimg.GetWidth() > W * 0.9) k = (W * 0.9) / panelimg.GetWidth();
+PW = Math.Int(panelimg.GetWidth() * k); PH = Math.Int(panelimg.GetHeight() * k);
+panel = Sprite(panelimg.Scale(PW, PH));
+px = Math.Int(W / 2 - PW / 2); py = Math.Int(H / 2 - PH / 2 + 90 * k);
+panel.SetX(px); panel.SetY(py); panel.SetOpacity(0);
+
+# dial window geometry inside the panel image (see branding/boot/make-frames.py)
+DX = Math.Int(36 * k); DY = Math.Int(66 * k); DW = Math.Int(852 * k);
+needleimg = Image("needle.png");
+needle = Sprite(needleimg.Scale(Math.Int(24 * k), Math.Int(194 * k)));
+needle.SetY(py + DY + Math.Int(8 * k)); needle.SetZ(5); needle.SetOpacity(0);
+
 for (i = 0; i < 48; i++) frames[i] = Image("logo-" + i + ".png");
-logo = Sprite(frames[0]);
-logo.SetX(W / 2 - frames[0].GetWidth() / 2); logo.SetY(H / 2 - frames[0].GetHeight() + 20);
-word = Sprite(Image("wordmark.png"));
-word.SetX(W / 2 - word.GetImage().GetWidth() / 2); word.SetY(H / 2 + 50); word.SetOpacity(0);
-track = Sprite(Image("track.png")); track.SetX(W / 2 - 170); track.SetY(H / 2 + 140);
-fillimg = Image("fill.png"); fill = Sprite(); fill.SetX(W / 2 - 167); fill.SetY(H / 2 + 143);
-t = 0;
+LS = Math.Int(200 * k);
+logo = Sprite(frames[0].Scale(LS, LS));
+logo.SetX(Math.Int(W / 2 - LS / 2)); logo.SetY(py - LS - Math.Int(6 * k));
+
+t = 0; target = 0; pos = 0;
 fun refresh() {
   t++;
   f = Math.Int(t / 2); if (f > 47) f = 47;
-  logo.SetImage(frames[f]);
-  if (t > 70) word.SetOpacity(Math.Min((t - 70) / 20, 1));
+  logo.SetImage(frames[f].Scale(LS, LS));
+  if (t > 40) { o = (t - 40) / 20; if (o > 1) o = 1; panel.SetOpacity(o); needle.SetOpacity(o); }
+  # the needle eases towards the boot progress, like tuning
+  pos = pos + (target - pos) * 0.12;
+  needle.SetX(px + DX + Math.Int(pos * DW) - Math.Int(12 * k));
 }
 Plymouth.SetRefreshFunction(refresh);
-fun progress(duration, p) {
-  w = Math.Int(334 * p); if (w < 1) w = 1;
-  fill.SetImage(fillimg.Scale(w, 8));
-}
+fun progress(duration, p) { target = p; if (target < 0.04) target = 0.04; if (target > 0.98) target = 0.98; }
 Plymouth.SetBootProgressFunction(progress);
+
+# password prompts (encrypted disks) and messages, in the receiver's ink colour
+fun display_password(prompt, bullets) {
+  s = ""; for (i = 0; i < bullets; i++) s = s + "●";
+  pw = Sprite(Image.Text(prompt + "  " + s, 0.17, 0.15, 0.13)); pw.SetX(W / 2 - pw.GetImage().GetWidth() / 2); pw.SetY(py + PH + 30);
+}
+Plymouth.SetDisplayPasswordFunction(display_password);
+fun show_message(text) { m = Sprite(Image.Text(text, 0.42, 0.39, 0.34)); m.SetX(W / 2 - m.GetImage().GetWidth() / 2); m.SetY(H - 60); }
+Plymouth.SetMessageFunction(show_message);

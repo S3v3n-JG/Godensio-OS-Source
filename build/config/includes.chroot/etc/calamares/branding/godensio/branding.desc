@@ -2,7 +2,7 @@
 componentName: godensio
 welcomeStyleCalamares: false
 welcomeExpandingLogo: true
-windowExpanding: normal
+windowExpanding: fullscreen
 windowSize: 1000px,640px
 windowPlacement: center
 strings:
