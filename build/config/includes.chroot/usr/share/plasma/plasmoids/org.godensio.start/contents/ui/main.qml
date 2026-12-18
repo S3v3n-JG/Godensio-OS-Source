@@ -115,7 +115,7 @@ PlasmoidItem {
                             ["Sleep", "system-suspend", "systemctl suspend"],
                             ["Restart", "system-reboot", "systemctl reboot"],
                             ["Shut down", "system-shutdown", "systemctl poweroff"]]
-                    PlasmaComponents.ToolButton { text: modelData[0]; icon.name: modelData[1]; display: 2 // text beside icon
+                    PlasmaComponents.ToolButton { text: modelData[0]; icon.name: modelData[1]
                         onClicked: root.run(modelData[2]) }
                 }
             }
