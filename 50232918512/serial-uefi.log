@@ -1,0 +1,729 @@
+[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;056;240t[2J[001;001H[2J[001;001H[=3h[2J[001;001H[2J[001;001H[8;042;160t[2J[001;001HBdsDxe: loading Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Secondary,Master,0x0)
+BdsDxe: starting Boot0002 "UEFI QEMU DVD-ROM QM00003 " from PciRoot(0x0)/Pci(0x1,0x1)/Ata(Secondary,Master,0x0)
+[0;21;33mSpeculative Return Stack Overflow: IBPB-extending microcode not applied![0m
+[0;21;33mSpeculative Return Stack Overflow: WARNING: See https://kernel.org/doc/html/latest/admin-guide/hw-vuln/srso.html for mitigation options.[0m
+[0;21;33mamd_pstate: The CPPC feature is supported but currently disabled by the BIOS.[0m
+[0;21;33mPlease enable it if your BIOS has the CPPC option.[0m
+[0;21;33mamd_pstate: the _CPC object is not present in SBIOS or ACPI disabled[0m
+[!p]104[?7h[    4.233038] systemd-modules-load[408]: Inserted module 'lp'
+[    4.233183] systemd-modules-load[408]: Inserted module 'ppdev'
+[    4.248871] systemd[1]: Starting systemd-journal-flush.service - Flush Journal to Persistent Storage...
+[    4.253708] systemd[1]: Starting systemd-sysusers.service - Create System Users...
+[    4.253862] systemd[1]: Finished systemd-random-seed.service - Load/Save OS Random Seed.
+[    4.283366] systemd[1]: Finished systemd-sysusers.service - Create System Users.
+[    4.286026] systemd[1]: Finished systemd-journal-flush.service - Flush Journal to Persistent Storage.
+[    4.291357] systemd[1]: Starting systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev...
+[    4.328503] systemd[1]: Finished systemd-udev-trigger.service - Coldplug All udev Devices.
+[    4.334630] systemd[1]: Starting ifupdown-pre.service - Helper to synchronize boot up for ifupdown...
+[    4.345368] systemd-modules-load[408]: Inserted module 'parport_pc'
+[    4.351662] systemd[1]: Finished systemd-tmpfiles-setup-dev.service - Create Static Device Nodes in /dev.
+[    4.352069] systemd[1]: Reached target local-fs-pre.target - Preparation for Local File Systems.
+[    4.361095] systemd[1]: Starting systemd-udevd.service - Rule-based Manager for Device Events and Files...
+[    4.361204] systemd-modules-load[408]: Inserted module 'i2c_dev'
+[    4.361640] systemd[1]: Finished ifupdown-pre.service - Helper to synchronize boot up for ifupdown.
+[    4.376780] systemd-modules-load[408]: Inserted module 'msr'
+[    4.396392] systemd[1]: Finished systemd-modules-load.service - Load Kernel Modules.
+[    4.398712] systemd[1]: Starting systemd-sysctl.service - Apply Kernel Variables...
+[    4.423638] systemd[1]: Finished systemd-sysctl.service - Apply Kernel Variables.
+[    4.437007] systemd-udevd[453]: Using default interface naming scheme 'v257'.
+[    4.460771] systemd[1]: Started systemd-udevd.service - Rule-based Manager for Device Events and Files.
+[    4.465722] systemd[1]: Starting plymouth-start.service - Show Plymouth Boot Screen...
+[    4.498927] systemd[1]: Found device dev-ttyS0.device - /dev/ttyS0.
+[    4.611319] systemd[1]: Started plymouth-start.service - Show Plymouth Boot Screen.
+[    4.614455] systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    4.616628] systemd[1]: Started systemd-ask-password-plymouth.path - Forward Password Requests to Plymouth Directory Watch.
+[    4.670726] systemd[1]: systemd-ask-password-console.path - Dispatch Password Requests to Console Directory Watch skipped, unmet condition check ConditionPathExists=!/run/plymouth/pid
+[    4.675815] systemd[1]: Starting modprobe@efi_pstore.service - Load Kernel Module efi_pstore...
+[    4.675901] systemd[1]: systemd-hibernate-clear.service - Clear Stale Hibernate Storage Info skipped, unmet condition check ConditionPathExists=/sys/firmware/efi/efivars/HibernateLocation-8cf2644b-4b0b-428f-9387-6d876050dc67
+[    4.675967] systemd[1]: systemd-hwdb-update.service - Rebuild Hardware Database skipped, no trigger condition checks were met.
+[    4.676073] systemd[1]: systemd-pcrmachine.service - TPM PCR Machine ID Measurement skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.676154] systemd[1]: systemd-tpm2-setup-early.service - Early TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.676258] systemd[1]: systemd-tpm2-setup.service - TPM SRK Setup skipped, unmet condition check ConditionSecurity=measured-uki
+[    4.712724] systemd[1]: modprobe@efi_pstore.service: Deactivated successfully.
+[    4.713024] systemd[1]: Finished modprobe@efi_pstore.service - Load Kernel Module efi_pstore.
+[    4.713814] systemd[1]: systemd-pstore.service - Platform Persistent Storage Archival skipped, unmet condition check ConditionDirectoryNotEmpty=/sys/fs/pstore
+[    5.127987] systemd[1]: Mounting tmp.mount - /tmp...
+[    5.163286] systemd[1]: Mounted tmp.mount - /tmp.
+[    5.165620] systemd[1]: Reached target local-fs.target - Local File Systems.
+[    5.167537] systemd[1]: Listening on systemd-sysext.socket - System Extension Image Management.
+[    5.170076] systemd[1]: Starting networking.service - Raise network interfaces...
+[    5.170188] systemd[1]: Starting plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data...
+[    5.176369] systemd[1]: Starting systemd-binfmt.service - Set Up Additional Binary Formats...
+[    5.181308] systemd[1]: Starting systemd-tmpfiles-setup.service - Create System Files and Directories...
+[    5.191593] systemd[1]: proc-sys-fs-binfmt_misc.automount: Got automount request for /proc/sys/fs/binfmt_misc, triggered by 624 (systemd-binfmt)
+[    5.196513] systemd[1]: Mounting proc-sys-fs-binfmt_misc.mount - Arbitrary Executable File Formats File System...
+[    5.205293] systemd[1]: Received SIGRTMIN+20 from PID 228 (plymouthd).
+[[0;32m  OK  [0m] Finished [0;1;39mplymouth-read-write.servi…[0mPlymouth To Write Out Runtime Data.
+[    5.208351] systemd-tmpfiles[626]: [0;1;39m/usr/lib/tmpfiles.d/legacy.conf:14: Duplicate line for path "/run/lock", ignoring.[0m
+[    5.210824] systemd[1]: Finished plymouth-read-write.service - Tell Plymouth To Write Out Runtime Data.
+[    5.239057] systemd[1]: Mounted proc-sys-fs-binfmt_misc.mount - Arbitrary Executable File Formats File System.
+[[0;32m  OK  [0m] Mounted [0;1;39mproc-sys-fs-binfmt_misc.mo…[0mxecutable File Formats File System.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-binfmt.service[0m - Set Up Additional Binary Formats.
+[    5.252089] systemd[1]: Finished systemd-binfmt.service - Set Up Additional Binary Formats.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-tmpfiles-setup.se…[0mreate System Files and Directories.
+[    5.262886] systemd[1]: Finished systemd-tmpfiles-setup.service - Create System Files and Directories.
+[    5.266325] systemd[1]: Starting ldconfig.service - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache...
+         Starting [0;1;39mlive-config.service[0m - liv…e boot process (late userspace)....
+[    5.272340] systemd[1]: Starting live-config.service - live-config contains the components that configure a live system during the boot process (late userspace)....
+[    5.272646] systemd[1]: systemd-firstboot.service - First Boot Wizard skipped, unmet condition check ConditionFirstBoot=yes
+[    5.272712] systemd[1]: first-boot-complete.target - First Boot Complete skipped, unmet condition check ConditionFirstBoot=yes
+         Starting [0;1;39msystemd-journal-catalog-u…ervice[0m - Rebuild Journal Catalog...
+[    5.297405] systemd[1]: Starting systemd-journal-catalog-update.service - Rebuild Journal Catalog...
+[    5.297495] systemd[1]: systemd-machine-id-commit.service - Save Transient machine-id to Disk skipped, unmet condition check ConditionPathIsMountPoint=/etc/machine-id
+[[0;32m  OK  [0m] Finished [0;1;39mnetworking.service[0m - Raise network interfaces.
+[    5.328116] systemd[1]: Finished networking.service - Raise network interfaces.
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-journal-catalog-u….service[0m - Rebuild Journal Catalog.
+[    5.356125] systemd[1]: Finished systemd-journal-catalog-update.service - Rebuild Journal Catalog.
+[    5.448419] live-config[661]: live-config: debconf hostnameDevice "eth0" does not exist.
+[    5.456917] live-config[661]: Device "eth0" does not exist.
+[    5.468099] live-config[661]: Device "eth0" does not exist.
+[    6.200223] usermod[742]: change user 'root' password
+[    6.295471] adduser[750]: Adding user `user' ...
+[    6.301261] adduser[750]: Adding new group `user' (1000) ...
+[    6.309819] groupadd[753]: group added to /etc/group: name=user, GID=1000
+[    6.309905] groupadd[753]: group added to /etc/gshadow: name=user
+[    6.313574] groupadd[753]: new group: name=user, GID=1000
+[    6.318211] adduser[750]: Adding new user `user' (1000) with group `user (1000)' ...
+[    6.338473] useradd[758]: new user: name=user, UID=1000, GID=1000, home=/home/user, shell=/bin/bash, from=none
+[    6.350241] adduser[750]: Creating home directory `/home/user' ...
+[    6.352454] adduser[750]: Copying files from `/etc/skel' ...
+[    6.383429] adduser[750]: Adding new user `user' to supplemental / extra groups `users' ...
+[    6.386785] adduser[750]: Adding user `user' to group `users' ...
+[    6.393996] gpasswd[774]: members of group users set by root to user
+[    6.454863] chfn[778]: changed user 'user' information
+[    6.478483] usermod[785]: change user 'user' password
+[    6.528759] adduser[790]: Adding user `user' to group `audio' ...
+[    6.535052] usermod[792]: add 'user' to group 'audio'
+[    6.535195] usermod[792]: add 'user' to shadow group 'audio'
+[    6.580974] adduser[797]: Adding user `user' to group `cdrom' ...
+[    6.587531] usermod[799]: add 'user' to group 'cdrom'
+[    6.587633] usermod[799]: add 'user' to shadow group 'cdrom'
+[    6.636733] adduser[804]: Adding user `user' to group `dip' ...
+[    6.641107] usermod[806]: add 'user' to group 'dip'
+[    6.642040] usermod[806]: add 'user' to shadow group 'dip'
+[    6.694539] adduser[811]: Adding user `user' to group `floppy' ...
+[    6.698288] usermod[813]: add 'user' to group 'floppy'
+[    6.698400] usermod[813]: add 'user' to shadow group 'floppy'
+[    6.747804] adduser[818]: Adding user `user' to group `video' ...
+[    6.754696] usermod[820]: add 'user' to group 'video'
+[    6.754795] usermod[820]: add 'user' to shadow group 'video'
+[    6.810873] adduser[825]: Adding user `user' to group `plugdev' ...
+[    6.815105] usermod[827]: add 'user' to group 'plugdev'
+[    6.815231] usermod[827]: add 'user' to shadow group 'plugdev'
+[    6.862873] adduser[832]: Adding user `user' to group `netdev' ...
+[    6.868075] usermod[834]: add 'user' to group 'netdev'
+[    6.868198] usermod[834]: add 'user' to shadow group 'netdev'
+[    6.915640] adduser[839]: [0;1;31mThe group `powerdev' does not exist.[0m
+[    6.963252] adduser[841]: Adding user `user' to group `scanner' ...
+[    6.967645] usermod[843]: add 'user' to group 'scanner'
+[    6.967756] usermod[843]: add 'user' to shadow group 'scanner'
+[    7.021670] adduser[848]: Adding user `user' to group `bluetooth' ...
+[    7.026856] usermod[850]: add 'user' to group 'bluetooth'
+[    7.026955] usermod[850]: add 'user' to shadow group 'bluetooth'
+[    7.075457] adduser[855]: [0;1;31mThe group `debian-tor' does not exist.[0m
+[    7.110407] usermod[863]: add 'user' to group 'sudo'
+[    7.110527] usermod[863]: add 'user' to shadow group 'sudo'
+[    7.179906] sudo[868]: [0;1;39m    root : PWD=/ ; USER=user ; COMMAND=/usr/bin/sh -c 'echo \'SU_TO_ROOT_SU=sudo\' >> /home/user/.su-to-rootrc'[0m
+[    7.186778] sudo[868]: pam_unix(sudo:session): session opened for user user(uid=1000) by (uid=0)
+[    7.188402] sudo[868]: pam_unix(sudo:session): session closed for user user
+[    7.203725] sudo[871]: [0;1;39m    root : PWD=/ ; USER=user ; COMMAND=/usr/bin/sh -c 'umask 0077 && mkdir -p /home/user/.kde/share/config && cat > /home/user/.kde/share/config/kdesurc'[0m
+[    7.209980] sudo[871]: pam_unix(sudo:session): session opened for user user(uid=1000) by (uid=0)
+[    7.214954] sudo[871]: pam_unix(sudo:session): session closed for user user
+[    7.492524] live-config[661]:  user-setup sudo tzdata
+[    7.492618] live-config[661]: Current default time zone: 'Etc/UTC'
+[    7.503105] live-config[661]: Local time is now:      Fri Dec 18 05:45:42 UTC 2026.
+[    7.503222] live-config[661]: Universal Time is now:  Fri Dec 18 05:45:42 UTC 2026.
+[    8.467012] live-config[661]:  sddm keyboard-configuration policykit ssl-cert util-linux login xserver-xorg.
+[    8.469397] systemd[1]: Finished live-config.service - live-config contains the components that configure a live system during the boot process (late userspace)..
+[[0;32m  OK  [0m] Finished [0;1;39mlive-config.service[0m - liv…the boot process (late userspace)..
+[[0;32m  OK  [0m] Finished [0;1;39mldconfig.service[0m - Rebuild Dynamic Linker Cache.
+[   10.452686] systemd[1]: Finished ldconfig.service - Rebuild Dynamic Linker Cache.
+         Starting [0;1;39msystemd-update-done.service[0m - Update is Completed...
+[   10.454603] systemd[1]: Starting systemd-update-done.service - Update is Completed...
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-update-done.service[0m - Update is Completed.
+[   10.489543] systemd[1]: Finished systemd-update-done.service - Update is Completed.
+[[0;32m  OK  [0m] Reached target [0;1;39msysinit.target[0m - System Initialization.
+[   10.493405] systemd[1]: Reached target sysinit.target - System Initialization.
+[[0;32m  OK  [0m] Started [0;1;39mcups.path[0m - CUPS Scheduler.
+[   10.498239] systemd[1]: Started cups.path - CUPS Scheduler.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily.timer[0m - Daily apt download activities.
+[   10.501092] systemd[1]: Started apt-daily.timer - Daily apt download activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-daily-upgrade.timer[0m - …y apt upgrade and clean activities.
+[   10.505463] systemd[1]: Started apt-daily-upgrade.timer - Daily apt upgrade and clean activities.
+[[0;32m  OK  [0m] Started [0;1;39mapt-listchanges.timer[0m - Tr…e apt-listchanges database for APT.
+[   10.510658] systemd[1]: Started apt-listchanges.timer - Try hourly to initialize apt-listchanges database for APT.
+[[0;32m  OK  [0m] Started [0;1;39mdpkg-db-backup.timer[0m - Daily dpkg database backup timer.
+[   10.516872] systemd[1]: Started dpkg-db-backup.timer - Daily dpkg database backup timer.
+[[0;32m  OK  [0m] Started [0;1;39me2scrub_all.timer[0m - Period…Metadata Check for All Filesystems.
+[   10.522525] systemd[1]: Started e2scrub_all.timer - Periodic ext4 Online Metadata Check for All Filesystems.
+[[0;32m  OK  [0m] Started [0;1;39mfstrim.timer[0m - Discard unused filesystem blocks once a week.
+[   10.528819] systemd[1]: Started fstrim.timer - Discard unused filesystem blocks once a week.
+[[0;32m  OK  [0m] Started [0;1;39mfwupd-refresh.timer[0m - Refresh fwupd metadata regularly.
+[   10.534840] systemd[1]: Started fwupd-refresh.timer - Refresh fwupd metadata regularly.
+[[0;32m  OK  [0m] Started [0;1;39mgodensio-flatpak-update.ti…[0m background update of Flathub apps.
+[   10.541131] systemd[1]: Started godensio-flatpak-update.timer - Daily background update of Flathub apps.
+[[0;32m  OK  [0m] Started [0;1;39mlogrotate.timer[0m - Daily rotation of log files.
+[   10.546523] systemd[1]: Started logrotate.timer - Daily rotation of log files.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-tmpfiles-clean.tim…[0my Cleanup of Temporary Directories.
+[   10.546604] systemd[1]: Started systemd-tmpfiles-clean.timer - Daily Cleanup of Temporary Directories.
+[[0;32m  OK  [0m] Reached target [0;1;39mpaths.target[0m - Path Units.
+[   10.555811] systemd[1]: Reached target paths.target - Path Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mtimers.target[0m - Timer Units.
+[   10.555912] systemd[1]: Reached target timers.target - Timer Units.
+[[0;32m  OK  [0m] Listening on [0;1;39mavahi-daemon.socket[0m -…DNS/DNS-SD Stack Activation Socket.
+[   10.566339] systemd[1]: Listening on avahi-daemon.socket - Avahi mDNS/DNS-SD Stack Activation Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39mcups.socket[0m - CUPS Scheduler.
+[   10.566529] systemd[1]: Listening on cups.socket - CUPS Scheduler.
+[[0;32m  OK  [0m] Listening on [0;1;39mdbus.socket[0m - D-Bus System Message Bus Socket.
+[   10.578277] systemd[1]: Listening on dbus.socket - D-Bus System Message Bus Socket.
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-hostnamed.socket[0m - Hostname Service Socket.
+[   10.583172] systemd[1]: Listening on systemd-hostnamed.socket - Hostname Service Socket.
+[[0;32m  OK  [0m] Reached target [0;1;39msockets.target[0m - Socket Units.
+[   10.583279] systemd[1]: Reached target sockets.target - Socket Units.
+[[0;32m  OK  [0m] Reached target [0;1;39mbasic.target[0m - Basic System.
+[   10.591662] systemd[1]: systemd-pcrphase-sysinit.service - TPM PCR Barrier (Initialization) skipped, unmet condition check ConditionSecurity=measured-uki
+[   10.591740] systemd[1]: Reached target basic.target - Basic System.
+[   10.600945] systemd[1]: [0;1;39mSystem is tainted: unmerged-bin[0m
+         Starting [0;1;39maccounts-daemon.service[0m - Accounts Service...
+[   10.606753] systemd[1]: Starting accounts-daemon.service - Accounts Service...
+         Starting [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack...
+[   10.612740] systemd[1]: Starting avahi-daemon.service - Avahi mDNS/DNS-SD Stack...
+[[0;32m  OK  [0m] Started [0;1;39mcron.service[0m - Regular background program processing daemon.
+[   10.641678] systemd[1]: Started cron.service - Regular background program processing daemon.
+         Starting [0;1;39mdbus.service[0m - D-Bus System Message Bus...
+[   10.643439] systemd[1]: Starting dbus.service - D-Bus System Message Bus...
+[   10.644713] systemd[1]: Starting e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots...
+         Starting [0;1;39me2scrub_reap.service[0m - Re…ne ext4 Metadata Check Snapshots...
+[   10.655296] systemd[1]: getty-static.service - getty on tty2-tty6 if dbus and logind are not available skipped, unmet condition check ConditionPathExists=!/usr/bin/dbus-daemon
+[   10.659722] systemd[1]: grub-common.service - Record successful boot for GRUB skipped, unmet condition check ConditionPathExists=/boot/grub/grub.cfg
+[   10.660239] avahi-daemon[1031]: Found user 'avahi' (UID 102) and group 'avahi' (GID 107).
+[   10.660645] avahi-daemon[1031]: Successfully dropped root privileges.
+[   10.661006] avahi-daemon[1031]: avahi-daemon 0.8 starting up.
+         Starting [0;1;39msystemd-logind.service[0m - User Login Management...
+[   10.664404] systemd[1]: Starting systemd-logind.service - User Login Management...
+[   10.664774] systemd[1]: systemd-pcrphase.service - TPM PCR Barrier (User) skipped, unmet condition check ConditionSecurity=measured-uki
+         Starting [0;1;39mudisks2.service[0m - Disk Manager...
+         Starting [0;1;39mwaydroid-container.service[0m - Waydroid Container...
+[   10.666722] systemd[1]: Starting udisks2.service - Disk Manager...
+[   10.672112] systemd[1]: Starting waydroid-container.service - Waydroid Container...
+[   10.676309] avahi-daemon[1031]: [0;1;38:5:185mWARNING: No NSS support for mDNS detected, consider installing nss-mdns![0m
+[   10.677693] cron[1033]: (CRON) INFO (pidfile fd = 3)
+[   10.682264] cron[1033]: (CRON) INFO (Running @reboot jobs)
+[[0;32m  OK  [0m] Started [0;1;39mdbus.service[0m - D-Bus System Message Bus.
+[   10.735170] systemd[1]: Started dbus.service - D-Bus System Message Bus.
+[   10.743603] udisksd[1038]: [0;1;39mudisks daemon version 2.10.1 starting[0m
+         Starting [0;1;39mNetworkManager.service[0m - Network Manager...
+[   10.745370] systemd[1]: Starting NetworkManager.service - Network Manager...
+[[0;32m  OK  [0m] Started [0;1;39mavahi-daemon.service[0m - Avahi mDNS/DNS-SD Stack.
+[   10.762483] systemd[1]: Started avahi-daemon.service - Avahi mDNS/DNS-SD Stack.
+[   10.763946] avahi-daemon[1031]: Successfully called chroot().
+[   10.764152] avahi-daemon[1031]: Successfully dropped remaining capabilities.
+[   10.772348] systemd[1]: e2scrub_reap.service: Deactivated successfully.
+[[0;32m  OK  [0m] Finished [0;1;39me2scrub_reap.service[0m - Re…line ext4 Metadata Check Snapshots.
+[   10.776250] avahi-daemon[1031]: No service file found in /etc/avahi/services.
+[   10.784496] systemd[1]: Finished e2scrub_reap.service - Remove Stale Online ext4 Metadata Check Snapshots.
+[   10.794379] dbus-daemon[1034]: [system] Activating via systemd: service name='org.freedesktop.PolicyKit1' unit='polkit.service' requested by ':1.2' (uid=0 pid=1038 comm="/usr/libexec/udisks2/udisksd")
+         Starting [0;1;39mpolkit.service[0m - Authorization Manager...
+[   10.806708] systemd[1]: Starting polkit.service - Authorization Manager...
+[   10.806922] avahi-daemon[1031]: Joining mDNS multicast group on interface lo.IPv6 with address ::1.
+[   10.807219] avahi-daemon[1031]: New relevant interface lo.IPv6 for mDNS.
+[   10.807910] avahi-daemon[1031]: Joining mDNS multicast group on interface lo.IPv4 with address 127.0.0.1.
+[   10.808264] avahi-daemon[1031]: New relevant interface lo.IPv4 for mDNS.
+[   10.808545] avahi-daemon[1031]: Network interface enumeration completed.
+[   10.808847] avahi-daemon[1031]: Registering new address record for ::1 on lo.*.
+[   10.809151] avahi-daemon[1031]: Registering new address record for 127.0.0.1 on lo.IPv4.
+[   10.861406] systemd-logind[1037]: New seat seat0.
+[   10.863068] systemd-logind[1037]: Watching system buttons on /dev/input/event1 (Power Button)
+[   10.863331] systemd-logind[1037]: Watching system buttons on /dev/input/event0 (AT Translated Set 2 keyboard)
+[[0;32m  OK  [0m] Started [0;1;39msystemd-logind.service[0m - User Login Management.
+[   10.863879] systemd[1]: Started systemd-logind.service - User Login Management.
+[   10.918231] NetworkManager[1046]: <info>  [1797572745.6794] NetworkManager (version 1.52.1) is starting... (boot:c951a47c-d376-4ea9-ae87-46a56c969432)
+[   10.919352] NetworkManager[1046]: <info>  [1797572745.6795] Read config: /etc/NetworkManager/NetworkManager.conf
+[   10.950347] NetworkManager[1046]: <info>  [1797572745.7118] manager[0x55f39a73d0f0]: monitoring kernel firmware directory '/lib/firmware'.
+[   10.950476] NetworkManager[1046]: <info>  [1797572745.7119] monitoring ifupdown state file '/run/network/ifstate'.
+[   10.961869] polkitd[1055]: Started polkitd version 126
+[   10.962520] dbus-daemon[1034]: [system] Activating via systemd: service name='org.freedesktop.hostname1' unit='dbus-org.freedesktop.hostname1.service' requested by ':1.5' (uid=0 pid=1046 comm="/usr/sbin/NetworkManager --no-daemon")
+[   10.965712] systemd[1]: Starting systemd-hostnamed.service - Hostname Service...
+         Starting [0;1;39msystemd-hostnamed.service[0m - Hostname Service...
+[   10.975380] polkitd[1055]: [0;1;39mLoading rules from directory /etc/polkit-1/rules.d[0m
+[   10.975566] polkitd[1055]: [0;1;39mLoading rules from directory /run/polkit-1/rules.d[0m
+[   10.976250] polkitd[1055]: [0;1;39mError opening rules directory: Error opening directory “/run/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)[0m
+[   10.980283] polkitd[1055]: [0;1;39mLoading rules from directory /usr/local/share/polkit-1/rules.d[0m
+[   10.980462] polkitd[1055]: [0;1;39mError opening rules directory: Error opening directory “/usr/local/share/polkit-1/rules.d”: No such file or directory (g-file-error-quark, 4)[0m
+[   10.980762] polkitd[1055]: [0;1;39mLoading rules from directory /usr/share/polkit-1/rules.d[0m
+[   10.995454] polkitd[1055]: [0;1;39mFinished loading, compiling and executing 7 rules[0m
+[[0;32m  OK  [0m] Started [0;1;39mpolkit.service[0m - Authorization Manager.
+[   11.000179] systemd[1]: Started polkit.service - Authorization Manager.
+[   11.001164] dbus-daemon[1034]: [system] Successfully activated service 'org.freedesktop.PolicyKit1'
+[   11.002809] polkitd[1055]: [0;1;39mAcquired the name org.freedesktop.PolicyKit1 on the system bus[0m
+[   11.020152] accounts-daemon[1030]: started daemon version 23.13.9
+[   11.021614] systemd[1]: Started accounts-daemon.service - Accounts Service.
+[[0;32m  OK  [0m] Started [0;1;39maccounts-daemon.service[0m - Accounts Service.
+[[0;32m  OK  [0m] Started [0;1;39mudisks2.service[0m - Disk Manager.
+[   11.047257] udisksd[1038]: [0;1;39mAcquired the name org.freedesktop.UDisks2 on the system message bus[0m
+[   11.047362] systemd[1]: Started udisks2.service - Disk Manager.
+[[0;32m  OK  [0m] Started [0;1;39msystemd-hostnamed.service[0m - Hostname Service.
+[   11.111348] systemd[1]: Started systemd-hostnamed.service - Hostname Service.
+[   11.112604] dbus-daemon[1034]: [system] Successfully activated service 'org.freedesktop.hostname1'
+[   11.127588] NetworkManager[1046]: <info>  [1797572745.8891] hostname: hostname: using hostnamed
+[   11.130125] NetworkManager[1046]: <info>  [1797572745.8891] hostname: static hostname changed from (none) to "debian"
+[   11.130251] NetworkManager[1046]: <info>  [1797572745.8904] dns-mgr: init: dns=default,systemd-resolved rc-manager=symlink (auto)
+[   11.152097] NetworkManager[1046]: <info>  [1797572745.9135] manager[0x55f39a73d0f0]: rfkill: Wi-Fi hardware radio set enabled
+[   11.159323] NetworkManager[1046]: <info>  [1797572745.9138] manager[0x55f39a73d0f0]: rfkill: WWAN hardware radio set enabled
+[[0;32m  OK  [0m] Listening on [0;1;39msystemd-rfkill.socket[0m…ll Switch Status /dev/rfkill Watch.
+[   11.163163] systemd[1]: Listening on systemd-rfkill.socket - Load/Save RF Kill Switch Status /dev/rfkill Watch.
+[   11.169476] NetworkManager[1046]: <info>  [1797572745.9309] Loaded device plugin: NMAtmManager (/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-adsl.so)
+[   11.199933] NetworkManager[1046]: <info>  [1797572745.9614] Loaded device plugin: NMBluezManager (/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-bluetooth.so)
+[   11.205144] NetworkManager[1046]: <info>  [1797572745.9666] Loaded device plugin: NMTeamFactory (/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-team.so)
+[   11.214839] NetworkManager[1046]: <info>  [1797572745.9763] Loaded device plugin: NMWifiFactory (/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wifi.so)
+[   11.219763] NetworkManager[1046]: <info>  [1797572745.9766] Loaded device plugin: NMWwanFactory (/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-device-plugin-wwan.so)
+[   11.219864] dbus-daemon[1034]: [system] Activating via systemd: service name='org.freedesktop.nm_dispatcher' unit='dbus-org.freedesktop.nm-dispatcher.service' requested by ':1.5' (uid=0 pid=1046 comm="/usr/sbin/NetworkManager --no-daemon")
+[   11.219918] NetworkManager[1046]: <info>  [1797572745.9775] manager: rfkill: Wi-Fi enabled by radio killswitch; enabled by state file
+[   11.219967] NetworkManager[1046]: <info>  [1797572745.9775] manager: rfkill: WWAN enabled by radio killswitch; enabled by state file
+[   11.220053] NetworkManager[1046]: <info>  [1797572745.9775] manager: Networking is enabled by state file
+         Starting [0;1;39mNetworkManager-dispatcher…[0manager Script Dispatcher Service...
+[   11.246130] NetworkManager[1046]: <info>  [1797572745.9859] settings: Loaded settings plugin: ifupdown ("/usr/lib/x86_64-linux-gnu/NetworkManager/1.52.1/libnm-settings-plugin-ifupdown.so")
+[   11.250844] NetworkManager[1046]: <info>  [1797572745.9859] settings: Loaded settings plugin: keyfile (internal)
+[   11.258677] NetworkManager[1046]: <info>  [1797572745.9859] ifupdown: management mode: unmanaged
+[   11.261398] NetworkManager[1046]: <info>  [1797572745.9859] ifupdown:       interface-parser: parsing file /etc/network/interfaces
+[   11.270356] NetworkManager[1046]: <info>  [1797572745.9860] ifupdown:       interface-parser: finished parsing file /etc/network/interfaces
+[   11.270460] systemd[1]: Starting NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service...
+[   11.270557] NetworkManager[1046]: <info>  [1797572746.0055] dhcp: init: Using DHCP client 'internal'
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager.service[0m - Network Manager.
+[   11.277248] NetworkManager[1046]: <info>  [1797572746.0057] manager: (lo): new Loopback device (/org/freedesktop/NetworkManager/Devices/1)
+[   11.277422] NetworkManager[1046]: <info>  [1797572746.0116] device (lo): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[   11.277479] NetworkManager[1046]: <info>  [1797572746.0124] device (lo): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[   11.277530] NetworkManager[1046]: <info>  [1797572746.0128] device (lo): Activation: starting connection 'lo' (93bcd363-3543-49da-8bb3-8678b2186b64)
+[[0;32m  OK  [0m] Reached target [0;1;39mnetwork.target[0m - Network.
+[   11.277580] NetworkManager[1046]: <info>  [1797572746.0134] manager: (ens3): new Ethernet device (/org/freedesktop/NetworkManager/Devices/2)
+[   11.277630] NetworkManager[1046]: <info>  [1797572746.0151] settings: (ens3): created default wired connection 'Wired connection 1'
+[   11.277683] NetworkManager[1046]: <info>  [1797572746.0151] device (ens3): state change: unmanaged -> unavailable (reason 'managed', managed-type: 'external')
+[   11.277727] NetworkManager[1046]: <info>  [1797572746.0368] bus-manager: acquired D-Bus service "org.freedesktop.NetworkManager"
+[   11.277770] systemd[1]: Started NetworkManager.service - Network Manager.
+[   11.277820] systemd[1]: Reached target network.target - Network.
+         Starting [0;1;39mNetworkManager-wait-onlin…ce[0m - Network Manager Wait Online...
+[   11.281406] systemd[1]: Starting NetworkManager-wait-online.service - Network Manager Wait Online...
+         Starting [0;1;39mcups.service[0m - CUPS Scheduler...
+[   11.284783] systemd[1]: Starting cups.service - CUPS Scheduler...
+[[0;32m  OK  [0m] Started [0;1;39mlxc-monitord.service[0m - LXC Container Monitoring Daemon.
+[   11.289788] NetworkManager[1046]: <info>  [1797572746.0488] device (lo): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[   11.289911] NetworkManager[1046]: <info>  [1797572746.0490] device (lo): state change: prepare -> config (reason 'none', managed-type: 'external')
+[   11.290081] NetworkManager[1046]: <info>  [1797572746.0491] device (lo): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[   11.290134] NetworkManager[1046]: <info>  [1797572746.0493] device (ens3): carrier: link connected
+[   11.290182] systemd[1]: Started lxc-monitord.service - LXC Container Monitoring Daemon.
+         Starting [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions...
+[   11.292866] systemd[1]: Starting systemd-user-sessions.service - Permit User Sessions...
+[   11.294995] NetworkManager[1046]: <info>  [1797572746.0565] modem-manager: oFono is not available
+[   11.295320] NetworkManager[1046]: <info>  [1797572746.0566] device (lo): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[[0;32m  OK  [0m] Started [0;1;39munattended-upgrades.service[0m - Unattended Upgrades Shutdown.
+[   11.295696] NetworkManager[1046]: <info>  [1797572746.0570] device (ens3): state change: unavailable -> disconnected (reason 'carrier-changed', managed-type: 'full')
+[   11.299171] systemd[1]: Started unattended-upgrades.service - Unattended Upgrades Shutdown.
+[   11.312238] NetworkManager[1046]: <info>  [1797572746.0697] policy: auto-activating connection 'Wired connection 1' (5ff7f0ec-5ef6-37a1-bed4-297dc382975e)
+[   11.312318] NetworkManager[1046]: <info>  [1797572746.0702] device (ens3): Activation: starting connection 'Wired connection 1' (5ff7f0ec-5ef6-37a1-bed4-297dc382975e)
+[   11.312376] NetworkManager[1046]: <info>  [1797572746.0703] device (ens3): state change: disconnected -> prepare (reason 'none', managed-type: 'full')
+[   11.312423] NetworkManager[1046]: <info>  [1797572746.0707] manager: NetworkManager state is now CONNECTING
+[   11.312470] NetworkManager[1046]: <info>  [1797572746.0709] device (ens3): state change: prepare -> config (reason 'none', managed-type: 'full')
+[   11.313168] NetworkManager[1046]: <info>  [1797572746.0746] device (ens3): state change: config -> ip-config (reason 'none', managed-type: 'full')
+[   11.318971] NetworkManager[1046]: <info>  [1797572746.0801] dhcp4 (ens3): activation: beginning transaction (timeout in 45 seconds)
+[[0;32m  OK  [0m] Finished [0;1;39msystemd-user-sessions.service[0m - Permit User Sessions.
+[   11.327852] systemd[1]: Finished systemd-user-sessions.service - Permit User Sessions.
+[   11.328358] avahi-daemon[1031]: Joining mDNS multicast group on interface ens3.IPv6 with address fe80::8635:1cf8:c2dc:75cc.
+[   11.328424] avahi-daemon[1031]: New relevant interface ens3.IPv6 for mDNS.
+[   11.328527] avahi-daemon[1031]: Registering new address record for fe80::8635:1cf8:c2dc:75cc on ens3.*.
+         Starting [0;1;39mplymouth-quit-wait.servic…[0md until boot process finishes up...
+[   11.337519] systemd[1]: Starting plymouth-quit-wait.service - Hold until boot process finishes up...
+[   11.347649] systemd[1]: Starting plymouth-quit.service - Terminate Plymouth Boot Screen...
+         Starting [0;1;39mplymouth-quit.service[0m - Terminate Plymouth Boot Screen...
+[   11.365112] dbus-daemon[1034]: [system] Successfully activated service 'org.freedesktop.nm_dispatcher'
+[   11.368127] NetworkManager[1046]: <info>  [1797572746.1296] device (lo): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[   11.370733] NetworkManager[1046]: <info>  [1797572746.1304] device (lo): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[   11.370889] NetworkManager[1046]: <info>  [1797572746.1308] device (lo): Activation: successful, device activated.
+[[0;32m  OK  [0m] Started [0;1;39msddm.service[0m - Simple Desktop Display Manager.
+[[0;32m  OK  [0m] Started [0;1;39mNetworkManager-dispatcher.…[0m Manager Script Dispatcher Service.
+[   11.392096] systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+[   11.392271] systemd[1]: Started NetworkManager-dispatcher.service - Network Manager Script Dispatcher Service.
+[[0;32m  OK  [0m] Started [0;1;39mcups.service[0m - CUPS Scheduler.
+[[0;32m  OK  [0m] Reached target [0;1;39mprinter.target[0m - Printer Support.
+[   11.443845] systemd[1]: Started cups.service - CUPS Scheduler.
+[   11.444145] systemd[1]: Reached target printer.target - Printer Support.
+[   11.527751] systemd[1]: Received SIGRTMIN+21 from PID 228 (plymouthd).
+[   11.535231] systemd[1]: Finished plymouth-quit-wait.service - Hold until boot process finishes up.
+[   11.537551] systemd[1]: Finished plymouth-quit.service - Terminate Plymouth Boot Screen.
+[   11.540788] systemd[1]: Started serial-getty@ttyS0.service - Serial Getty on ttyS0.
+[   11.544094] systemd[1]: Reached target getty.target - Login Prompts.
+[   11.871563] sddm-helper[1110]: pam_unix(sddm-autologin:session): session opened for user user(uid=1000) by user(uid=0)
+[   11.882042] systemd[1]: Created slice user-1000.slice - User Slice of UID 1000.
+[   11.883954] systemd[1]: Starting user-runtime-dir@1000.service - User Runtime Directory /run/user/1000...
+[   11.889582] systemd-logind[1037]: New session 1 of user user.
+[   11.897507] systemd[1]: Started waydroid-container.service - Waydroid Container.
+[   11.926534] systemd[1]: Finished user-runtime-dir@1000.service - User Runtime Directory /run/user/1000.
+[   11.930911] systemd[1]: Starting user@1000.service - User Manager for UID 1000...
+[   11.943018] (systemd)[1115]: pam_unix(systemd-user:session): session opened for user user(uid=1000) by user(uid=0)
+[   11.946871] systemd-logind[1037]: New session 2 of user user.
+[   12.046430] systemd[1115]: Queued start job for default target default.target.
+[   12.073328] systemd[1115]: Created slice app.slice - User Application Slice.
+[   12.075243] systemd[1115]: Created slice session.slice - User Core Session Slice.
+[   12.076957] systemd[1115]: Started drkonqi-sentry-postman.path - Submitting pending crash events (file monitor).
+[   12.079424] systemd[1115]: drkonqi-coredump-cleanup.timer - Cleanup lingering KCrash metadata skipped, unmet condition check ConditionPathExistsGlob=/home/user/.cache/kcrash-metadata/*.ini
+[   12.088156] systemd[1115]: drkonqi-sentry-postman.timer - Submitting pending crash events skipped, unmet condition check ConditionPathExistsGlob=/home/user/.cache/drkonqi/sentry-envelopes/*
+[   12.092578] systemd[1115]: Reached target paths.target - Paths.
+[   12.094499] systemd[1115]: Reached target timers.target - Timers.
+[   12.096518] avahi-daemon[1031]: Server startup complete. Host name is debian.local. Local service cookie is 2564560564.
+[   12.099489] systemd[1115]: Starting dbus.socket - D-Bus User Message Bus Socket...
+[   12.102082] systemd[1115]: Listening on dirmngr.socket - GnuPG network certificate management daemon.
+[   12.104947] systemd[1115]: Listening on drkonqi-coredump-launcher.socket - Socket to launch DrKonqi for a systemd-coredump crash.
+[   12.108067] systemd[1115]: Listening on gpg-agent-browser.socket - GnuPG cryptographic agent and passphrase cache (access for web browsers).
+[   12.112526] systemd[1115]: Listening on gpg-agent-extra.socket - GnuPG cryptographic agent and passphrase cache (restricted).
+[   12.115020] systemd[1115]: Starting gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation)...
+[   12.117156] systemd[1115]: Starting gpg-agent.socket - GnuPG cryptographic agent and passphrase cache...
+[   12.119158] systemd[1115]: Listening on keyboxd.socket - GnuPG public key management service.
+[   12.121027] systemd[1115]: Listening on pipewire-pulse.socket - PipeWire PulseAudio.
+[   12.122702] systemd[1115]: Listening on pipewire.socket - PipeWire Multimedia System Sockets.
+[   12.124517] systemd[1115]: Listening on pk-debconf-helper.socket - debconf communication socket.
+[   12.126457] systemd[1115]: Starting ssh-agent.socket - OpenSSH Agent socket...
+[   12.127996] systemd[1115]: Listening on gpg-agent.socket - GnuPG cryptographic agent and passphrase cache.
+[   12.130095] systemd[1115]: Listening on ssh-agent.socket - OpenSSH Agent socket.
+[   12.131703] systemd[1115]: Listening on dbus.socket - D-Bus User Message Bus Socket.
+[   12.150425] systemd[1115]: Listening on gpg-agent-ssh.socket - GnuPG cryptographic agent (ssh-agent emulation).
+[   12.153054] systemd[1115]: Reached target sockets.target - Sockets.
+[   12.154591] systemd[1115]: Reached target basic.target - Basic System.
+[   12.156165] systemd[1]: Started user@1000.service - User Manager for UID 1000.
+[   12.157859] systemd[1115]: Starting dbus.service - D-Bus User Message Bus...
+[   12.159491] systemd[1115]: drkonqi-coredump-cleanup.service - Cleanup lingering KCrash metadata skipped, unmet condition check ConditionPathExistsGlob=/home/user/.cache/kcrash-metadata/*.ini
+[   12.196422] systemd[1]: Started session-1.scope - Session 1 of User user.
+[   12.199950] systemd[1115]: Started pipewire.service - PipeWire Multimedia Service.
+[   12.204129] sddm-helper[1110]: Starting Wayland user session: "/etc/sddm/wayland-session" "/usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland"
+[   12.211130] systemd[1115]: Started filter-chain.service - PipeWire filter chain daemon.
+[   12.216577] systemd[1115]: Started wireplumber.service - Multimedia Service Session Manager.
+[   12.223320] sddm-helper[1110]: [0;1;38:5:185mFailed to write utmpx:  No such file or directory[0m
+[   12.226325] systemd[1115]: Started pipewire-pulse.service - PipeWire PulseAudio.
+[   12.244462] systemd[1115]: Started dbus.service - D-Bus User Message Bus.
+[   12.250088] systemd[1115]: Started mpris-proxy.service - Bluetooth mpris proxy.
+[   12.252670] systemd[1115]: Reached target default.target - Main User Target.
+[   12.255335] systemd[1115]: Startup finished in 302ms.
+[   12.285454] pipewire[1137]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   12.288456] pipewire[1137]: [0;1;38:5:185mmod.rt: RTKit does not give us MaxRealtimePriority, using 1[0m
+[   12.291408] pipewire[1137]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   12.294154] pipewire[1137]: [0;1;38:5:185mmod.rt: RTKit does not give us MinNiceLevel, using 0[0m
+[   12.296755] pipewire-pulse[1141]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   12.299327] pipewire-pulse[1141]: [0;1;38:5:185mmod.rt: RTKit does not give us MaxRealtimePriority, using 1[0m
+[   12.302081] pipewire[1137]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   12.305066] pipewire[1137]: [0;1;38:5:185mmod.rt: RTKit does not give us RTTimeUSecMax, using -1[0m
+[   12.308035] pipewire-pulse[1141]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   12.311400] pipewire-pulse[1141]: [0;1;38:5:185mmod.rt: RTKit does not give us MinNiceLevel, using 0[0m
+[   12.314463] pipewire-pulse[1141]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   12.317777] pipewire-pulse[1141]: [0;1;38:5:185mmod.rt: RTKit does not give us RTTimeUSecMax, using -1[0m
+[   12.320337] wireplumber[1140]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   12.323047] wireplumber[1140]: [0;1;38:5:185mmod.rt: RTKit does not give us MaxRealtimePriority, using 1[0m
+[   12.326704] wireplumber[1140]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   12.329840] wireplumber[1140]: [0;1;38:5:185mmod.rt: RTKit does not give us MinNiceLevel, using 0[0m
+[   12.332707] wireplumber[1140]: [0;1;38:5:185mmod.rt: RTKit error: org.freedesktop.DBus.Error.ServiceUnknown[0m
+[   12.335865] wireplumber[1140]: [0;1;38:5:185mmod.rt: RTKit does not give us RTTimeUSecMax, using -1[0m
+[   12.338986] NetworkManager[1046]: <info>  [1797572747.0879] dhcp4 (ens3): state changed new lease, address=10.0.2.15, acd pending
+[   12.342454] wireplumber[1140]: [0;1;39mwp-internal-comp-loader: Loading profile 'main'[0m
+[   12.528313] NetworkManager[1046]: <info>  [1797572747.2897] dhcp4 (ens3): state changed new lease, address=10.0.2.15
+[   12.532507] NetworkManager[1046]: <info>  [1797572747.2935] policy: set 'Wired connection 1' (ens3) as default for IPv4 routing and DNS
+[   12.541303] wireplumber[1140]: [0;1;38:5:185mdefault: Failed to get percentage from UPower: org.freedesktop.DBus.Error.NameHasNoOwner[0m
+[   12.545607] avahi-daemon[1031]: Joining mDNS multicast group on interface ens3.IPv4 with address 10.0.2.15.
+[   12.549360] wireplumber[1140]: [0;1;38:5:185mspa.bluez5: BlueZ system service is not available[0m
+[   12.553015] avahi-daemon[1031]: New relevant interface ens3.IPv4 for mDNS.
+[   12.555475] NetworkManager[1046]: <info>  [1797572747.3106] device (ens3): state change: ip-config -> ip-check (reason 'none', managed-type: 'full')
+[   12.566070] avahi-daemon[1031]: Registering new address record for 10.0.2.15 on ens3.IPv4.
+[   12.569099] NetworkManager[1046]: <info>  [1797572747.3211] device (ens3): state change: ip-check -> secondaries (reason 'none', managed-type: 'full')
+[   12.573326] NetworkManager[1046]: <info>  [1797572747.3212] device (ens3): state change: secondaries -> activated (reason 'none', managed-type: 'full')
+[   12.576818] NetworkManager[1046]: <info>  [1797572747.3214] manager: NetworkManager state is now CONNECTED_SITE
+[   12.580121] NetworkManager[1046]: <info>  [1797572747.3218] device (ens3): Activation: successful, device activated.
+[   12.583316] NetworkManager[1046]: <info>  [1797572747.3223] manager: NetworkManager state is now CONNECTED_GLOBAL
+[   12.589944] NetworkManager[1046]: <info>  [1797572747.3226] manager: startup complete
+[   12.593142] wireplumber[1140]: [0;1;39mwp-device: SPA handle 'api.libcamera.enum.manager' could not be loaded; is it installed?[0m
+[   12.600349] wireplumber[1140]: [0;1;39ms-monitors-libcamera: PipeWire's libcamera SPA plugin is missing or broken. Some camera types may not be supported.[0m
+[   12.605196] systemd[1]: Finished NetworkManager-wait-online.service - Network Manager Wait Online.
+[   12.609336] systemd[1]: Reached target network-online.target - Network is Online.
+[   12.612340] systemd[1]: Starting godensio-first-boot.service - Godensio first boot setup (Flathub, update channel)...
+[   12.615971] systemd[1]: Starting lxc-net.service - LXC network bridge setup...
+[   12.710994] dbus-daemon[1034]: [system] Activating via systemd: service name='org.freedesktop.locale1' unit='dbus-org.freedesktop.locale1.service' requested by ':1.26' (uid=1000 pid=1139 comm="/usr/bin/startplasma-wayland")
+[   12.717752] systemd[1]: Starting systemd-localed.service - Locale Service...
+[   12.748246] NetworkManager[1046]: <info>  [1797572747.5095] manager: (lxcbr0): new Bridge device (/org/freedesktop/NetworkManager/Devices/3)
+[   12.753431] avahi-daemon[1031]: Joining mDNS multicast group on interface lxcbr0.IPv4 with address 10.0.3.1.
+[   12.756816] avahi-daemon[1031]: New relevant interface lxcbr0.IPv4 for mDNS.
+[   12.759273] avahi-daemon[1031]: Registering new address record for 10.0.3.1 on lxcbr0.IPv4.
+[   12.763245] avahi-daemon[1031]: Joining mDNS multicast group on interface lxcbr0.IPv6 with address fc42:5009:ba4b:5ab0::1.
+[   12.766659] avahi-daemon[1031]: New relevant interface lxcbr0.IPv6 for mDNS.
+[   12.769039] avahi-daemon[1031]: Registering new address record for fc42:5009:ba4b:5ab0::1 on lxcbr0.*.
+[   12.771716] NetworkManager[1046]: <info>  [1797572747.5284] device (lxcbr0): state change: unmanaged -> unavailable (reason 'connection-assumed', managed-type: 'external')
+[   12.775517] NetworkManager[1046]: <info>  [1797572747.5287] device (lxcbr0): state change: unavailable -> disconnected (reason 'connection-assumed', managed-type: 'external')
+[   12.779092] NetworkManager[1046]: <info>  [1797572747.5292] device (lxcbr0): Activation: starting connection 'lxcbr0' (2acdf4fa-2ad7-44c8-bd25-5ac9fee1886a)
+[   12.782284] NetworkManager[1046]: <info>  [1797572747.5292] device (lxcbr0): state change: disconnected -> prepare (reason 'none', managed-type: 'external')
+[   12.785969] NetworkManager[1046]: <info>  [1797572747.5293] device (lxcbr0): state change: prepare -> config (reason 'none', managed-type: 'external')
+[   12.789481] NetworkManager[1046]: <info>  [1797572747.5294] device (lxcbr0): state change: config -> ip-config (reason 'none', managed-type: 'external')
+[   12.792924] NetworkManager[1046]: <info>  [1797572747.5295] device (lxcbr0): state change: ip-config -> ip-check (reason 'none', managed-type: 'external')
+[   12.796439] NetworkManager[1046]: <info>  [1797572747.5315] device (lxcbr0): state change: ip-check -> secondaries (reason 'none', managed-type: 'external')
+[   12.799961] NetworkManager[1046]: <info>  [1797572747.5317] device (lxcbr0): state change: secondaries -> activated (reason 'none', managed-type: 'external')
+[   12.803329] NetworkManager[1046]: <info>  [1797572747.5319] device (lxcbr0): Activation: successful, device activated.
+[   12.844400] systemd[1]: Started systemd-localed.service - Locale Service.
+[   12.846411] dbus-daemon[1034]: [system] Successfully activated service 'org.freedesktop.locale1'
+[   12.931776] dnsmasq[1203]: started, version 2.91 cachesize 150
+[   12.933548] dnsmasq[1203]: compile time options: IPv6 GNU-getopt DBus no-UBus i18n IDN2 DHCP DHCPv6 no-Lua TFTP conntrack ipset nftset auth DNSSEC loop-detect inotify dumpfile
+[   12.938251] systemd[1]: Finished lxc-net.service - LXC network bridge setup.
+[   12.940460] dnsmasq-dhcp[1203]: DHCP, IP range 10.0.3.2 -- 10.0.3.254, lease time 1h
+[   12.942922] systemd[1]: Starting lxc.service - LXC Container Initialization and Autoboot Code...
+[   12.945401] dnsmasq-dhcp[1203]: router advertisement on fc42:5009:ba4b:5ab0::
+[   12.947089] dnsmasq-dhcp[1203]: DHCP, sockets bound exclusively to interface lxcbr0
+[   12.948945] dnsmasq[1203]: reading /etc/resolv.conf
+[   12.950138] dnsmasq[1203]: using nameserver 10.0.2.3#53
+[   12.951457] dnsmasq[1203]: read /etc/hosts - 9 names
+[   13.010174] systemd[1]: Finished lxc.service - LXC Container Initialization and Autoboot Code.
+[   13.319571] systemd[1115]: [0;1;39mReload requested from client PID 1139 ('startplasma-way')...[0m
+[   13.322130] systemd[1115]: Reloading...
+[   13.414639] systemd[1115]: Reloading finished in 94 ms.
+[   13.457695] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activating service name='org.kde.KSplash' requested by ':1.11' (uid=1000 pid=1139 comm="/usr/bin/startplasma-wayland")
+[   13.476328] systemd[1115]: Created slice background.slice - User Background Tasks Slice.
+[   13.481010] systemd[1115]: drkonqi-sentry-postman.timer - Submitting pending crash events skipped, unmet condition check ConditionPathExistsGlob=/home/user/.cache/drkonqi/sentry-envelopes/*
+[   13.486002] systemd[1115]: Starting plasma-kglobalaccel.service - KDE Global Shortcuts Server...
+[   13.488734] systemd[1115]: Starting plasma-kwin_wayland.service - KDE Window Manager...
+[   13.491723] systemd[1115]: Started ssh-agent.service - OpenSSH Agent.
+[   13.494193] systemd[1115]: Starting xdg-desktop-portal-rewrite-launchers.service - Rewrite dynamic launcher portal entries...
+[   13.497259] systemd[1115]: Starting kde-baloo.service - Baloo File Indexer Daemon...
+[   13.540344] systemd[1115]: Finished xdg-desktop-portal-rewrite-launchers.service - Rewrite dynamic launcher portal entries.
+[   13.543158] systemd[1115]: Reached target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+[   13.546736] systemd[1115]: Started plasma-kwin_wayland.service - KDE Window Manager.
+[   13.548824] systemd[1115]: Starting plasma-kcminit.service - KDE Config Module Initialization...
+[   13.551286] systemd[1115]: Starting plasma-ksplash.service - Splash screen shown during boot...
+[   13.650182] baloo_file[1236]: Baloo File Indexing has been disabled
+[   13.733014] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Desktop' unit='xdg-desktop-portal.service' requested by ':1.14' (uid=1000 pid=1238 comm="/usr/bin/kcminit_startup")
+[   13.744191] systemd[1115]: Starting xdg-desktop-portal.service - Portal service...
+[   13.746860] systemd[1115]: Started kde-baloo.service - Baloo File Indexer Daemon.
+[   13.751450] systemd[1115]: Started plasma-kglobalaccel.service - KDE Global Shortcuts Server.
+[   13.814938] avahi-daemon[1031]: Leaving mDNS multicast group on interface ens3.IPv6 with address fe80::8635:1cf8:c2dc:75cc.
+[   13.818143] NetworkManager[1046]: <info>  [1797572748.5725] policy: set 'Wired connection 1' (ens3) as default for IPv6 routing and DNS
+[   13.821268] avahi-daemon[1031]: Joining mDNS multicast group on interface ens3.IPv6 with address fec0::8035:7bb0:1b63:8f8f.
+[   13.823788] avahi-daemon[1031]: Registering new address record for fec0::8035:7bb0:1b63:8f8f on ens3.*.
+[   13.826037] avahi-daemon[1031]: Withdrawing address record for fe80::8635:1cf8:c2dc:75cc on ens3.
+[   13.850032] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.PermissionStore' unit='xdg-permission-store.service' requested by ':1.16' (uid=1000 pid=1241 comm="/usr/libexec/xdg-desktop-portal")
+[   13.860462] systemd[1115]: Starting xdg-permission-store.service - sandboxed app permission store...
+[   13.901071] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+[   13.904657] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Documents' unit='xdg-document-portal.service' requested by ':1.16' (uid=1000 pid=1241 comm="/usr/libexec/xdg-desktop-portal")
+[   13.910407] systemd[1115]: Started xdg-permission-store.service - sandboxed app permission store.
+[   13.912906] systemd[1115]: Starting xdg-document-portal.service - flatpak document portal service...
+[   13.923589] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+[   13.926840] systemd[1115]: Started xdg-document-portal.service - flatpak document portal service.
+[   13.932130] dnsmasq-dhcp[1203]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   13.971023] xdg-desktop-por[1241]: [0;1;38:5:185mFailed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files[0m
+[   13.975805] xdg-desktop-por[1241]: [0;1;38:5:185mFailed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files[0m
+[   13.980154] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.desktop.kde' unit='plasma-xdg-desktop-portal-kde.service' requested by ':1.16' (uid=1000 pid=1241 comm="/usr/libexec/xdg-desktop-portal")
+[   13.985147] xdg-desktop-por[1241]: [0;1;38:5:185mFailed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files[0m
+[   14.087053] kwin_wayland_wrapper[1231]: No backend specified, automatically choosing drm
+[   15.438002] flatpak[1167]: [0;1;39msystem: Added remote flathub to https://dl.flathub.org/repo/[0m
+[!p]104[?7h[6n[32766;32766H[6n[   15.848310] systemd[1]: Finished godensio-first-boot.service - Godensio first boot setup (Flathub, update channel).
+[   15.849113] systemd[1]: Reached target multi-user.target - Multi-User System.
+[   15.849382] systemd[1]: Reached target graphical.target - Graphical Interface.
+[   15.849669] systemd[1]: Startup finished in 2.772s (kernel) + 13.073s (userspace) = 15.846s.
+[   15.940945] kwin_wayland_wrapper[1231]: kwin_core: Failed to open drm node: ""
+[   15.941673] kwin_wayland_wrapper[1231]: kwin_scene_opengl: couldn't find dev node for drm device
+[!p]104[?7h[6n[32766;32766H[6n[   16.996373] kcminit_startup[1238]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_fonts.so"
+[   17.004832] ksplashqml[1235]: libEGL warning: egl: failed to create dri2 screen
+[   17.010675] ksplashqml[1235]: libEGL warning: egl: failed to create dri2 screen
+[   17.062442] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Successfully activated service 'org.kde.KSplash'
+[   17.180845] kwin_wayland_wrapper[1320]: Refusing to try glamor on llvmpipe
+[   17.182670] kwin_wayland_wrapper[1320]: XWAYLAND: Disabling GLAMOR support
+[   17.188695] kwin_wayland_wrapper[1320]: EGL setup failed, disabling glamor
+[   17.189530] kwin_wayland_wrapper[1320]: Failed to initialize glamor, falling back to sw
+[   17.275823] kcminit_startup[1238]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_mouse.so"
+[   17.283868] kwin_wayland_wrapper[1348]: The XKEYBOARD keymap compiler (xkbcomp) reports:
+[   17.286450] kwin_wayland_wrapper[1348]: > Warning:          Unsupported maximum keycode 708, clipping.
+[   17.289177] kwin_wayland_wrapper[1348]: >                   X11 cannot support keycodes above 255.
+[   17.291692] kwin_wayland_wrapper[1348]: > Warning:          Could not resolve keysym XF86KbdInputAssistPrevgrou
+[   17.295170] kwin_wayland_wrapper[1348]: > Warning:          Could not resolve keysym XF86KbdInputAssistNextgrou
+[   17.301438] kwin_wayland_wrapper[1348]: Errors from xkbcomp are not fatal to the X server
+[   17.312386] kcminit_startup[1238]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_style.so"
+[   17.388422] kwin_wayland_wrapper[1349]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_fonts.so"
+[   17.392196] kwin_wayland_wrapper[1349]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_style.so"
+
+Godensio OS 
+ ttyS0
+debian login: [   17.615658] systemd[1115]: Started plasma-kcminit.service - KDE Config Module Initialization.
+[   17.618905] systemd[1115]: Starting plasma-kded6.service - KDE Daemon 6...
+[   17.622075] systemd[1115]: Starting plasma-ksmserver.service - KDE Session Management Server...
+[   17.832541] kded6[1363]: libEGL warning: egl: failed to create dri2 screen
+[   17.843945] kded6[1363]: libEGL warning: egl: failed to create dri2 screen
+[   17.984392] systemd[1115]: Started plasma-kded6.service - KDE Daemon 6.
+[   17.986770] systemd[1115]: Started plasma-ksmserver.service - KDE Session Management Server.
+[   17.996354] systemd[1115]: Starting plasma-kcminit-phase1.service - KDE Configuration Module Initialization (Phase 1)...
+[   18.001000] systemd[1115]: Starting plasma-plasmashell.service - KDE Plasma Workspace...
+[   18.071959] kcminit_startup[1238]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_touchpad.so"
+[   18.076474] systemd[1115]: Finished plasma-kcminit-phase1.service - KDE Configuration Module Initialization (Phase 1).
+[   18.152395] kded6[1363]: org.kde.colorcorrectlocationupdater: Geolocator stopped
+[   18.180386] dbus-daemon[1034]: [system] Activating via systemd: service name='org.freedesktop.UPower' unit='upower.service' requested by ':1.30' (uid=1000 pid=1363 comm="/usr/bin/kded6")
+[   18.183588] systemd[1]: Starting upower.service - Daemon for power management...
+[   18.295651] dbus-daemon[1034]: [system] Successfully activated service 'org.freedesktop.UPower'
+[   18.296596] systemd[1]: Started upower.service - Daemon for power management.
+[   18.310760] plasmashell[1389]: libEGL warning: egl: failed to create dri2 screen
+[   18.321309] plasmashell[1389]: libEGL warning: egl: failed to create dri2 screen
+[   18.336116] kded6[1363]: System timezone has been changed, new timezone is "Etc/UTC"
+[   18.409415] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activating via systemd: service name='org.kde.ActivityManager' unit='plasma-kactivitymanagerd.service' requested by ':1.24' (uid=1000 pid=1389 comm="/usr/bin/plasmashell --no-respawn")
+[   18.421611] systemd[1115]: Starting plasma-kactivitymanagerd.service - KActivityManager Activity manager Service...
+[   18.429478] NetworkManager[1046]: <info>  [1797572753.1907] agent-manager: agent[a3f9da23d752096f,:1.30/org.kde.plasma.networkmanagement/1000]: agent registered
+[   18.447802] kded6[1363]: QDBusObjectPath: invalid path "/modules/oom-notifier"
+[   18.448685] kded6[1363]: kf.dbusaddons: The kded module name "oom-notifier" is invalid!
+[   18.492255] systemd[1115]: Started plasma-plasmashell.service - KDE Plasma Workspace.
+[   18.493859] systemd[1115]: Reached target plasma-core.target - KDE Plasma Workspace Core.
+[   18.510152] systemd[1115]: Started drkonqi-coredump-pickup.service - Consume pending crashes using DrKonqi.
+[   18.517541] systemd[1115]: Started plasma-gmenudbusmenuproxy.service - Proxies GTK DBus menus to a Plasma readable format.
+[   18.519844] systemd[1115]: Started plasma-kaccess.service - KAccess.
+[   18.522834] kded6[1363]: QDBusObjectPath: invalid path "/modules/plasma-session-shortcuts"
+[   18.523706] kded6[1363]: kf.dbusaddons: The kded module name "plasma-session-shortcuts" is invalid!
+[   18.524700] systemd[1115]: Starting plasma-polkit-agent.service - KDE PolicyKit Authentication Agent...
+[   18.525918] systemd[1115]: Starting plasma-powerdevil.service - Powerdevil...
+[   18.536292] systemd[1115]: Starting plasma-xdg-desktop-portal-kde.service - Xdg Desktop Portal For KDE...
+[   18.540199] systemd[1115]: Started plasma-xembedsniproxy.service - Handle legacy xembed system tray icons.
+[   18.580569] kded6[1363]: org.kde.plasma.printmanager.kded: unable to register service to dbus
+[   18.613000] kactivitymanagerd[1412]: kf.windowsystem: virtual void KX11Extras::connectNotify(const QMetaMethod&) may only be used on X11
+[   18.613907] kactivitymanagerd[1412]: kf.windowsystem: virtual void KX11Extras::connectNotify(const QMetaMethod&) may only be used on X11
+[   18.649223] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Successfully activated service 'org.kde.ActivityManager'
+[   18.650487] systemd[1115]: Started plasma-kactivitymanagerd.service - KActivityManager Activity manager Service.
+[   18.658002] kaccess[1421]: Xlib XKB extension major= 1  minor= 0
+[   18.670487] kded6[1428]: kf.config.kconf_update: /usr/share/kconf_update/ark.upd defined Version=5 but Version=6 was expected
+[   18.673406] kded6[1428]: kf.config.kconf_update: /usr/share/kconf_update/dolphin_directorysizemode.upd defined Version=5 but Version=6 was expected
+[   18.872232] xdg-desktop-portal-kde[1424]: libEGL warning: egl: failed to create dri2 screen
+[   18.880877] xdg-desktop-portal-kde[1424]: libEGL warning: egl: failed to create dri2 screen
+[   18.912435] org_kde_powerdevil[1423]: [0;1;39mStarting libddcutil. library built Apr  7 2025 at 18:32:39. stdout_stderr_redirected=true[0m
+[   18.967551] polkit-kde-authentication-agent-1[1422]: libEGL warning: egl: failed to create dri2 screen
+[   18.990484] polkit-kde-authentication-agent-1[1422]: libEGL warning: egl: failed to create dri2 screen
+[   18.997535] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'
+[   18.998412] systemd[1115]: Started plasma-xdg-desktop-portal-kde.service - Xdg Desktop Portal For KDE.
+[   19.096978] polkit-kde-authentication-agent-1[1422]: New PolkitAgentListener  0x5578db86db70
+[   19.097910] polkit-kde-authentication-agent-1[1422]: Adding new listener  PolkitQt1::Agent::Listener(0x5578db847340) for  0x5578db86db70
+[   19.098189] polkit-kde-authentication-agent-1[1422]: Listener online
+[   19.098502] systemd[1115]: Started plasma-polkit-agent.service - KDE PolicyKit Authentication Agent.
+[   19.109050] polkitd[1055]: [0;1;39mRegistered Authentication Agent for unix-session:1 (system bus name :1.37 [/usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1], object path /org/kde/PolicyKit1/AuthenticationAgent, locale C.UTF-8)[0m
+[   19.112677] polkit-kde-authentication-agent-1[1422]: Authentication agent result: true
+[   19.115124] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+[   19.115945] systemd[1115]: Started xdg-desktop-portal.service - Portal service.
+[   19.159248] plasmashell[1389]: kf.plasma.quick: Applet preload policy set to 1
+[   19.173114] org_kde_powerdevil[1423]: [0;1;39mInitializing libddcutil.  ddcutil version: 2.2.0-dev, shared library: /usr/lib/x86_64-linux-gnu/libddcutil.so.5.2.0[0m
+[   19.177165] org_kde_powerdevil[1423]: [0;1;39m[  1423] Options passed from client:[0m
+[   19.183441] org_kde_powerdevil[1423]: [0;1;39m[  1423] Applying combined libddcutil options:[0m
+[   19.194099] org_kde_powerdevil[1423]: [0;1;39mLibrary initialization complete.[0m
+[   19.196336] org_kde_powerdevil[1423]: [0;1;39m[  1423] Watching for display connection changes, resolved watch mode = Watch_Mode_Xevent, poll loop interval = 100 millisec[0m
+[   19.197180] plasmashell[1389]: file:///usr/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/main.qml:178:25: QML FolderViewDropArea (parent or ancestor of QQuickLayoutAttached): Binding loop detected for property "minimumWidth":
+[   19.197489] plasmashell[1389]: file:///usr/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/main.qml:201:9
+[   19.197798] org_kde_powerdevil[1423]: [0;1;39m[  1423]                                          extra_stabilization_millisec: 0,  stabilization_poll_millisec: 100[0m
+[   19.198514] org_kde_powerdevil[1423]: [0;1;39m[  1423] libddcutil recheck thread (nil) started[0m
+[   19.198817] org_kde_powerdevil[1423]: [0;1;39m[  1423] libddcutil watch thread 0x5616b5be6320 started[0m
+[   19.204558] dbus-daemon[1034]: [system] Activating service name='org.kde.powerdevil.discretegpuhelper' requested by ':1.32' (uid=1000 pid=1423 comm="/usr/lib/x86_64-linux-gnu/libexec/org_kde_powerdev") (using servicehelper)
+[   19.240433] org.kde.powerdevil.discretegpuhelper[1519]: [0;1;38:5:185mDetected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.[0m
+[   19.264195] dbus-daemon[1034]: [system] Successfully activated service 'org.kde.powerdevil.discretegpuhelper'
+[   19.266755] dbus-daemon[1034]: [system] Activating service name='org.kde.powerdevil.chargethresholdhelper' requested by ':1.32' (uid=1000 pid=1423 comm="/usr/lib/x86_64-linux-gnu/libexec/org_kde_powerdev") (using servicehelper)
+[   19.274049] kaccess[1421]: X server XKB extension major= 1  minor= 0
+[   19.298743] org.kde.powerdevil.chargethresholdhelper[1525]: [0;1;38:5:185mDetected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.[0m
+[   19.311567] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activating via systemd: service name='ca.desrt.dconf' unit='dconf.service' requested by ':1.35' (uid=1000 pid=1527 comm="/usr/bin/gsettings set org.gnome.desktop.a11y.appl")
+[   19.318436] systemd[1115]: Starting dconf.service - User preferences database...
+[   19.322666] dbus-daemon[1034]: [system] Successfully activated service 'org.kde.powerdevil.chargethresholdhelper'
+[   19.353340] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+[   19.354497] systemd[1115]: Started dconf.service - User preferences database.
+[   19.385653] dbus-daemon[1034]: [system] Activating service name='org.kde.powerdevil.backlighthelper' requested by ':1.32' (uid=1000 pid=1423 comm="/usr/lib/x86_64-linux-gnu/libexec/org_kde_powerdev") (using servicehelper)
+[   19.400306] org_kde_powerdevil[1423]: [0;1;39m[  1507] (dw_recheck_displays_func) Recheck interval: Slept for 200 millisec[0m
+[   19.410209] org.kde.powerdevil.backlighthelper[1543]: [0;1;38:5:185morg.kde.powerdevil: no kernel backlight interface found[0m
+[   19.411110] org.kde.powerdevil.backlighthelper[1543]: [0;1;38:5:185mDetected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.[0m
+[   19.438028] dbus-daemon[1034]: [system] Successfully activated service 'org.kde.powerdevil.backlighthelper'
+[   19.477874] org_kde_powerdevil[1423]: org.kde.powerdevil: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+[   19.479005] org_kde_powerdevil[1423]: org.kde.powerdevil: org.kde.powerdevil.backlighthelper.brightness failed
+[   19.667535] plasmashell[1389]: Toolbox not loading, toolbox package is either invalid or disabled.
+[   19.758669] systemd[1115]: Started plasma-powerdevil.service - Powerdevil.
+[   19.760076] systemd[1115]: Reached target plasma-workspace.target - KDE Plasma Workspace.
+[   19.760381] systemd[1115]: Reached target graphical-session.target - Current graphical user session.
+[   19.760719] systemd[1115]: Reached target plasma-workspace-wayland.target.
+[   19.769353] systemd[1115]: Starting app-calamares\x2ddesktop\x2dicon@autostart.service - Add Calamares Desktop Icon...
+[   19.777086] systemd[1115]: Starting app-org.kde.discover.notifier@autostart.service - Discover...
+[   19.785085] systemd[1115]: Starting app-org.kde.kclockd\x2dautostart@autostart.service - Clock...
+[   19.815868] systemd[1115]: Starting app-org.kde.kdeconnect.daemon@autostart.service - KDE Connect...
+[   19.825338] systemd[1115]: Starting app-org.kde.plasma\x2dfallback\x2dsession\x2drestore@autostart.service - Plasma Session Restore...
+[   19.828683] systemd[1115]: Starting plasma-ksplash-ready.service - KSplash "ready" Stage...
+[   19.829737] org_kde_powerdevil[1423]: org.kde.powerdevil: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+[   19.832335] systemd[1115]: Starting plasma-restoresession.service - KDE Session Restoration...
+[   19.832971] systemd[1115]: Started app-org.kde.kclockd\x2dautostart@autostart.service - Clock.
+[   19.859692] systemd[1115]: Started app-org.kde.kdeconnect.daemon@autostart.service - KDE Connect.
+[   19.884521] systemd[1115]: Started app-org.kde.discover.notifier@autostart.service - Discover.
+[   19.888845] systemd[1115]: Started app-calamares\x2ddesktop\x2dicon@autostart.service - Add Calamares Desktop Icon.
+[   19.897390] add-calamares-desktop-icon[1587]: /usr/bin/add-calamares-desktop-icon: 7: xdg-user-dir: not found
+[   19.902256] add-calamares-desktop-icon[1589]: mkdir: missing operand
+[   19.903149] add-calamares-desktop-icon[1589]: Try 'mkdir --help' for more information.
+[   19.924227] add-calamares-desktop-icon[1590]: cp: missing destination file operand after '/usr/share/applications/calamares-install-debian.desktop'
+[   19.925086] add-calamares-desktop-icon[1590]: Try 'cp --help' for more information.
+[   19.934374] add-calamares-desktop-icon[1591]: chmod: cannot access '/calamares-install-debian.desktop': No such file or directory
+[   19.936061] systemd[1115]: Finished plasma-ksplash-ready.service - KSplash "ready" Stage.
+[   19.944158] systemd[1115]: Started app-org.kde.plasma\x2dfallback\x2dsession\x2drestore@autostart.service - Plasma Session Restore.
+[   19.948073] systemd[1115]: Reached target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+[   19.955326] systemd[1115]: Finished plasma-restoresession.service - KDE Session Restoration.
+[   19.968336] add-calamares-desktop-icon[1593]: ionice: invalid option -- 'C'
+[   19.969102] add-calamares-desktop-icon[1593]: Try 'ionice --help' for more information.
+[   19.969670] add-calamares-desktop-icon[1584]: /usr/bin/add-calamares-desktop-icon: 43: Syntax error: word unexpected (expecting "do")
+[   19.969924] systemd[1115]: [0;1;39mapp-calamares\x2ddesktop\x2dicon@autostart.service: Main process exited, code=exited, status=2/INVALIDARGUMENT[0m
+[   19.970304] systemd[1115]: [0;1;38:5:185mapp-calamares\x2ddesktop\x2dicon@autostart.service: Failed with result 'exit-code'.[0m
+[   20.181032] kclockd[1566]: libEGL warning: egl: failed to create dri2 screen
+[   20.182423] DiscoverNotifier[1582]: libEGL warning: egl: failed to create dri2 screen
+[   20.200111] DiscoverNotifier[1582]: libEGL warning: egl: failed to create dri2 screen
+[   20.201047] kclockd[1566]: libEGL warning: egl: failed to create dri2 screen
+[   20.347075] kdeconnectd[1575]: libEGL warning: egl: failed to create dri2 screen
+[   20.351565] plasma-fallback-session-restore[1586]: libEGL warning: egl: failed to create dri2 screen
+[   20.361440] kclockd[1566]: Starting kclockd 25.04.3
+[   20.369008] plasma-fallback-session-restore[1586]: libEGL warning: egl: failed to create dri2 screen
+[   20.372238] kclockd[1566]: PowerDevil found, using it for time tracking.
+[   20.373105] kclockd[1566]: Registered on DBus: true
+[   20.373888] kdeconnectd[1575]: libEGL warning: egl: failed to create dri2 screen
+[   20.400417] dbus-daemon[1034]: [system] Activating via systemd: service name='org.freedesktop.PackageKit' unit='packagekit.service' requested by ':1.47' (uid=1000 pid=1582 comm="/usr/lib/x86_64-linux-gnu/libexec/DiscoverNotifier")
+[   20.407741] systemd[1]: Starting packagekit.service - PackageKit Daemon...
+[   20.558265] dbus-daemon[1034]: [system] Successfully activated service 'org.freedesktop.PackageKit'
+[   20.559332] systemd[1]: Started packagekit.service - PackageKit Daemon.
+[   20.717246] dbus-daemon[1034]: [system] Activating via systemd: service name='org.bluez' unit='dbus-org.bluez.service' requested by ':1.49' (uid=1000 pid=1575 comm="/usr/bin/kdeconnectd")
+[   20.727349] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[   21.377108] systemd[1]: NetworkManager-dispatcher.service: Deactivated successfully.
+[   21.382848] kded6[1363]: qt.dbus.integration: QDBusConnection: name 'org.freedesktop.UPower' had owner '' but we thought it was ':1.31'
+[   21.447542] kded6[1363]: kf.modemmanagerqt: Failed enumerating MM objects: "org.freedesktop.DBus.Error.ServiceUnknown"
+[   21.451625] kded6[1363]:  "The name org.freedesktop.ModemManager1 was not provided by any .service files"
+[   21.455694] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activating via systemd: service name='org.bluez.obex' unit='obex.service' requested by ':1.21' (uid=1000 pid=1363 comm="/usr/bin/kded6")
+[   21.466670] systemd[1115]: Starting obex.service - Bluetooth OBEX service...
+[   21.474650] kded6[1363]: org.kde.pulseaudio: No object for name "auto_null.monitor"
+[   21.632731] obexd[1695]: OBEX daemon 5.82
+[   21.634245] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Successfully activated service 'org.bluez.obex'
+[   21.655272] systemd[1115]: Started obex.service - Bluetooth OBEX service.
+[   21.668245] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activating via systemd: service name='org.gnome.evolution.dataserver.Sources5' unit='evolution-source-registry.service' requested by ':1.49' (uid=1000 pid=1695 comm="/usr/libexec/bluetooth/obexd")
+[   21.676319] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activation via systemd failed for unit 'evolution-source-registry.service': Unit evolution-source-registry.service not found.
+[   21.682153] obexd[1695]: [0;1;31mUnable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.[0m
+[   21.691149] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activating via systemd: service name='org.gnome.evolution.dataserver.Sources5' unit='evolution-source-registry.service' requested by ':1.49' (uid=1000 pid=1695 comm="/usr/libexec/bluetooth/obexd")
+[   21.698056] dbus-daemon[1136]: [session uid=1000 pid=1136 pidfd=5] Activation via systemd failed for unit 'evolution-source-registry.service': Unit evolution-source-registry.service not found.
+[   21.703325] obexd[1695]: [0;1;31mUnable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.[0m
+[   21.932551] dnsmasq-dhcp[1203]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   22.054370] plasmashell[1389]: kde.plasmashell: Activity added twice "84fe1db7-588d-4ad7-a19d-fa068b71d399"
+[   23.287288] plasmashell[1389]: org.kde.pulseaudio: No object for name "auto_null.monitor"
+[   23.459930] systemd[1115]: Finished plasma-ksplash.service - Splash screen shown during boot.
+[   23.460980] systemd[1115]: plasma-ksplash.service: Consumed 3.375s CPU time, 124M memory peak.
+[   29.932800] dnsmasq-dhcp[1203]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   37.933119] dnsmasq-dhcp[1203]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   41.160084] systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+[   42.879561] systemd[1]: systemd-localed.service: Deactivated successfully.
+[   43.607478] kded6[1363]: Registering ":1.51/StatusNotifierItem" to system tray
+[   45.718898] dbus-daemon[1034]: [0;1;39m[system] Failed to activate service 'org.bluez': timed out (service_start_timeout=25000ms)[0m
+[   45.720218] kded6[1363]: kf.bluezqt: PendingCall Error: "Failed to activate service 'org.bluez': timed out (service_start_timeout=25000ms)"
+[   45.720859] kdeconnectd[1575]: 2026-12-18T05:46:20 default: Cannot find a compatible running Bluez. Please check the Bluez installation. QtBluetooth requires at least BlueZ version 5.
+[   45.731050] dbus-daemon[1034]: [system] Activating via systemd: service name='org.bluez' unit='dbus-org.bluez.service' requested by ':1.49' (uid=1000 pid=1575 comm="/usr/bin/kdeconnectd")
+[   45.732466] systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+[   46.002270] plasmashell[1389]: kdeconnect.interfaces: error while refreshing device list "Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken."
+[   46.003083] plasmashell[1389]: kdeconnect.interfaces: error while refreshing device list "Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken."
+[   46.003319] plasmashell[1389]: kdeconnect.interfaces: error while refreshing device list "Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken."
+[   46.003617] plasmashell[1389]: kdeconnect.interfaces: error while refreshing device list "Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken."
+[   49.933251] dnsmasq-dhcp[1203]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   55.933583] dnsmasq-dhcp[1203]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
+[   70.752228] dbus-daemon[1034]: [0;1;39m[system] Failed to activate service 'org.bluez': timed out (service_start_timeout=25000ms)[0m
+[   70.753511] kdeconnectd[1575]: 2026-12-18T05:46:45 kdeconnect.core: No local bluetooth adapter found
+[   72.933881] dnsmasq-dhcp[1203]: RTR-ADVERT(lxcbr0) fc42:5009:ba4b:5ab0::
