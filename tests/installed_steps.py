@@ -12,3 +12,14 @@ for t in (10, 25, 45): time.sleep(t - (0 if t == 10 else 0)); shot(f'starting-{t
 time.sleep(60); shot('sign-in')
 vm.type('godensio1'); vm.keys('ret'); time.sleep(45); shot('desktop')
 vm.keys('meta_l'); time.sleep(4); shot('start-open')
+# Start from its taskbar button, then open Office Desk by typing its name
+vm.click(35, 768); time.sleep(4); shot('start-clicked')
+vm.type('office'); time.sleep(3); shot('start-search'); vm.keys('ret'); time.sleep(30); shot('office-desk')
+vm.keys('alt', 'f4'); time.sleep(3)
+# Firefox from the taskbar, then a video (H.264 MP4) to check playback
+vm.click(141, 768); time.sleep(25); shot('firefox')
+vm.keys('ctrl', 'l'); time.sleep(1)
+for ch in 'https://www.w3schools.com/html/mov_bbb.mp4':
+    m = {':': ('shift', 'semicolon'), '/': ('slash',), '.': ('dot',), '_': ('shift', 'minus')}
+    vm.keys(*m[ch]) if ch in m else vm.keys(ch)
+vm.keys('ret'); time.sleep(12); shot('video-3s'); time.sleep(4); shot('video-7s')
