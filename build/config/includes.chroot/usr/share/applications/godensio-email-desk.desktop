@@ -2,7 +2,7 @@
 Type=Application
 Name=Email Desk
 Comment=All your email accounts in one place
-Exec=chromium --app=file:///opt/godensio/desk/email/index.html --class=godensio-email-desk
+Exec=godensio-desk email/index.html godensio-email-desk
 Icon=godensio-email-desk
 StartupWMClass=godensio-email-desk
 Categories=Office;Godensio;

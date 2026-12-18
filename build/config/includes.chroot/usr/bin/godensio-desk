@@ -1,0 +1,10 @@
+#!/bin/sh
+# Opens a Godensio desk. Like the "Start Godensio" starters on Mac and Windows, the desks run from a small
+# web server on this computer only (127.0.0.1), so the audio engine, stem splitting, OCR and video export work offline.
+# usage: godensio-desk <page, e.g. office/index.html> <window class>
+PORT=48530; ROOT=/opt/godensio/desk
+if ! curl -fs -o /dev/null "http://127.0.0.1:$PORT/index.html"; then
+  setsid python3 -m http.server $PORT --bind 127.0.0.1 --directory "$ROOT" >/dev/null 2>&1 < /dev/null &
+  for i in 1 2 3 4 5 6 7 8 9 10; do curl -fs -o /dev/null "http://127.0.0.1:$PORT/index.html" && break; sleep 0.3; done
+fi
+exec chromium --app="http://127.0.0.1:$PORT/${1:-index.html}" --class="${2:-godensio-desk}"

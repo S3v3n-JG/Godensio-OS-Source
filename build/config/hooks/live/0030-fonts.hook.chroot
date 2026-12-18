@@ -1,10 +1,29 @@
 #!/bin/sh
-# Archivo (SIL Open Font License), the Godensio typeface
+# Archivo (SIL Open Font License), the Godensio typeface.
+# The download is one variable font; some apps then draw every weight as heavy black text.
+# Make normal fixed weights from it (Regular 400 to ExtraBold 800) so text uses the right, lighter weight.
 set -e
 d=/usr/share/fonts/truetype/archivo
 install -d "$d"
 base=https://github.com/google/fonts/raw/main/ofl/archivo
-curl -fsSL "$base/Archivo%5Bwdth,wght%5D.ttf" -o "$d/Archivo[wdth,wght].ttf"
-curl -fsSL "$base/Archivo-Italic%5Bwdth,wght%5D.ttf" -o "$d/Archivo-Italic[wdth,wght].ttf"
+curl -fsSL "$base/Archivo%5Bwdth,wght%5D.ttf" -o /tmp/Archivo-VF.ttf
+curl -fsSL "$base/Archivo-Italic%5Bwdth,wght%5D.ttf" -o /tmp/Archivo-Italic-VF.ttf
 curl -fsSL "$base/OFL.txt" -o "$d/OFL.txt"
+apt-get install -y --no-install-recommends python3-fonttools >/dev/null
+python3 - <<'PY'
+from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
+d = "/usr/share/fonts/truetype/archivo"
+weights = {400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold"}
+for src, italic in (("/tmp/Archivo-VF.ttf", False), ("/tmp/Archivo-Italic-VF.ttf", True)):
+    for w, name in weights.items():
+        f = instancer.instantiateVariableFont(TTFont(src), {"wght": w, "wdth": 100}, updateFontNames=True)
+        style = (name + "Italic") if italic else name
+        if italic and name == "Regular": style = "Italic"
+        f.save(f"{d}/Archivo-{style}.ttf")
+        print("made Archivo", style)
+PY
+apt-get purge -y python3-fonttools >/dev/null || true
+rm -f /tmp/Archivo-VF.ttf /tmp/Archivo-Italic-VF.ttf
 fc-cache -f
+fc-list | grep -i archivo | head -3

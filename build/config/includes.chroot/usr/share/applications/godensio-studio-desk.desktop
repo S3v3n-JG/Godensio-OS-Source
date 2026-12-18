@@ -2,7 +2,7 @@
 Type=Application
 Name=Studio Desk
 Comment=Record, make beats, chords and lyrics
-Exec=chromium --app=file:///opt/godensio/desk/studio/index.html --class=godensio-studio-desk
+Exec=godensio-desk studio/index.html godensio-studio-desk
 Icon=godensio-studio-desk
 StartupWMClass=godensio-studio-desk
 Categories=Office;Godensio;

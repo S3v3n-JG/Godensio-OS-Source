@@ -2,7 +2,7 @@
 Type=Application
 Name=Song Mastering Desk
 Comment=Mix and master songs
-Exec=chromium --app=file:///opt/godensio/desk/mastering/index.html --class=godensio-song-mastering-desk
+Exec=godensio-desk mastering/index.html godensio-song-mastering-desk
 Icon=godensio-song-mastering-desk
 StartupWMClass=godensio-song-mastering-desk
 Categories=Office;Godensio;

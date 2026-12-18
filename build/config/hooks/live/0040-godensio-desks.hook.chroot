@@ -12,7 +12,7 @@ if [ -n "$url" ] && curl -fsSL "$url" -o /tmp/desk.zip; then
   echo "Godensio Desk web build installed from $url"
 else
   echo "W: could not download Godensio Desk; desks will open online instead"
-  sed -i "s#file:///opt/godensio/desk/index.html#$P/#" /usr/share/applications/godensio-*desk*.desktop
+  sed -i -E "s#^Exec=godensio-desk ([^ ]*) ([^ ]*)#Exec=chromium --app=$P/ --class=\\2#" /usr/share/applications/godensio-*desk*.desktop
 fi
 # Teacher Desk and Mix Desk run from GitHub Pages; keep an offline copy of their start page
 for app in teacher mixdesk; do

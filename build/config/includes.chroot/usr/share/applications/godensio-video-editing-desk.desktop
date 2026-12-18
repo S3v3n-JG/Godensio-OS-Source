@@ -2,7 +2,7 @@
 Type=Application
 Name=Video Editing Desk
 Comment=Edit, add effects and color-grade video
-Exec=chromium --app=file:///opt/godensio/desk/video/index.html --class=godensio-video-editing-desk
+Exec=godensio-desk video/index.html godensio-video-editing-desk
 Icon=godensio-video-editing-desk
 StartupWMClass=godensio-video-editing-desk
 Categories=Office;Godensio;
