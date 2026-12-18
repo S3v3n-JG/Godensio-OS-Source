@@ -1,0 +1,24 @@
+name: Share test ISOs (private draft)
+on:
+  workflow_dispatch:
+    inputs:
+      run_ids: { description: "Build runs, space separated", required: true, type: string }
+      name: { description: "Draft name", required: true, type: string }
+permissions:
+  actions: read
+jobs:
+  share:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the ISOs
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p iso
+          for r in ${{ inputs.run_ids }}; do gh run download "$r" --repo "${{ github.repository }}" --dir "dl-$r"; done
+          find dl-* -name '*.iso' -exec mv {} iso/ \;
+          cd iso && for f in *.iso; do sha256sum "$f" > "$f.sha256"; done; ls -l
+      - name: Private draft release (only the repository owner can see it)
+        env: { GH_TOKEN: "${{ secrets.GODENSIO_RELEASES_TOKEN }}" }
+        run: |
+          gh release create "${{ inputs.name }}" iso/* --repo S3v3n-JG/Godensio-Desk-Releases --draft \
+            --title "Godensio OS test build (${{ inputs.name }})" --notes "Test build for checking before release. Not published."
