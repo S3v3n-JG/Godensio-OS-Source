@@ -1,0 +1,4 @@
+[Wallet]
+# No password-keeper setup window: browsers and desks keep their own saved data
+Enabled=false
+First Use=false

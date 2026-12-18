@@ -1,0 +1,2 @@
+# Godensio: Chromium (and every desk) keeps saved data without asking to set up a password keeper
+export CHROMIUM_FLAGS="$CHROMIUM_FLAGS --password-store=basic --no-default-browser-check --no-first-run"

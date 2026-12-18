@@ -14,7 +14,7 @@ vm.type('godensio1'); vm.keys('ret'); time.sleep(45); shot('desktop')
 vm.keys('meta_l'); time.sleep(4); shot('start-open')
 # Start from its taskbar button, then open Office Desk by typing its name
 vm.click(35, 768); time.sleep(4); shot('start-clicked')
-vm.click(140, 220); time.sleep(30); shot('office-tile'); vm.keys('alt', 'f4'); time.sleep(3)
+vm.click(140, 220); time.sleep(40); shot('office-tile'); vm.keys('alt', 'f4'); time.sleep(3)
 vm.click(35, 768); time.sleep(4)
 vm.type('office'); time.sleep(3); shot('start-search'); vm.keys('ret'); time.sleep(30); shot('office-desk')
 vm.keys('alt', 'f4'); time.sleep(3)
