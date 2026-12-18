@@ -1,0 +1,15 @@
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh:367:	if [ -n "${LIVE_MEDIA_TIMEOUT}" ]
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-368-	then
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh:369:		if [ "${timeout}" -lt "${LIVE_MEDIA_TIMEOUT}" ]
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-370-		then
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-371-			return 1
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-372-		fi
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-373-	fi
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-374-
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-375-	# first look at the one specified in the command line
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-376-	case "${LIVE_MEDIA}" in
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-377-		removable-usb)
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-378-			for sysblock in $(removable_usb_dev "sys")
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-379-			do
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-380-				for dev in $(subdevices "${sysblock}")
+/tmp/ir/main/lib/live/boot/9990-misc-helpers.sh-381-				do

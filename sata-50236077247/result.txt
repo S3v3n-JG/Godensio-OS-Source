@@ -12,33 +12,7 @@ usb-storage.ko.xz
 virtio_blk.ko.xz
 virtio_scsi.ko.xz
 xhci-pci.ko.xz
-[   26.608650] ahci 0000:00:02.0: enabling device (0000 -> 0003)
-[   26.617245] ahci 0000:00:02.0: AHCI vers 0001.0000, 32 command slots, 1.5 Gbps, SATA mode
-[   26.617940] ahci 0000:00:02.0: 6/6 ports implemented (port mask 0x3f)
-[   26.618389] ahci 0000:00:02.0: flags: 64bit ncq only 
-[   26.713428] scsi host0: ahci
-[   26.728225] scsi host1: ahci
-[   26.738253] scsi host2: ahci
-[   26.748517] scsi host3: ahci
-[   26.760513] scsi host4: ahci
-[   26.773254] scsi host5: ahci
-[   26.778114] ata1: SATA max UDMA/133 abar m4096@0x10081000 port 0x10081100 irq 23 lpm-pol 1
-[   26.779188] ata2: SATA max UDMA/133 abar m4096@0x10081000 port 0x10081180 irq 23 lpm-pol 1
-[   26.779632] ata3: SATA max UDMA/133 abar m4096@0x10081000 port 0x10081200 irq 23 lpm-pol 1
-[   26.780046] ata4: SATA max UDMA/133 abar m4096@0x10081000 port 0x10081280 irq 23 lpm-pol 1
-[   26.780402] ata5: SATA max UDMA/133 abar m4096@0x10081000 port 0x10081300 irq 23 lpm-pol 1
-[   26.780828] ata6: SATA max UDMA/133 abar m4096@0x10081000 port 0x10081380 irq 23 lpm-pol 1
-[   27.128697] ata3: SATA link down (SStatus 0 SControl 300)
-[   27.131713] ata4: SATA link down (SStatus 0 SControl 300)
-[   27.132398] ata2: SATA link down (SStatus 0 SControl 300)
-[   27.133395] ata1: SATA link up 1.5 Gbps (SStatus 113 SControl 300)
-[   27.136497] ata1.00: LPM support broken, forcing max_power
-[   27.137224] ata1.00: ATAPI: QEMU DVD-ROM, 2.5+, max UDMA/100
-[   27.137828] ata1.00: applying bridge limits
-[   27.139268] ata6: SATA link down (SStatus 0 SControl 300)
-[   27.140176] ata5: SATA link down (SStatus 0 SControl 300)
-[   27.141033] ata1.00: LPM support broken, forcing max_power
-[   27.141740] ata1.00: configured for UDMA/100
-[   27.577595] sr 0:0:0:0: [sr0] scsi3-mmc drive: 4x/4x cd/rw xa/form2 tray
-[0;21;39mahci 0000:00:02.0: version 3.0[0m
-[0;21;39mahci 0000:00:02.0: enabling device (0000 -> 0003)[0m
+== scsi-plain: login:
+== scsi-timeout: Unable to find a medium containing a live file system
+== sata-plain: login:
+== sata-timeout: Unable to find a medium containing a live file system
