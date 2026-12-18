@@ -74,3 +74,19 @@ gstreamer1.0-plugins-bad
 gstreamer1.0-plugins-ugly
 gstreamer1.0-pipewire
 kde-cli-tools
+
+# Installer: tools it uses to prepare the disk and install the start-up loader
+dosfstools
+mtools
+e2fsprogs
+os-prober
+cryptsetup
+#if ARCHITECTURES amd64
+grub-efi-amd64-bin
+grub-pc-bin
+efibootmgr
+#endif
+#if ARCHITECTURES arm64
+grub-efi-arm64-bin
+efibootmgr
+#endif
