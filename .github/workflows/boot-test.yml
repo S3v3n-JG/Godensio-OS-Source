@@ -24,7 +24,9 @@ jobs:
         include:
           - { arch: amd64, firmware: uefi }
           - { arch: amd64, firmware: bios }
+          - { arch: amd64, firmware: vmware }
           - { arch: arm64, firmware: uefi }
+          - { arch: arm64, firmware: sata }
     steps:
       - name: Get the ISO
         uses: actions/download-artifact@v4
@@ -52,13 +54,16 @@ jobs:
             cp /usr/share/AAVMF/AAVMF_VARS.fd /tmp/vars.fd 2>/dev/null || truncate -s 64M /tmp/vars.fd
             qemu-system-aarch64 -M virt $ACC -m 6144 -smp 4 \
               -drive if=pflash,format=raw,readonly=on,file=/usr/share/AAVMF/AAVMF_CODE.fd -drive if=pflash,format=raw,file=/tmp/vars.fd \
-              -device virtio-scsi-pci -drive if=none,id=cd,media=cdrom,file="$ISO" -device scsi-cd,drive=cd \
+              $( [ "${{ matrix.firmware }}" = sata ] && echo "-device ich9-ahci,id=sata -drive if=none,id=cd,media=cdrom,file=$ISO -device ide-cd,drive=cd,bus=sata.0" || echo "-device virtio-scsi-pci -drive if=none,id=cd,media=cdrom,file=$ISO -device scsi-cd,drive=cd" ) \
               -device virtio-gpu-pci -device qemu-xhci -device usb-kbd -device usb-tablet \
               -display none -monitor unix:/tmp/mon,server,nowait -serial file:shots/serial-arm64.log -daemonize
           else
-            FW=""; [ "${{ matrix.firmware }}" = "uefi" ] && FW="-bios /usr/share/ovmf/OVMF.fd"
-            qemu-system-x86_64 -enable-kvm -m 6144 -smp 4 -cpu host $FW -cdrom "$ISO" -boot d \
-              -vga virtio -display none -monitor unix:/tmp/mon,server,nowait -serial file:shots/serial-${{ matrix.firmware }}.log -daemonize
+            FW=""; [ "${{ matrix.firmware }}" != "bios" ] && FW="-bios /usr/share/ovmf/OVMF.fd"
+            # "vmware": like VMware and VirtualBox, a SATA CD drive and VMware-style graphics
+            if [ "${{ matrix.firmware }}" = vmware ]; then DEV="-M q35 -device ich9-ahci,id=sata -drive if=none,id=cd,media=cdrom,file=$ISO -device ide-cd,drive=cd,bus=sata.0,bootindex=0 -vga vmware"
+            else DEV="-cdrom $ISO -boot d -vga virtio"; fi
+            qemu-system-x86_64 -enable-kvm -m 6144 -smp 4 -cpu host $FW $DEV \
+              -display none -monitor unix:/tmp/mon,server,nowait -serial file:shots/serial-${{ matrix.firmware }}.log -daemonize
           fi
           mkdir -p shots
           mon() { echo "$1" | socat - UNIX-CONNECT:/tmp/mon >/dev/null; }
