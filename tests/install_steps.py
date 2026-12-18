@@ -10,7 +10,7 @@ def shot(name):
     vm.shot(p + '.ppm'); subprocess.run(['convert', p + '.ppm', p + '.png']); os.remove(p + '.ppm')
 def nxt(name, wait=4): vm.keys('alt', 'n'); time.sleep(wait); shot(name)
 stage = os.environ.get('STAGE', 'explore')
-time.sleep(150); shot('setup-open')
+time.sleep(12); shot('boot-menu'); vm.keys('ret'); time.sleep(150); shot('setup-open')
 nxt('location'); nxt('keyboard'); nxt('partitions', 6)
 # Erase disk: the option is chosen by clicking it (coordinates from the screenshots)
 ex, ey = map(int, os.environ.get('ERASE_AT', '0,0').split(','))
