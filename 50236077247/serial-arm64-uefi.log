@@ -1,0 +1,24 @@
+UEFI firmware (version 2024.02-2ubuntu0.10 built at 15:40:28 on Sep 23 2026)
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU QEMU CD-ROM " from PciRoot(0x0)/Pci(0x2,0x0)/Scsi(0x0,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU QEMU CD-ROM " from PciRoot(0x0)/Pci(0x2,0x0)/Scsi(0x0,0x0)
+error: file `/boot/grub/arm64-efi/efi_uga.mod' not found.
+error: file `/boot/grub/arm64-efi/video_bochs.mod' not found.
+error: file `/boot/grub/arm64-efi/video_cirrus.mod' not found.
+[0;21;33msr 0:0:0:0: Power-on or device reset occurred[0m
+
+
+  [1;37mBOOT FAILED![0m
+
+  This Live System image failed to boot.
+
+  Please file a bug against the 'live-boot' package or email the Debian Live
+  mailing list at <debian-live@lists.debian.org>, making sure to note the
+  exact version, name and distribution of the image you were attempting to boot.
+
+  The file [1;37m/boot.log[0m contains some debugging information but booting with the
+  [1;37mdebug[0m command-line parameter will greatly increase its verbosity which is
+  extremely useful when diagnosing issues.
+
+  live-boot will now start a shell. The error message was:
+
+    Unable to find a medium containing a live file system
