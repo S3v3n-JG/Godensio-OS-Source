@@ -1,0 +1,36 @@
+name: ARM SATA CD test
+on:
+  workflow_dispatch:
+    inputs:
+      run_id: { description: "ARM ISO build run", required: true, type: string }
+permissions:
+  contents: write
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: "godensio-os-iso*", merge-multiple: true, path: iso, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - name: Start Godensio's kernel with the ISO on a SATA CD drive (like VMware Fusion)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-arm xorriso initramfs-tools-core zstd >/dev/null
+          ISO=$(ls iso/*arm64*.iso | head -1); mkdir -p out
+          xorriso -osirrox on -indev "$ISO" -extract /live/vmlinuz /tmp/vmlinuz -extract /live/initrd.img /tmp/initrd.img 2>/dev/null
+          echo "== modules in the start-up image:" | tee out/result.txt
+          lsinitramfs /tmp/initrd.img | grep -E "/(ahci|libahci|sr_mod|cdrom|isofs|nvme|virtio_scsi|virtio_blk|usb-storage|uas|xhci-pci|squashfs|overlay)\.ko" | sed 's#.*/##' | sort -u | tee -a out/result.txt
+          ACC="-cpu max"; [ -e /dev/kvm ] && sudo chmod 666 /dev/kvm && ACC="-enable-kvm -cpu host"
+          timeout 600 qemu-system-aarch64 -M virt $ACC -m 4096 -smp 4 -nographic -no-reboot \
+            -kernel /tmp/vmlinuz -initrd /tmp/initrd.img \
+            -append "boot=live components console=ttyAMA0 systemd.unit=multi-user.target" \
+            -device ich9-ahci,id=sata -drive if=none,id=cd,media=cdrom,file="$ISO" -device ide-cd,drive=cd,bus=sata.0 \
+            -serial file:out/serial.log -monitor none -display none < /dev/null &
+          for i in $(seq 1 60); do sleep 10; grep -aqE "login:|BusyBox|Unable to find" out/serial.log && break; done
+          sleep 5; pkill qemu || true
+          grep -aE "Unable to find|medium|BusyBox|login:|ahci|ata[0-9]|sr0|Kernel panic" out/serial.log | head -30 | tee -a out/result.txt
+      - name: Save results
+        if: always()
+        run: |
+          git clone -q --depth 1 --branch boot-screens "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" b
+          mkdir -p b/sata-${{ inputs.run_id }} && cp out/* b/sata-${{ inputs.run_id }}/
+          cd b && git config user.name Godensio && git config user.email godensio@users.noreply.github.com && git add -A && git commit -qm "ARM SATA test" && git push -q
