@@ -1,4 +1,14 @@
 [Default Applications]
+video/mp4=org.kde.haruna.desktop
+video/x-matroska=org.kde.haruna.desktop
+video/webm=org.kde.haruna.desktop
+video/quicktime=org.kde.haruna.desktop
+video/x-msvideo=org.kde.haruna.desktop
+video/mpeg=org.kde.haruna.desktop
+video/x-flv=org.kde.haruna.desktop
+video/3gpp=org.kde.haruna.desktop
+video/ogg=org.kde.haruna.desktop
+video/x-ms-wmv=org.kde.haruna.desktop
 application/vnd.android.package-archive=godensio-install.desktop
 application/x-ms-dos-executable=godensio-install.desktop
 application/x-msdownload=godensio-install.desktop
