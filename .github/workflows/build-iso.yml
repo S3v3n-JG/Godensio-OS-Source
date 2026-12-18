@@ -121,6 +121,11 @@ jobs:
           cp ../branding/boot/bootmenu-splash.svg "$B/splash.svg"
           grep -rlI "Live system" "$B" /usr/lib/live/build/ | xargs -r sed -i 's#Live system#Install Godensio OS#g' || true
           grep -rn "Install Godensio OS" /usr/lib/live/build/ | head -5 || true
+          # ARM: VMware on Apple-chip Macs shows nothing in the boot menu's graphics mode, so ARM uses the plain text boot menu
+          if [ "$GODENSIO_ARCH" = arm64 ]; then
+            grep -rl "gfxterm" /usr/share/live/build/bootloaders/ 2>/dev/null | xargs -r sed -i 's/terminal_output gfxterm/terminal_output console/g' || true
+            grep -rn "terminal_output" /usr/share/live/build/bootloaders/ /usr/lib/live/build/binary_grub* 2>/dev/null | head -8 || true
+          fi
           set -x
           lb clean --purge
           lb config
