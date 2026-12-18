@@ -56,7 +56,7 @@ jobs:
               -drive if=pflash,format=raw,readonly=on,file=/usr/share/AAVMF/AAVMF_CODE.fd -drive if=pflash,format=raw,file=/tmp/vars.fd \
               $( [ "${{ matrix.firmware }}" = sata ] && echo "-device ich9-ahci,id=sata -drive if=none,id=cd,media=cdrom,file=$ISO -device ide-cd,drive=cd,bus=sata.0" || echo "-device virtio-scsi-pci -drive if=none,id=cd,media=cdrom,file=$ISO -device scsi-cd,drive=cd" ) \
               -device virtio-gpu-pci -device qemu-xhci -device usb-kbd -device usb-tablet \
-              -display none -monitor unix:/tmp/mon,server,nowait -serial file:shots/serial-arm64.log -daemonize
+              -display none -monitor unix:/tmp/mon,server,nowait -serial file:shots/serial-arm64-${{ matrix.firmware }}.log -daemonize
           else
             FW=""; [ "${{ matrix.firmware }}" != "bios" ] && FW="-bios /usr/share/ovmf/OVMF.fd"
             # "vmware": like VMware and VirtualBox, a SATA CD drive and VMware-style graphics
