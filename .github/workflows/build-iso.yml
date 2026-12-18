@@ -121,6 +121,7 @@ jobs:
           cp ../branding/boot/bootmenu-splash.svg "$B/splash.svg"
           grep -rlI "Live system" "$B" /usr/lib/live/build/ | xargs -r sed -i 's#Live system#Install Godensio OS#g' || true
           grep -rn "Install Godensio OS" /usr/lib/live/build/ | head -5 || true
+          set -x
           lb clean --purge
           lb config
           lb build
