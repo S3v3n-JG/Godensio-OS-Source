@@ -16,7 +16,7 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-arm xorriso initramfs-tools-core zstd >/dev/null
           ISO=$(ls iso/*arm64*.iso | head -1); mkdir -p out
-          xorriso -osirrox on -indev "$ISO" -extract /live/vmlinuz /tmp/vmlinuz -extract /live/initrd.img /tmp/initrd.img 2>/dev/null
+          xorriso -osirrox on -indev "$ISO" -extract /live/vmlinuz /tmp/vmlinuz -extract /live/initrd.img /tmp/initrd.img 2>&1 | tail -3 || true; ls -l /tmp/vmlinuz /tmp/initrd.img
           echo "== modules in the start-up image:" | tee out/result.txt
           lsinitramfs /tmp/initrd.img | grep -E "/(ahci|libahci|sr_mod|cdrom|isofs|nvme|virtio_scsi|virtio_blk|usb-storage|uas|xhci-pci|squashfs|overlay)\.ko" | sed 's#.*/##' | sort -u | tee -a out/result.txt
           ACC="-cpu max"; [ -e /dev/kvm ] && sudo chmod 666 /dev/kvm && ACC="-enable-kvm -cpu host"
