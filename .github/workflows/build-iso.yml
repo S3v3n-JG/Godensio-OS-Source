@@ -122,6 +122,11 @@ jobs:
           lb clean --purge
           lb config
           lb build
+          # Clear names: which computer each ISO is for
+          for f in *-amd64.hybrid.iso; do [ -e "$f" ] && mv "$f" "${f%-amd64.hybrid.iso}-Intel-AMD-PC.iso"; done
+          for f in *-arm64.hybrid.iso; do [ -e "$f" ] && mv "$f" "${f%-arm64.hybrid.iso}-ARM.iso"; done
+          for f in godensio-os-*.contents godensio-os-*.files godensio-os-*.packages; do [ -e "$f" ] || continue
+            case "$f" in *-amd64.*) mv "$f" "$(echo "$f" | sed 's/-amd64\./-Intel-AMD-PC./')";; *-arm64.*) mv "$f" "$(echo "$f" | sed 's/-arm64\./-ARM./')";; esac; done
           ls -lh *.iso
 
       - name: Split if over 2 GB

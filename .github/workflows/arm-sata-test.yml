@@ -15,7 +15,7 @@ jobs:
       - name: Start Godensio's kernel with the ISO on a SATA CD drive (like VMware Fusion)
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq qemu-system-arm xorriso initramfs-tools-core zstd >/dev/null
-          ISO=$(ls iso/*arm64*.iso | head -1); mkdir -p out
+          ISO=$(ls iso/*-ARM.iso iso/*arm64*.iso 2>/dev/null | head -1); mkdir -p out
           sudo mkdir -p /mnt/iso && sudo mount -o loop,ro "$ISO" /mnt/iso && ls /mnt/iso/live; cp $(ls /mnt/iso/live/vmlinuz* | head -1) /tmp/vmlinuz; cp $(ls /mnt/iso/live/initrd* | head -1) /tmp/initrd.img; sudo umount /mnt/iso
           echo "== modules in the start-up image:" | tee out/result.txt
           lsinitramfs /tmp/initrd.img | grep -E "/(ahci|libahci|sr_mod|cdrom|isofs|nvme|virtio_scsi|virtio_blk|usb-storage|uas|xhci-pci|squashfs|overlay)\.ko" | sed 's#.*/##' | sort -u | tee -a out/result.txt

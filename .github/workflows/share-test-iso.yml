@@ -16,9 +16,12 @@ jobs:
           mkdir -p iso
           for r in ${{ inputs.run_ids }}; do gh run download "$r" --repo "${{ github.repository }}" --dir "dl-$r"; done
           find dl-* -name '*.iso' -exec mv {} iso/ \;
+          cd iso; for f in *-amd64.hybrid.iso; do [ -e "$f" ] && mv "$f" "${f%-amd64.hybrid.iso}-Intel-AMD-PC.iso"; done; for f in *-arm64.hybrid.iso; do [ -e "$f" ] && mv "$f" "${f%-arm64.hybrid.iso}-ARM.iso"; done; cd ..
           cd iso && for f in *.iso; do sha256sum "$f" > "$f.sha256"; done; ls -l
       - name: Private draft release (only the repository owner can see it)
         env: { GH_TOKEN: "${{ secrets.GODENSIO_RELEASES_TOKEN }}" }
         run: |
+          # replace an older draft with the same name
+          for id in $(gh api repos/S3v3n-JG/Godensio-Desk-Releases/releases --jq '.[] | select(.draft) | select(.name | contains("${{ inputs.name }}")) | .id'); do gh api -X DELETE repos/S3v3n-JG/Godensio-Desk-Releases/releases/$id; done
           gh release create "${{ inputs.name }}" iso/* --repo S3v3n-JG/Godensio-Desk-Releases --draft \
             --title "Godensio OS test build (${{ inputs.name }})" --notes "Test build for checking before release. Not published."

@@ -47,7 +47,8 @@ jobs:
       - name: Start Godensio OS and take screenshots
         run: |
           mkdir -p shots
-          ISO=$(ls iso/*-${{ matrix.arch }}.hybrid.iso 2>/dev/null | head -n1)
+          N=Intel-AMD-PC; [ "${{ matrix.arch }}" = arm64 ] && N=ARM
+          ISO=$(ls iso/*-$N.iso iso/*-${{ matrix.arch }}.hybrid.iso 2>/dev/null | head -n1)
           [ -n "$ISO" ] || { echo "No ${{ matrix.arch }} ISO in this build"; echo skip > shots/skip; exit 0; }
           if [ "${{ matrix.arch }}" = arm64 ]; then
             ACC="-cpu max"; [ -w /dev/kvm ] && ACC="-enable-kvm -cpu host"
