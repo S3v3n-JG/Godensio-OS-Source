@@ -109,7 +109,7 @@ jobs:
         working-directory: build
         run: |
           python3 ../branding/boot/make-frames.py config/includes.chroot/usr/share/godensio/branding/frames
-          if [ "${{ inputs.debug }}" = "true" ] && [ "${{ inputs.release }}" != "true" ]; then export GODENSIO_BOOT_EXTRA="console=tty0 console=ttyS0,115200 systemd.journald.forward_to_console=1"; fi
+          if [ "${{ inputs.debug }}" = "true" ] && [ "${{ inputs.release }}" != "true" ]; then export GODENSIO_BOOT_EXTRA="console=tty0 console=$( [ "$GODENSIO_ARCH" = arm64 ] && echo ttyAMA0 || echo ttyS0,115200) systemd.journald.forward_to_console=1"; fi
           echo "live-build boot menus:"; ls /usr/share/live/build/bootloaders/ || true
           grep -rnI "Built\|DISTRIBUTION\|Debian" /usr/share/live/build/bootloaders/ 2>/dev/null | head -20 || true
           grep -rn "Built:\|DISTRIBUTION" /usr/lib/live/build/binary_grub-pc /usr/lib/live/build/binary_grub-efi /usr/lib/live/build/binary_syslinux /usr/lib/live/build/binary_iso 2>/dev/null | head -20 || true
