@@ -1,0 +1,14 @@
+#!/bin/sh
+# Real information for the Start live tiles, as JSON: no sample text, only what is true on this computer now.
+up=$(apt list --upgradable 2>/dev/null | grep -c upgradable || true)
+if [ "${up:-0}" -gt 0 ]; then store="$up updates ready"; else store="Up to date"; fi
+recent=$(ls -t "$HOME"/.local/share/RecentDocuments/*.desktop 2>/dev/null | head -1)
+[ -n "$recent" ] && recent=$(sed -n 's/^Name=//p' "$recent" | head -1)
+phone=$(kdeconnect-cli -a --name-only 2>/dev/null | head -1)
+jq -cn --arg store "$store" --arg recent "$recent" --arg phone "$phone" --arg time "$(date +%H:%M)" --arg date "$(date '+%A %-d %B')" '{
+  "org.kde.discover": [$store],
+  "org.kde.kclock": [$time, $date],
+  "org.kde.dolphin": (if $recent == "" then [] else ["Recent", $recent] end),
+  "godensio-office-desk": (if $recent == "" then [] else ["Recent", $recent] end),
+  "godensio-link": (if $phone == "" then [] else ["Connected", $phone] end)
+}'

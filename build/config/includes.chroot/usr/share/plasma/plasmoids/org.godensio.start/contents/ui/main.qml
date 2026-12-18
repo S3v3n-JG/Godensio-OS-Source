@@ -12,17 +12,13 @@ PlasmoidItem {
     readonly property bool tablet: Kirigami.Settings.tabletMode
     preferredRepresentation: compactRepresentation
 
-    // Live content shown on the back of each tile. Apps can update these lines later through a D-Bus hook.
-    readonly property var live: ({
-        "godensio-office-desk": ["recent", "Term report.docx"],
-        "godensio-mix-desk": ["now playing", "UFO (2026)"],
-        "org.kde.kclock": ["Next alarm", "6:30"],
-        "org.kde.kweather": ["32° sunny"],
-        "godensio-email-desk": ["2 new"],
-        "godensio-teacher-desk": ["3 classes today"],
-        "org.kde.discover": ["Apps up to date"],
-        "godensio-link": ["Phone connected"]
-    })
+    // Live content on the back of each tile: only real information from this computer (godensio-live), refreshed every minute
+    property var live: ({})
+    P5Support.DataSource {
+        id: liveSource; engine: "executable"; connectedSources: []
+        onNewData: (source, data) => { try { root.live = JSON.parse(data["stdout"] || "{}") } catch (e) {} ; disconnectSource(source) }
+    }
+    Timer { interval: 60000; running: true; repeat: true; triggeredOnStart: true; onTriggered: liveSource.connectSource("godensio-live") }
     readonly property var colors: ({
         "godensio-office-desk": "#C4301A", "godensio-mix-desk": "#A8651B", "godensio-email-desk": "#1E6FB8",
         "godensio-teacher-desk": "#7A5CFF", "godensio-studio-desk": "#5B3A22", "godensio-song-mastering-desk": "#2A1A0C",
@@ -68,6 +64,8 @@ PlasmoidItem {
         Layout.preferredWidth: root.tablet ? Screen.width : Kirigami.Units.gridUnit * 44
         Layout.preferredHeight: root.tablet ? Screen.height : Kirigami.Units.gridUnit * 36
         readonly property real cell: (width - Kirigami.Units.largeSpacing * 2 - 5 * 10) / 6
+        // typing straight away searches, like any start menu
+        Connections { target: root; function onExpandedChanged() { if (root.expanded) search.forceActiveFocus() } }
 
         ColumnLayout {
             anchors.fill: parent
@@ -78,7 +76,13 @@ PlasmoidItem {
                 Kirigami.Heading { text: "Godensio"; level: 1; font.family: "Archivo"; font.weight: Font.ExtraBold }
                 Item { Layout.fillWidth: true }
                 PlasmaComponents.TextField { id: search; placeholderText: "Search apps, files, settings"; Layout.preferredWidth: Kirigami.Units.gridUnit * 16
-                    onAccepted: runner.connectSource("krunner --replace -- '" + text.replace(/'/g, "") + "'") }
+                    onAccepted: {
+                        const q = text.toLowerCase().trim(); if (!q) return
+                        const tl = Plasmoid.configuration.tiles; const ids = (Array.isArray(tl) ? tl : String(tl).split(",")).map(t => String(t).split("|")[0])
+                        const hit = ids.find(id => root.niceName(id).toLowerCase().indexOf(q) >= 0)
+                        if (hit) { root.run("godensio-open " + hit); text = "" }
+                        else runner.connectSource("krunner --replace -- '" + text.replace(/'/g, "") + "'")
+                    } }
             }
             GridLayout {
                 id: grid
