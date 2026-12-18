@@ -3,7 +3,7 @@
 import os, sys, time, subprocess
 sys.path.insert(0, os.path.dirname(__file__))
 from qmp import VM
-out = sys.argv[1]; os.makedirs(out, exist_ok=True)
+out = os.path.abspath(sys.argv[1]); os.makedirs(out, exist_ok=True)
 vm = VM('/tmp/qmp.sock'); n = [0]
 def shot(name):
     n[0] += 1; p = f'{out}/{n[0]:02d}-{name}'
