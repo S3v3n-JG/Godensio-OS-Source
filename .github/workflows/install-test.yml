@@ -29,7 +29,7 @@ jobs:
             -drive file=/tmp/disk.qcow2,if=virtio "$@" -vga virtio -device qemu-xhci -device usb-tablet -device usb-kbd \
             -display none -qmp unix:/tmp/qmp.sock,server,nowait -serial file:shots/serial-$STEP.log -daemonize; }
           mkdir -p shots
-          STEP=install run -drive file=$ISO,media=cdrom,if=none,id=cd -device ide-cd,drive=cd,bootindex=0
+          STEP=install run -nic none -drive file=$ISO,media=cdrom,if=none,id=cd -device ide-cd,drive=cd,bootindex=0
           sleep 5
           ERASE_AT="${{ inputs.erase_at }}" TABS_TO_PASSWORD="${{ inputs.tabs }}" timeout 40m python3 tests/install_steps.py shots/install || true
           # start the installed system from its own disk, without the installer disc
