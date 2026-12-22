@@ -3,7 +3,7 @@
     "Id": "org.godensio.start",
     "Name": "Godensio Start",
     "Description": "Metro live tiles for your apps",
-    "Icon": "godensio",
+    "Icon": "godensio-os",
     "Category": "Application Launchers",
     "Authors": [
       {

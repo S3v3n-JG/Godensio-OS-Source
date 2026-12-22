@@ -1,8 +1,13 @@
 #!/bin/sh
 # Opens an app by its desktop id (e.g. godensio-office-desk or org.kde.dolphin), wherever it is installed.
 id="${1%.desktop}"
+# the medallion loader while the app opens (desks take a little longer)
+loader() { [ -x /usr/lib/qt6/bin/qml ] && [ -f /usr/lib/godensio/loading.qml ] || return 0
+  case "$id" in godensio-*desk) t=3600;; *) t=2200;; esac
+  /usr/lib/qt6/bin/qml /usr/lib/godensio/loading.qml -- "$t" >/dev/null 2>&1 & }
 for d in "$HOME/.local/share/applications" /usr/local/share/applications /usr/share/applications /var/lib/flatpak/exports/share/applications "$HOME/.local/share/flatpak/exports/share/applications"; do
   f="$d/$id.desktop"; [ -f "$f" ] || continue
+  loader
   command -v kioclient >/dev/null && exec kioclient exec "$f"
   command -v gio >/dev/null && exec gio launch "$f"
   cmd=$(sed -n 's/^Exec=//p' "$f" | head -1 | sed 's/ *%[fFuUdDnNickvm]//g')

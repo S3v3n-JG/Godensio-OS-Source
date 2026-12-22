@@ -1,6 +1,8 @@
 # Desktop: KDE Plasma 6 underneath, Godensio on top
 kde-plasma-desktop
 plasma-workspace
+qml-qt6
+qml6-module-qtquick-window
 plasma-nm
 plasma-pa
 bluedevil

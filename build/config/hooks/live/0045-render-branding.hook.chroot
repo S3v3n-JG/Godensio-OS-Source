@@ -4,7 +4,6 @@ set -e
 B=/usr/share/godensio/branding
 T=/usr/share/plymouth/themes/godensio
 install -d "$T"
-for f in "$B"/frames/*.svg; do rsvg-convert "$f" -o "$T/$(basename "${f%.svg}").png"; done
 for f in "$B"/wallpaper-*.svg; do
   src=$(basename "$f" .svg); src=${src#wallpaper-}
   case "$src" in receiver) dst=GodensioReceiver;; liquidglass) dst=GodensioLiquidGlass;; *) dst="Godensio$(echo "$src" | sed 's/^./\U&/')";; esac
@@ -19,8 +18,8 @@ for p in /usr/share/plasma/look-and-feel/org.godensio.*/contents/previews/previe
   mv "$d/fullscreenpreview.png" "$d/fullscreenpreview.jpg"; rm -f "$p"
 done
 install -d /etc/calamares/branding/godensio
-rsvg-convert -w 256 -h 256 /usr/share/pixmaps/godensio-os.svg -o /etc/calamares/branding/godensio/logo.png
-rsvg-convert -w 256 -h 256 /usr/share/pixmaps/godensio-os.svg -o /usr/share/pixmaps/godensio-os.png
+# the Godensio OS medallion (rendered in 3D, see branding/boot/render-3d) in the installer
+cp /usr/share/icons/Godensio/256x256/apps/godensio-os.png /etc/calamares/branding/godensio/logo.png
 rsvg-convert -w 256 -h 256 /usr/share/pixmaps/godensio.svg -o /usr/share/pixmaps/godensio.png
 cp /usr/share/wallpapers/GodensioReceiver/contents/images/1920x1080.png /etc/calamares/branding/godensio/wallpaper.png
 cp /usr/share/wallpapers/GodensioReceiver/contents/images/1920x1080.png /usr/share/sddm/themes/godensio/background.png

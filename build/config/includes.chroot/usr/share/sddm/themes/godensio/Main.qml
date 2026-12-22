@@ -20,6 +20,9 @@ Rectangle {
     property string userName: ""
     property string realName: ""
     property var now: new Date()
+    // 0 while the start-up medallion is on screen, 1 once the receiver has risen in
+    property real reveal: 0
+    property bool welcome: false
 
     gradient: Gradient {
         GradientStop { position: 0; color: "#EBE8E1" }
@@ -46,6 +49,19 @@ Rectangle {
     }
     function signIn() { if (pin.text.length) { lampTxt.text = "Tuning"; sddm.login(userName, pin.text, sessionModel.lastIndex) } }
 
+    // ---------- opening: the start-up's last picture, then the medallion zooms toward you and the screen opens through it ----------
+    SequentialAnimation {
+        running: true
+        PauseAnimation { duration: 250 }
+        ParallelAnimation {
+            NumberAnimation { target: intro; property: "zoom"; from: 1; to: 7; duration: 1100; easing.type: Easing.InCubic }
+            NumberAnimation { target: intro; property: "opacity"; from: 1; to: 0; duration: 1100; easing.type: Easing.InQuad }
+            SequentialAnimation { PauseAnimation { duration: 500 }
+                NumberAnimation { target: root; property: "reveal"; from: 0; to: 1; duration: 750; easing.type: Easing.OutCubic } }
+        }
+        ScriptAction { script: { intro.visible = false; pin.forceActiveFocus() } }
+    }
+
     Timer { interval: 1000; running: true; repeat: true; onTriggered: root.now = new Date() }
 
     // brushed aluminium grain over the whole screen
@@ -57,7 +73,7 @@ Rectangle {
     // brand
     Row {
         x: 56; y: 44; spacing: 12
-        Image { source: "/usr/share/pixmaps/godensio-os.png"; width: 42; height: 42; smooth: true; mipmap: true }
+        Image { source: "/usr/share/pixmaps/godensio-os.png"; width: 46; height: 46; smooth: true; mipmap: true }
         Text { text: "Godensio OS"; font.family: root.face; font.weight: Font.ExtraBold; font.pixelSize: 22; color: root.ink; anchors.verticalCenter: parent.verticalCenter }
     }
 
@@ -65,7 +81,9 @@ Rectangle {
     Item {
         id: receiver
         width: Math.min(1040, root.width - 160); height: 500
-        anchors.centerIn: parent; anchors.verticalCenterOffset: 10
+        anchors.centerIn: parent; anchors.verticalCenterOffset: 10 + (1 - root.reveal) * 60
+        opacity: root.reveal
+        scale: 0.94 + 0.06 * root.reveal
 
         // walnut cabinet: 1 px dark edge, 10 px walnut
         Rectangle { anchors.fill: parent; anchors.margins: -11; radius: 33; color: "#3D2616" }
@@ -197,6 +215,43 @@ Rectangle {
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: modelData[1] ? sddm.powerOff() : sddm.reboot() } } }
     }
 
+    // ---------- the start-up's last picture, zoomed through at the start ----------
+    Rectangle {
+        id: intro
+        property real zoom: 1
+        anchors.fill: parent; color: "#0B0806"; z: 50
+        Image { id: last; anchors.fill: parent; source: "boot-last.jpg"; fillMode: Image.PreserveAspectCrop; smooth: true
+            transform: Scale { origin.x: last.width / 2; origin.y: last.height * 0.40; xScale: intro.zoom; yScale: intro.zoom } }
+    }
+
+    // ---------- signed in: the medallion comes back, the needle swings, "Welcome" ----------
+    Rectangle {
+        id: hello
+        anchors.fill: parent; color: "#0B0806"; z: 60
+        opacity: root.welcome ? 1 : 0; visible: opacity > 0
+        Behavior on opacity { NumberAnimation { duration: 450; easing.type: Easing.OutQuad } }
+        Item {
+            id: medal; width: 300; height: 300; anchors.centerIn: parent; anchors.verticalCenterOffset: -60
+            scale: root.welcome ? 1 : 0.7
+            Behavior on scale { NumberAnimation { duration: 650; easing.type: Easing.OutBack } }
+            Image { anchors.fill: parent; source: "medallion-face.png"; smooth: true; mipmap: true }
+            // the red needle swings from the bottom left round to its place, with a small overshoot
+            Rectangle {
+                width: 74; height: 7; radius: 3.5; color: root.needle
+                x: medal.width / 2; y: medal.height / 2 - height / 2
+                transform: Rotation { origin.x: 0; origin.y: 3.5; angle: root.welcome ? -31 : 145
+                    Behavior on angle { NumberAnimation { duration: 800; easing.type: Easing.OutBack; easing.overshoot: 1.6 } } }
+            }
+            Rectangle { width: 26; height: 26; radius: 13; anchors.centerIn: parent
+                gradient: Gradient { GradientStop { position: 0; color: "#FFE7A8" } GradientStop { position: 1; color: "#B26E1E" } } }
+        }
+        Text { anchors.horizontalCenter: parent.horizontalCenter; anchors.top: medal.bottom; anchors.topMargin: 36
+            text: "Welcome" + ((root.realName || root.userName) ? ", " + (root.realName || root.userName).split(" ")[0] : "")
+            font.family: root.face; font.weight: Font.Bold; font.pixelSize: 30; color: "#FBF0D7"
+            opacity: root.welcome ? 1 : 0; Behavior on opacity { SequentialAnimation { PauseAnimation { duration: 350 } NumberAnimation { duration: 400 } } } }
+    }
+
     Connections { target: sddm
+        function onLoginSucceeded() { root.welcome = true }
         function onLoginFailed() { msg.text = "That PIN or password is not right. Try again."; lampTxt.text = "Ready"; pin.text = ""; pin.forceActiveFocus() } }
 }

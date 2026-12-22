@@ -1,57 +1,45 @@
-# Godensio OS start-up: brushed aluminium, the Godensio OS icon building itself,
-# and the receiver panel from the landing page whose red needle sweeps the dial as the system starts.
+# Godensio OS start-up: the 3D gold medallion. The gold rim rises spinning, the dial marks fly in,
+# the chrome G writes itself, the red needle swings in, light sweeps the metal and GODENSIO OS rises.
+# Then the needle keeps turning round the dial until the computer is ready.
+# Frames are rendered ahead of time (branding/boot/render-3d); intro-N.png play once, loop-N.png repeat.
 W = Window.GetWidth(); H = Window.GetHeight();
-Window.SetBackgroundTopColor(0.922, 0.910, 0.882);
-Window.SetBackgroundBottomColor(0.839, 0.824, 0.788);
-bg = Sprite(Image("bg.png").Scale(W, H)); bg.SetZ(-10);
+Window.SetBackgroundTopColor(0.043, 0.031, 0.024);
+Window.SetBackgroundBottomColor(0.043, 0.031, 0.024);
 
-# fit the panel to small screens
-panelimg = Image("panel.png");
-k = 1; if (panelimg.GetWidth() > W * 0.9) k = (W * 0.9) / panelimg.GetWidth();
-PW = Math.Int(panelimg.GetWidth() * k); PH = Math.Int(panelimg.GetHeight() * k);
-panel = Sprite(panelimg.Scale(PW, PH));
-px = Math.Int(W / 2 - PW / 2); py = Math.Int(H / 2 - PH / 2 + 90 * k);
-panel.SetX(px); panel.SetY(py); panel.SetOpacity(0);
+INTRO = 68; LOOP = 48; FPS = 20;        # frames at 20 per second; Plymouth calls refresh 50 times a second
+screen = Sprite(); screen.SetZ(0);
+t = 0; shown = -1;
 
-# dial window geometry inside the panel image (see branding/boot/make-frames.py)
-DX = Math.Int(36 * k); DY = Math.Int(66 * k); DW = Math.Int(852 * k);
-needleimg = Image("needle.png");
-needle = Sprite(needleimg.Scale(Math.Int(24 * k), Math.Int(194 * k)));
-needle.SetY(py + DY + Math.Int(8 * k)); needle.SetZ(5); needle.SetOpacity(0);
+fun frame_image(n) {
+  if (n < INTRO) return Image("intro-" + n + ".png");
+  return Image("loop-" + ((n - INTRO) % LOOP) + ".png");
+}
 
-for (i = 0; i < 48; i++) frames[i] = Image("logo-" + i + ".png");
-LS = Math.Int(200 * k);
-logo = Sprite(frames[0].Scale(LS, LS));
-logo.SetX(Math.Int(W / 2 - LS / 2)); logo.SetY(py - LS - Math.Int(6 * k));
-
-t = 0; target = 0; pos = 0;
-# Starting, restarting or shutting down: say which, under the receiver, like Windows does
+# Starting, restarting or shutting down: say which, under the name, like Windows does
 mode = Plymouth.GetMode();
-word = "Starting Godensio OS";
+word = "Starting";
 if (mode == "shutdown") word = "Shutting down";
 if (mode == "reboot") word = "Restarting";
 if (mode == "updates" || mode == "system-upgrade") word = "Installing updates. Keep your computer on.";
-label = Sprite(Image.Text(word, 0.42, 0.39, 0.34, 1, "Archivo 16"));
-label.SetX(Math.Int(W / 2 - label.GetImage().GetWidth() / 2)); label.SetY(py + PH + Math.Int(28 * k)); label.SetOpacity(0);
+label = Sprite(Image.Text(word, 0.94, 0.65, 0.23, 1, "Archivo 15"));
+label.SetX(Math.Int(W / 2 - label.GetImage().GetWidth() / 2)); label.SetY(Math.Int(H * 0.905)); label.SetZ(5); label.SetOpacity(0);
+
 fun refresh() {
   t++;
-  f = Math.Int(t / 2); if (f > 47) f = 47;
-  logo.SetImage(frames[f].Scale(LS, LS));
-  if (t > 40) { o = (t - 40) / 20; if (o > 1) o = 1; panel.SetOpacity(o); needle.SetOpacity(o); label.SetOpacity(o); }
-  # the needle eases towards the progress, like tuning; it keeps moving even when no progress is reported (shutdown)
-  goal = target; slow = t / 900; if (slow > 0.95) slow = 0.95; if (slow > goal) goal = slow;
-  pos = pos + (goal - pos) * 0.12;
-  needle.SetX(px + DX + Math.Int(pos * DW) - Math.Int(12 * k));
+  n = Math.Int(t * FPS / 50);
+  if (n != shown) {
+    screen.SetImage(frame_image(n).Scale(W, H));
+    shown = n;
+  }
+  if (n > 62) { o = (n - 62) / 10; if (o > 1) o = 1; label.SetOpacity(o * 0.85); }
 }
 Plymouth.SetRefreshFunction(refresh);
-fun progress(duration, p) { target = p; if (target < 0.04) target = 0.04; if (target > 0.98) target = 0.98; }
-Plymouth.SetBootProgressFunction(progress);
 
-# password prompts (encrypted disks) and messages, in the receiver's ink colour
+# password prompts (encrypted disks) and messages, in cream on the dark background
 fun display_password(prompt, bullets) {
   s = ""; for (i = 0; i < bullets; i++) s = s + "●";
-  pw = Sprite(Image.Text(prompt + "  " + s, 0.17, 0.15, 0.13)); pw.SetX(W / 2 - pw.GetImage().GetWidth() / 2); pw.SetY(py + PH + 30);
+  pw = Sprite(Image.Text(prompt + "  " + s, 0.98, 0.94, 0.84)); pw.SetX(W / 2 - pw.GetImage().GetWidth() / 2); pw.SetY(H * 0.95); pw.SetZ(6);
 }
 Plymouth.SetDisplayPasswordFunction(display_password);
-fun show_message(text) { m = Sprite(Image.Text(text, 0.42, 0.39, 0.34)); m.SetX(W / 2 - m.GetImage().GetWidth() / 2); m.SetY(H - 60); }
+fun show_message(text) { m = Sprite(Image.Text(text, 0.98, 0.94, 0.84)); m.SetX(W / 2 - m.GetImage().GetWidth() / 2); m.SetY(H - 40); m.SetZ(6); }
 Plymouth.SetMessageFunction(show_message);

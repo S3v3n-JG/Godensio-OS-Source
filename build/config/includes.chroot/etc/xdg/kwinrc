@@ -3,3 +3,18 @@ library=org.kde.breeze
 theme=Breeze
 ButtonsOnLeft=
 ButtonsOnRight=IAX
+
+# Window animations: open and close zoom with a fade, minimize glides into the taskbar button, maximize stretches smoothly
+[Plugins]
+scaleEnabled=true
+fadeEnabled=false
+glideEnabled=false
+squashEnabled=true
+magiclampEnabled=false
+maximizeEnabled=true
+fadingpopupsEnabled=true
+slidingpopupsEnabled=true
+
+[Effect-scale]
+InScale=0.8
+OutScale=0.8

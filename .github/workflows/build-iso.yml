@@ -70,7 +70,7 @@ jobs:
           rm -rf "$P/etc/skel" "$P/etc/calamares" "$P/etc/xdg/kdeglobals" "$P/usr/share/applications/mimeapps.list"
           # installer-disc only: never delivered to installed PCs through updates
           rm -f "$P/usr/lib/live/config/9990-godensio-setup" "$P/etc/sddm.conf.d/20-live-autologin.conf" "$P/usr/share/wayland-sessions/godensio-setup.desktop" "$P/usr/lib/godensio/setup-session" "$P/usr/lib/godensio/setup-app"
-          printf 'Package: godensio-desktop\nVersion: %s\nArchitecture: all\nMaintainer: Godensio <godensio@users.noreply.github.com>\nDepends: plasma-workspace, sddm, plymouth, wireplumber, pipewire-audio, pipewire-pulse, pipewire-alsa, libavcodec-extra, ffmpeg\nSection: x11\nPriority: optional\nDescription: Godensio OS look, Start, Live Activities, icons and system settings\n' "$V" > "$P/DEBIAN/control"
+          printf 'Package: godensio-desktop\nVersion: %s\nArchitecture: all\nMaintainer: Godensio <godensio@users.noreply.github.com>\nDepends: plasma-workspace, sddm, plymouth, wireplumber, pipewire-audio, pipewire-pulse, pipewire-alsa, libavcodec-extra, ffmpeg, qml-qt6, qml6-module-qtquick-window\nSection: x11\nPriority: optional\nDescription: Godensio OS look, Start, Live Activities, icons and system settings\n' "$V" > "$P/DEBIAN/control"
           mkdir -p build/config/packages.chroot
           dpkg-deb --root-owner-group --build "$P" "build/config/packages.chroot/godensio-desktop_${V}_all.deb"
           # ARM release: use the exact package already published to the update channel, so both match byte for byte
@@ -110,7 +110,6 @@ jobs:
       - name: Build the ISO
         working-directory: build
         run: |
-          python3 ../branding/boot/make-frames.py config/includes.chroot/usr/share/godensio/branding/frames
           if [ "${{ inputs.debug }}" = "true" ] && [ "${{ inputs.release }}" != "true" ]; then export GODENSIO_BOOT_EXTRA="console=tty0 console=$( [ "$GODENSIO_ARCH" = arm64 ] && echo ttyAMA0 || echo ttyS0,115200) systemd.journald.forward_to_console=1"; fi
           echo "live-build boot menus:"; ls /usr/share/live/build/bootloaders/ || true
           grep -rnI "Built\|DISTRIBUTION\|Debian" /usr/share/live/build/bootloaders/ 2>/dev/null | head -20 || true
