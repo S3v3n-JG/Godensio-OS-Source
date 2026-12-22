@@ -25,13 +25,22 @@ logo = Sprite(frames[0].Scale(LS, LS));
 logo.SetX(Math.Int(W / 2 - LS / 2)); logo.SetY(py - LS - Math.Int(6 * k));
 
 t = 0; target = 0; pos = 0;
+# Starting, restarting or shutting down: say which, under the receiver, like Windows does
+mode = Plymouth.GetMode();
+word = "Starting Godensio OS";
+if (mode == "shutdown") word = "Shutting down";
+if (mode == "reboot") word = "Restarting";
+if (mode == "updates" || mode == "system-upgrade") word = "Installing updates. Keep your computer on.";
+label = Sprite(Image.Text(word, 0.42, 0.39, 0.34, 1, "Archivo 16"));
+label.SetX(Math.Int(W / 2 - label.GetImage().GetWidth() / 2)); label.SetY(py + PH + Math.Int(28 * k)); label.SetOpacity(0);
 fun refresh() {
   t++;
   f = Math.Int(t / 2); if (f > 47) f = 47;
   logo.SetImage(frames[f].Scale(LS, LS));
-  if (t > 40) { o = (t - 40) / 20; if (o > 1) o = 1; panel.SetOpacity(o); needle.SetOpacity(o); }
-  # the needle eases towards the boot progress, like tuning
-  pos = pos + (target - pos) * 0.12;
+  if (t > 40) { o = (t - 40) / 20; if (o > 1) o = 1; panel.SetOpacity(o); needle.SetOpacity(o); label.SetOpacity(o); }
+  # the needle eases towards the progress, like tuning; it keeps moving even when no progress is reported (shutdown)
+  goal = target; slow = t / 900; if (slow > 0.95) slow = 0.95; if (slow > goal) goal = slow;
+  pos = pos + (goal - pos) * 0.12;
   needle.SetX(px + DX + Math.Int(pos * DW) - Math.Int(12 * k));
 }
 Plymouth.SetRefreshFunction(refresh);

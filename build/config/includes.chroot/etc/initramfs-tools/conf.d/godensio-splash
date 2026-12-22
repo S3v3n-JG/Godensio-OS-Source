@@ -1,0 +1,2 @@
+# Start the Godensio animation as early as possible
+FRAMEBUFFER=y

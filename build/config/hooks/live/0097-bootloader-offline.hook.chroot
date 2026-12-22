@@ -1,0 +1,16 @@
+#!/bin/sh
+# Godensio Setup installs the start-up loader (GRUB) for the computer it is installing on: the UEFI version on
+# modern PCs, Macs in a virtual machine and ARM, the BIOS version on older PCs. Keep those packages on the disc,
+# so installing never needs the internet.
+set -e
+D=/usr/share/godensio/bootloader-debs; install -d "$D/partial"
+arch=$(dpkg --print-architecture)
+dl() { apt-get install -y --download-only --reinstall -o Dir::Cache::archives="$D" "$@"; }
+case "$arch" in
+  amd64) dl grub-efi-amd64 grub-efi grub-efi-amd64-signed shim-signed; dl grub-pc ;;
+  arm64) dl grub-efi-arm64 grub-efi grub-efi-arm64-signed shim-signed ;;
+esac
+rm -rf "$D/partial" "$D/lock"
+ls "$D"
+for p in grub-efi; do ls "$D"/${p}_*.deb >/dev/null || { echo "E: $p missing for offline install"; exit 1; }; done
+echo "Start-up loader packages kept on the disc for offline installs"
