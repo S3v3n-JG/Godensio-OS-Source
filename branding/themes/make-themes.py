@@ -4,6 +4,8 @@ for each theme a colour scheme, a global theme package and a wallpaper with the 
 Godensio (Receiver) and Liquid glass already exist; this adds the other nine launcher themes."""
 import os, json, sys
 root = sys.argv[1]  # build/config/includes.chroot
+import base64 as _b64, os as _os
+MEDAL = "data:image/png;base64," + _b64.b64encode(open(_os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "medallion-512.png"), "rb").read()).decode()
 LOGO = ('<path d="M46.16 13.88 A23 23 0 1 0 55 32" fill="none" stroke="{c}" stroke-width="5.5" stroke-linecap="round"/>'
         '<g stroke="{a}" stroke-width="2.2" stroke-linecap="round"><line x1="46.94" y1="19.01" x2="51.77" y2="14.81"/>'
         '<line x1="49.15" y1="22.1" x2="54.69" y2="18.9"/><line x1="50.72" y1="25.55" x2="56.77" y2="23.47"/></g>'
@@ -67,15 +69,15 @@ for (tid, name, desc, dark, win, view, text, inact, acc, acc2, wt, wb, pat) in T
     open(f"{root}/usr/share/color-schemes/{Id}.colors", "w").write(colors)
     # wallpaper: gradient, theme pattern, and the Godensio logo watermark (always present, like the launcher)
     wm = LOGO.format(c=text if dark else mix(text, wb, .3), a=acc)
-    wall = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
+    wall = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1">'
             f'<stop offset="0" stop-color="{wt}"/><stop offset="1" stop-color="{wb}"/></linearGradient></defs>'
             f'<rect width="1920" height="1080" fill="url(#g)"/>{pattern(pat, acc, acc2, dark)}'
-            f'<g transform="translate(1420 560) scale(6)" opacity=".10">{wm}</g></svg>')
+            f'<image x="1420" y="560" width="384" height="384" opacity=".16" xlink:href="{MEDAL}" href="{MEDAL}"/></svg>')
     os.makedirs(f"{root}/usr/share/godensio/branding", exist_ok=True)
     open(f"{root}/usr/share/godensio/branding/wallpaper-{tid}.svg", "w").write(wall)
     # theme preview for the Theme store: wallpaper, a Start panel with live tiles and a taskbar
     tiles = ''.join(f'<rect x="{150 + (i % 4) * 170}" y="{300 + (i // 4) * 170}" width="{330 if i in (0,) else 160}" height="160" rx="8" fill="{[acc, acc2, mix(acc, win, .4), mix(acc2, win, .3)][i % 4]}"/>' for i in (0, 2, 3, 4, 5, 6, 7))
-    prev = (f'<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080">{wall[wall.index(">") + 1:-6]}'
+    prev = (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1920" height="1080">{wall[wall.index(">") + 1:-6]}'
             f'<rect x="110" y="200" width="760" height="720" rx="18" fill="{win}" fill-opacity=".94"/>'
             f'<g transform="translate(140 222) scale(.85)"><rect width="64" height="64" rx="14" fill="#14161B"/>{LOGO.format(c="#EBE6DB", a="#F0A53A")}</g>'
             f'<text x="210" y="265" font-family="Archivo, sans-serif" font-weight="800" font-size="40" fill="{text}">Godensio</text>{tiles}'
